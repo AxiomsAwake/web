@@ -51,6 +51,15 @@ class PlayerStartupTests(unittest.TestCase):
             result = staged_smoke_config('the-keepers', candidate, payload, config)
             self.assertEqual(result, dict(config, ready_selector=PLAYER_ENGINE_READY))
             self.assertEqual(config['ready_selector'], '#canvas')
+            # Stable Player builds omit mode (or set mode='player') and retain threaded readiness.
+            stable_build = {key: value for key, value in build.items() if key != 'mode'}
+            (payload / 'build.json').write_text(json.dumps(stable_build))
+            self.assertEqual(staged_smoke_config('the-keepers', candidate, payload, config),
+                             dict(config, ready_selector=PLAYER_ENGINE_READY))
+            (payload / 'build.json').write_text(json.dumps(dict(stable_build, mode='player')))
+            self.assertEqual(staged_smoke_config('the-keepers', candidate, payload, config),
+                             dict(config, ready_selector=PLAYER_ENGINE_READY))
+            (payload / 'build.json').write_text(json.dumps(build))
             # Legacy and other producers retain their existing readiness contract.
             self.assertEqual(staged_smoke_config('the-keepers', candidate, None, config), config)
             self.assertEqual(staged_smoke_config('another-site', candidate, payload, config), config)
@@ -69,7 +78,7 @@ class PlayerStartupTests(unittest.TestCase):
                              package_kind='release-asset')
             config = dict(ready_selector='#canvas', wait_hidden='#status')
             for patch in [dict(webStartup='unknown'), dict(releaseSource='b'*40), dict(source_revision='b'*40),
-                          dict(target='linux'), dict(schema='unknown')]:
+                          dict(target='linux'), dict(schema='unknown'), dict(mode=None), dict(mode='unknown')]:
                 with self.subTest(patch=patch), self.assertRaises(ValueError):
                     (payload / 'build.json').write_text(json.dumps(dict(build, **patch)))
                     staged_smoke_config('the-keepers', candidate, payload, config)

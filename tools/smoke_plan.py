@@ -62,7 +62,7 @@ def staged_smoke_config(site, candidate, payload, config):
     if startup is None:
         return config
     valid = (startup == 'thread-capable' and build.get('schema') == 'keepers-player-release-build/v1'
-             and build.get('target') == 'web' and build.get('mode') in ('player', 'player-demo')
+             and build.get('target') == 'web' and ('mode' not in build or build.get('mode') in ('player', 'player-demo'))
              and build.get('selected', {}).get('id') == 'player'
              and candidate.get('site') == site and candidate.get('source') == 'AxiomsAwake/TheKeepers'
              and candidate.get('package_kind') == 'release-asset'
