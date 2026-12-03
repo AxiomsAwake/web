@@ -124,7 +124,8 @@
       ],
       "title": "The Keepers: Three Fronts",
       "kind": "Playable showcase",
-      "description": "Lead three connected fronts of Kleptone across planetary, sector and tactical command."
+      "description": "Lead three connected fronts of Kleptone across planetary, sector and tactical command.",
+      "source_branch": "demo/three-fronts"
     }
   }
 }
