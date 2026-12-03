@@ -112,6 +112,19 @@
       "title": "Engine inspiration",
       "kind": "Research showcase",
       "description": "Explore upstream scenes, useful capabilities and possible GameDev experiments."
+    },
+    "the-keepers-three-fronts": {
+      "producer": "AxiomsAwake/TheKeepers",
+      "enabled": true,
+      "workflow": ".github/workflows/three-fronts-showcase.yml",
+      "manifest_path": "web-publish-three-fronts.json",
+      "release_asset": "the-keepers-three-fronts-{sha}.zip",
+      "accepted_release_channels": [
+        "prerelease"
+      ],
+      "title": "The Keepers: Three Fronts",
+      "kind": "Playable showcase",
+      "description": "Lead three connected fronts of Kleptone across planetary, sector and tactical command."
     }
   }
 }

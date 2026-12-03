@@ -246,3 +246,11 @@ selectors. Unknown/unbound declared threaded startup fails closed. This uses the
 existing verified source/stage contract, with no per-bootstrap SHA allowlist,
 extra package hashing or game-specific JavaScript/debug probe. Tooling changes
 alone do not select or publish a new site snapshot.
+
+## The Keepers Three Fronts showcase
+
+`the-keepers-three-fronts` is an isolated game-owned candidate site. Its manual
+producer is TheKeepers' `three-fronts-showcase.yml`; the source-bound
+`web-publish-three-fronts.json` selects only the compiled Web package from that
+successful run's immutable prerelease asset. It never replaces `the-keepers` or
+`the-keepers-suite`. Registration does not claim a live playable build.
