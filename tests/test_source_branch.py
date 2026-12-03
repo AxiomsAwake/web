@@ -28,6 +28,7 @@ class SourceBranchTests(unittest.TestCase):
             'head_repository': {'full_name': 'OtherOrg/alpha'},
         }
         self.comparison = 'ahead'
+        self.branch_head = B
 
     def select_branch(self):
         catalog = read_json(self.root / 'catalog/sites.json')
@@ -38,12 +39,12 @@ class SourceBranchTests(unittest.TestCase):
         if path.endswith('/actions/runs/17'):
             return self.run
         if path.endswith('/git/ref/heads/' + self.run['head_branch']):
-            return {'object': {'sha': B}}
-        if path.endswith('/compare/' + A + '...' + B):
+            return {'object': {'sha': self.branch_head}}
+        if path.endswith('/compare/' + self.run['head_sha'] + '...' + self.branch_head):
             return {'status': self.comparison}
         if '/artifacts?' in path:
             return {'artifacts': [{'id': 19, 'name': 'public-site',
-                                   'workflow_run': {'head_sha': A}}]}
+                                   'workflow_run': {'head_sha': self.run['head_sha']}}]}
         raise AssertionError(path)
 
     def resolve(self, manifest=None):
@@ -79,6 +80,16 @@ class SourceBranchTests(unittest.TestCase):
         for comparison in ('ahead', 'identical'):
             self.comparison = comparison
             self.assertEqual(self.resolve()['artifact_id'], 19)
+
+    def test_sha256_source_preserves_exact_run_and_branch_identity(self):
+        self.select_branch()
+        source_sha = 'a' * 64
+        self.run['head_sha'] = source_sha
+        self.branch_head = 'b' * 64
+        self.assertEqual(self.resolve()['source_sha'], source_sha)
+        self.branch_head = B
+        with self.assertRaisesRegex(ValueError, 'Invalid source identity'):
+            self.resolve()
 
     def test_explicit_branch_rejects_wrong_branch_and_untrusted_runs(self):
         self.select_branch()

@@ -21,6 +21,7 @@ from contract import ID, SHA, MAX_SITE, MAX_TOTAL, assemble, decide, digest, ins
 
 TARGET = 'AxiomsAwake/web'
 BASE_URL = 'https://axiomsawake.github.io/web/'
+SOURCE_SHA = re.compile(r'(?:[a-f0-9]{40}|[a-f0-9]{64})\Z')
 
 
 def api(path: str):
@@ -49,7 +50,8 @@ def source_file(source: str, sha: str, path: str) -> bytes:
 
 
 def compare_source(source: str, before: str, after: str) -> str:
-    require(bool(SHA.fullmatch(before)) and bool(SHA.fullmatch(after)), 'Invalid source identity')
+    require(bool(SOURCE_SHA.fullmatch(before)) and bool(SOURCE_SHA.fullmatch(after)) and
+            len(before) == len(after), 'Invalid source identity')
     return api(f'{source}/compare/{before}...{after}')['status']
 
 
@@ -89,7 +91,7 @@ def resolve(repo: Path, site_id: str, run_id: str, output: Path) -> dict:
     require(run['repository']['full_name'] == source and run['head_repository']['full_name'] == source, 'Foreign/fork build rejected')
     require(run.get('path', '').split('@')[0] == entry['workflow'], 'Unexpected source workflow')
     sha = run['head_sha']
-    require(bool(SHA.fullmatch(sha)), 'Invalid tested SHA')
+    require(bool(SOURCE_SHA.fullmatch(sha)), 'Invalid tested SHA')
     head = api(f'{source}/git/ref/heads/{urllib.parse.quote(branch, safe="/")}')['object']['sha']
     require(compare_source(source, sha, head) in ('ahead', 'identical'), 'Tested source is not on current registered branch history')
     manifest_path = entry.get('manifest_path', 'web-publish.json')
