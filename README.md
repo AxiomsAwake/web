@@ -22,6 +22,7 @@ The credential is restricted to this repository, but **GitHub does not grant Con
 | --- | --- | --- | --- |
 | `little-lines` | `AxiomsAwake/LittleLines` | `verify.yml` | `public-site` |
 | `axis` | `AxiomsAwake/InterdimTicTacToe` | `verify.yml` | `axis-candidate`, selected standalone files only |
+| `axiomixer` | `AxiomsAwake/Axiomixer` | `verify.yml` | `axiomixer-<sha>`, selected runtime files with LFS assets resolved |
 | `romi16` | `AxiomsAwake/Romi16` | `ci-cd.yml` | `romi16-site-<sha>` |
 | `earth-sim` | `AxiomsAwake/CompBioEarthSim` | `ci.yml` | `compbio-earth-sim-<sha>` |
 | `crispery-room` | `AxiomsAwake/CrisperyRoom` | `game.yml` | Selected player/model from `reusable-escape-room-v3` |

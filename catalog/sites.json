@@ -19,6 +19,15 @@
       "description": "Tic-tac-toe across dimensions. Play locally or challenge the computer.",
       "release_asset": "axis-{sha}.zip"
     },
+    "axiomixer": {
+      "producer": "AxiomsAwake/Axiomixer",
+      "enabled": true,
+      "workflow": ".github/workflows/verify.yml",
+      "title": "Axiomixer",
+      "kind": "Music game",
+      "description": "Drag original loops into the mix, remix them, and perform four scenes in a loop studio.",
+      "artifact": "axiomixer-{sha}"
+    },
     "romi16": {
       "producer": "AxiomsAwake/Romi16",
       "enabled": true,
