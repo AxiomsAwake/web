@@ -254,3 +254,11 @@ producer is TheKeepers' `three-fronts-showcase.yml`; the source-bound
 `web-publish-three-fronts.json` selects only the compiled Web package from that
 successful run's immutable prerelease asset. It never replaces `the-keepers` or
 `the-keepers-suite`. Registration does not claim a live playable build.
+
+From the clean reviewed `demo/three-fronts` registry branch, the constrained
+`make three-fronts-push KEEPERS_SHOWCASE_SOURCE=<HEAD>` publishes that exact
+branch. `make three-fronts-register KEEPERS_SHOWCASE_SOURCE=<HEAD>
+KEEPERS_WEB_REGISTRATION_BASE=<reviewed-web-main>` admits only the new registry,
+README and Make activity through a non-force main push. It rejects any existing
+registry-entry change, stable payload change or moved main. A game-source main
+merge is unnecessary; the producer remains bound to `demo/three-fronts`.
