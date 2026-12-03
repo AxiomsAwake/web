@@ -1,0 +1,63 @@
+{
+  "active": true,
+  "artifact_digest": "sha256:778a85b6471266db947e04ed6173180de107db87c33630789397c4b4d9f04299",
+  "artifact_id": 15772963008,
+  "digest": "9b962e11ec44c4a56d1200cb1aa8f4cf760caa5392e4d13b811841316a2af4d2",
+  "files": [
+    {
+      "bytes": 29213,
+      "path": "app.js",
+      "sha256": "16f6a301cfcd831c7f4b896257dbb3a0f95a86a3f544a7037be8b3cc491e46ab"
+    },
+    {
+      "bytes": 113952,
+      "path": "assets/afterhours-vinyl.webp",
+      "sha256": "439df9d2b36f7fe5cf6e7e8aa361cc09432f90719f45c4641423ce4d265e5400"
+    },
+    {
+      "bytes": 16139,
+      "path": "audio.js",
+      "sha256": "7bd7f579c47e6d15fcc4a5a1237c77d613416b1f45bf812b0c0bb92efb62be8d"
+    },
+    {
+      "bytes": 7167,
+      "path": "index.html",
+      "sha256": "300b3249cfde1506ba0508e21937a33ae21b7b6d0764162d00f8db5133731a27"
+    },
+    {
+      "bytes": 9947,
+      "path": "loops.js",
+      "sha256": "b7f54185655d7de8c97876e5d34189e6470fab2b9f960a977e39eafa2ebc0b5d"
+    },
+    {
+      "bytes": 5374,
+      "path": "project.js",
+      "sha256": "225353a3c9d8656cdf2ede1f4282f1e413ee4f557a4f86735afee74887f0f4ff"
+    },
+    {
+      "bytes": 19908,
+      "path": "style.css",
+      "sha256": "ca68e87d342aaef2afba9b83c4087189f484829a4e2f5c051dbfd67938152731"
+    }
+  ],
+  "package_kind": "actions-artifact",
+  "retain_hashed_assets": false,
+  "retained": [],
+  "run_id": 47203109282,
+  "schema": 1,
+  "site": "axiomixer",
+  "smoke": {
+    "assert_selector": "#scenes .scene.playing",
+    "ready_selector": "#scenes .scene",
+    "steps": [
+      {
+        "click": "#play"
+      }
+    ],
+    "touch": true
+  },
+  "source": "AxiomsAwake/Axiomixer",
+  "source_sha": "5848e90722da9ff61d69855532574d64c746c927bf3b2d0a99974c2c3bb8a795",
+  "suspended": false,
+  "watermark": "5848e90722da9ff61d69855532574d64c746c927bf3b2d0a99974c2c3bb8a795"
+}
