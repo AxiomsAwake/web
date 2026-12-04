@@ -33,6 +33,16 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            catalog
+            docs
+            information
+            releases
+            tests
+            tools
+            work
       - name: Verify independent publication and restore regressions
         run: python3 -m unittest discover -s tests -v
       - name: Apply only the explicitly requested site operation

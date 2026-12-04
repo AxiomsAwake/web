@@ -19,6 +19,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            catalog
+            docs
+            information
+            releases
+            tests
+            tools
+            work
       - name: Test independent and racing publications with real Git repositories
         run: python3 -m unittest discover -s tests -v
       - name: Test bounded runner evidence lifecycle

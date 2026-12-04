@@ -120,6 +120,9 @@ jobs:
         with:
           ref: ${{ needs.deploy.outputs.source }}
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            tools
       - name: Delete only this run's exact successfully deployed artifact
         id: cleanup
         continue-on-error: true
