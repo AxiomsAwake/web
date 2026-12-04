@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:e4fd8d8f40b9d05635513cdaac26b7c98f55e8bf03b936595d75c0c17355f323",
-  "digest": "2a16df76e6b12759ea346a20c22228e93d0ce6ce4d383f71e4b3583495287806",
+  "artifact_digest": "sha256:997768661ccedc631024b4b75a826b644406a621fd797eee25996b85a3267e2c",
+  "digest": "29d2370d19faf82c3d7ac285994c98972dff41e615675ef309b5135d4779409a",
   "files": [
     {
       "bytes": 11358,
@@ -19,9 +19,9 @@
       "sha256": "194ff99bc0be8a3f88a9d57a40229d1a211630af06480739fc37b3eb7ebffef0"
     },
     {
-      "bytes": 163217,
+      "bytes": 163132,
       "path": "build.json",
-      "sha256": "639fa4e62355da38ee7102a22d2834704c1f2e00a037f1aa18bee7c87fa828e4"
+      "sha256": "8c718844ad984977fedbf70169b3a824990cc1a7814e60d3666fc5e5d18d9669"
     },
     {
       "bytes": 8784,
@@ -51,7 +51,7 @@
     {
       "bytes": 2393,
       "path": "index.html",
-      "sha256": "3422fffc1161c00875fe28ce93a4ad2ec67f9670197376dce87ab68685319342"
+      "sha256": "f81130780aa75d30fadc033d3b2582bcdf80538e9af82d97499eaf7e05598d05"
     },
     {
       "bytes": 314653,
@@ -71,7 +71,7 @@
     {
       "bytes": 36452044,
       "path": "index.pck",
-      "sha256": "be17708adf00849530aa144956a2fe81e7d48754db615853e28250cc000fb4f8"
+      "sha256": "6334f99a82a664a8f9e919f79f59df9a9d65469ea88906188bdbb544ea1b38a0"
     },
     {
       "bytes": 21443,
@@ -81,7 +81,7 @@
     {
       "bytes": 5909,
       "path": "index.service.worker.js",
-      "sha256": "63bd93b853f6d07ed31c1a79b576dac8fb42045350077327f0befdf660bc1f0b"
+      "sha256": "fbf29caba630686181c22f822e7c64bdcc25820181ef05ec003ef232adfd0006"
     },
     {
       "bytes": 2973,
@@ -117,22 +117,17 @@
       "bytes": 100108,
       "path": "legal/GODOT_COPYRIGHT.txt",
       "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
-    },
-    {
-      "bytes": 3730,
-      "path": "review.html",
-      "sha256": "0f5afcc1ed91de0dec31015dfc2c68329a68394af14fd0cb2c65c7e103c99419"
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 822498070,
-  "release_asset_name": "TheKeepers-v0.11.0-demo.1-web.zip",
-  "release_asset_size": 45927257,
-  "release_id": 466373995,
-  "release_tag": "v0.11.0-demo.1",
+  "release_asset_id": 833745796,
+  "release_asset_name": "TheKeepers-v0.11.0-web.zip",
+  "release_asset_size": 45925109,
+  "release_id": 469638403,
+  "release_tag": "v0.11.0",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 46893818311,
+  "run_id": 47410438394,
   "schema": 1,
   "site": "the-keepers",
   "smoke": {
@@ -156,7 +151,7 @@
     "wait_hidden": "#status"
   },
   "source": "AxiomsAwake/TheKeepers",
-  "source_sha": "42396802c8a7193774abe713ad294baa4031a813",
+  "source_sha": "cfd6a85bcc777cc16ce39a5504df7f12532b6f86",
   "suspended": false,
-  "watermark": "42396802c8a7193774abe713ad294baa4031a813"
+  "watermark": "cfd6a85bcc777cc16ce39a5504df7f12532b6f86"
 }
