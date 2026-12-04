@@ -19,8 +19,8 @@ window.AxiomLoops = (() => {
     { id: "subway", name: "Subway" },
   ];
   const clips = [];
-  function add(id, track, name, detail, events, pack = "afterhours") {
-    clips.push({ id, track, name, detail, events, pack, seed: clips.length + 41 });
+  function add(id, track, name, detail, events, pack = "afterhours", bars = 1) {
+    clips.push({ id, track, name, detail, events, pack, bars, seed: clips.length + 41 });
   }
   function drum(voice, steps, velocity) {
     return steps.map((step, index) => ({
@@ -138,6 +138,44 @@ window.AxiomLoops = (() => {
       ...notes("glass", [[10, 2.4, 81], [11.35, 2.3, 84, 0.74]], 0.56)], subway);
   add("subway-brake", "fx", "Air Brake", "Sharp noise release",
     [{ voice: "wash", step: 0, length: 6.75, velocity: 0.96 }, ...drum("metal", [0, 1.5], 0.65)], subway);
+
+  add("after-double", "drums", "Double Take", "Beat with a turnaround",
+    kit([0, 4, 8, 12, 16, 20, 24, 27.5, 30], [4, 12, 20, 28], [2, 6, 10, 14, 18, 22, 26, 29, 31],
+      drum("tick", [7, 15, 23, 30.5, 31.5], 0.48)), "afterhours", 2);
+  add("after-orbit", "lead", "Outer Orbit", "Call and response",
+    notes("pluck", [
+      [0, 1.4, 74], [3.5, 1.4, 77], [8, 2, 81], [14, 1.5, 79],
+      [19.5, 1.4, 77], [24, 1.5, 72], [28.5, 2.5, 74], [34, 1.5, 77],
+      [40, 2.75, 84], [47, 1.8, 81], [51, 1.6, 79], [56.5, 1.4, 77], [60.5, 2.8, 74],
+    ]), "afterhours", 4);
+  add("after-blue", "chords", "Blue Hour", "Shifting minor pads",
+    notes("pad", [[0, 19.5, [50, 57, 60, 65]], [16, 16.5, [46, 57, 60, 65], 0.78],
+      [32, 17, [48, 55, 62, 65], 0.88], [48, 15.7, [45, 57, 60, 64], 0.85]]), "afterhours", 4);
+  add("after-comet", "fx", "Rising Comet", "Slow lift into a fall",
+    [{voice: "rise", step: 4, length: 17, velocity: 0.83}, {voice: "wash", step: 21, length: 10.9, velocity: 0.95}],
+    "afterhours", 2);
+
+  add("day-turn", "drums", "Daybreak Fill", "Swing with a late fill",
+    kit([0, 4, 8, 12, 16, 20, 24, 29], [4, 12, 20, 28, 30.4], [2, 6.2, 10, 14, 18, 22, 26, 31.2],
+      drum("shaker", [3.2, 7, 11, 15.2, 19.2, 23, 27, 29.7, 31.6], 0.67)), daybreak, 2);
+  add("day-longlight", "lead", "Long Light", "Mallet melody",
+    notes("mallet", [[1, 2, 77], [4, 2, 81], [10, 2, 84], [16.75, 2, 81], [22.5, 2, 79],
+      [28, 2.75, 77], [33, 2.4, 74], [38.5, 2, 76], [43, 2, 81], [49, 2.25, 79], [54, 2, 77], [60, 3.75, 74]],
+    0.85), daybreak, 4);
+  add("day-breathe", "chords", "Daybreak Chords", "A four-chord progression",
+    notes("keys", [[0, 9, [50, 57, 60, 65]], [11, 5, [50, 53, 57, 64], 0.75],
+      [16, 13, [48, 55, 62, 64]], [32, 13, [46, 53, 57, 60]], [48, 9, [45, 55, 60, 64]],
+      [59, 4.8, [45, 55, 57, 64], 0.76]]), daybreak, 4);
+
+  add("subway-trains", "drums", "Passing Trains", "Two-stage industrial beat",
+    kit([0, 4, 8, 12, 16, 20, 23.5, 27, 30], [4, 12, 20, 28], [2, 6, 10, 14, 18, 22, 26, 30.75],
+      drum("metal", [3, 7, 11, 15, 19, 23, 25.5, 29.5, 31.5], 0.65)), subway, 2);
+  add("subway-signal", "bass", "Tunnel Signal", "FM bass with an answer",
+    notes("rubber", [[0, 1.5, 38], [3, 1.2, 50], [5, 2, 38], [9, 1.5, 41], [12, 3, 38],
+      [16, 2, 38], [19.5, 1.25, 48], [22, 1.7, 45], [25, 1.9, 41], [29, 2.8, 38]], 0.9), subway, 2);
+  add("subway-coils", "bass", "Copper Coils", "Acid call and response",
+    notes("acid", [[0, 2.5, 38], [4.5, 1.2, 50], [7, 1, 45], [10, 1.5, 38], [13.5, 1.2, 41],
+      [17, 1.7, 38], [20, 1, 50], [22.5, 0.9, 48], [26.5, 2, 45], [30.5, 1.3, 38]], 0.87), subway, 2);
 
   const starter = [
     ["floor", "floor", "floor", "pulse", "floor", "floor", "pulse", "pulse"],

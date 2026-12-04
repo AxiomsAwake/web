@@ -1,14 +1,14 @@
 "use strict";
 
 (() => {
-  const { BAR_COUNT, MIN_BPM, MAX_BPM, tracks, packs, clips, byId } = window.AxiomLoops;
+  const { MIN_BPM, MAX_BPM, tracks, packs, clips, byId } = window.AxiomLoops;
   const {
     sceneNames, copyGrid, starterScene, countClips, hasClips, asNumber,
-    createProject, readProject, nextScene, exportOrder, remixGrid,
+    createProject, readProject, nextScene, exportOrder, exportBars, remixGrid, clipAt, placeClip, resizeGrid,
   } = window.AxiomProject;
   const { createPlayer, exportMix, waveform } = window.AxiomAudio;
-  const key = "axiomixer.project.v2";
-  const previousKey = "axiomixer.project.v1";
+  const key = "axiomixer.project.v3";
+  const previousKeys = ["axiomixer.project.v2", "axiomixer.project.v1"];
   const $ = id => document.getElementById(id);
   const icons = {
     play: "M6 3.5 14 8l-8 4.5z", pause: "M6 4v8m4-8v8", stop: "M5 5h6v6H5z",
@@ -69,7 +69,7 @@
 
   function loadProject() {
     try {
-      const saved = localStorage.getItem(key) ?? localStorage.getItem(previousKey);
+      const saved = [key, ...previousKeys].map(storageKey => localStorage.getItem(storageKey)).find(Boolean);
       if (saved) return readProject(JSON.parse(saved));
     } catch {}
     return createProject();
@@ -89,15 +89,18 @@
   const scenePads = [];
   let filter = "all";
   let pack = "all";
+  let length = 0;
   let picked = null;
+  let moveSource = null;
   let selected = null;
   let drag = null;
-  let dropTarget = null;
+  let dropSlots = [];
   let previewing = null;
   let starting = false;
   let currentBar = -1;
   let renderedPlayback = "";
   let levelShown = 0;
+  let mixerView;
 
   const player = createPlayer(() => project, () => {
     previewing = null;
@@ -109,22 +112,28 @@
   }
 
   function say(message) {
-    $("status").textContent = message;
+    if ($("status").textContent !== message) $("status").textContent = message;
   }
 
-  function waveCanvas(clip, large = false) {
-    if (!waves.has(clip.id)) waves.set(clip.id, waveform(clip));
+  function acted(type, detail = {}) {
+    document.dispatchEvent(new CustomEvent("axiomixer:action", { detail: { type, ...detail } }));
+  }
+
+  function waveCanvas(clip) {
+    const bins = 48;
+    if (!waves.has(clip.id)) waves.set(clip.id, waveform(clip, bins * clip.bars));
     const peaks = waves.get(clip.id);
     const canvas = document.createElement("canvas");
     canvas.width = 192;
-    canvas.height = large ? 52 : 42;
+    canvas.height = 42;
     canvas.className = "wave";
     canvas.setAttribute("aria-hidden", "true");
     const context = canvas.getContext("2d");
     context.fillStyle = tracks.find(track => track.id === clip.track).color;
+    const spacing = canvas.width / peaks.length;
     for (const [index, peak] of peaks.entries()) {
       const height = peak * canvas.height / 100;
-      context.fillRect(index * 4 + 0.5, (canvas.height - height) / 2, large ? 2.5 : 2.3, height);
+      context.fillRect((index + 0.125) * spacing, (canvas.height - height) / 2, spacing * 0.625, height);
     }
     return canvas;
   }
@@ -146,15 +155,17 @@
   }
 
   function pickClip(clip, fromKeyboard) {
+    moveSource = null;
     picked = picked === clip.id ? null : clip.id;
     selected = null;
     updateSounds();
     updateGrid();
     if (picked) {
       const row = tracks.findIndex(track => track.id === clip.track);
-      say(`Choose a bar in ${tracks[row].name} for ${clip.name}.`);
+      const spanLabel = clip.bars > 1 ? ` (${clip.bars} bars)` : "";
+      say(`Choose a start in ${tracks[row].name} for ${clip.name}${spanLabel}.`);
       if (fromKeyboard) {
-        cells[row][0].cell.focus();
+        cells[row][0].control.focus();
       } else if (window.matchMedia("(max-width: 760px)").matches) {
         cells[row][0].slot.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
@@ -173,6 +184,7 @@
     updateSounds();
     try {
       await player.preview(clip);
+      if (previewing === clip.id) acted("preview", { track: clip.track, clipId: clip.id });
     } catch (error) {
       console.error(error);
       previewing = null;
@@ -189,15 +201,21 @@
   }
 
   function endDrag() {
-    dropTarget?.classList.remove("drop-target");
-    dropTarget = null;
+    showDrop([]);
     drag = null;
     updateTargeting();
   }
 
+  function showDrop(slots) {
+    for (const slot of dropSlots) slot.classList.remove("drop-target");
+    dropSlots = slots;
+    for (const slot of dropSlots) slot.classList.add("drop-target");
+  }
+
   function renderSounds() {
     const shown = discoveryOrder.filter(clip =>
-      (filter === "all" || clip.track === filter) && (pack === "all" || clip.pack === pack));
+      (filter === "all" || clip.track === filter) && (pack === "all" || clip.pack === pack) &&
+      (length === 0 || clip.bars === length));
     $("loop-count").textContent = `${shown.length} loops`;
     $("sounds").replaceChildren();
     for (const clip of shown) {
@@ -213,12 +231,19 @@
       const preview = button("preview icon-button", null, `Preview ${clip.name}`, "play");
       preview.addEventListener("click", () => togglePreview(clip));
       const choose = button("pick", null, `Pick ${clip.name}, ${track.name}`);
-      choose.append(span("sound-name", clip.name), span("sound-detail", clip.detail));
+      choose.append(span("sound-name", clip.name),
+        span("sound-detail", clip.bars > 1 ? `${clip.bars} bars · ${clip.detail}` : clip.detail));
       choose.addEventListener("click", event => pickClip(clip, event.detail === 0));
       const grip = span("sound-grip");
       setIcon(grip, "grip");
       card.append(preview, choose, waveCanvas(clip), grip);
       $("sounds").append(card);
+    }
+    if (shown.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "empty-sounds";
+      empty.textContent = "No sounds match these filters.";
+      $("sounds").append(empty);
     }
     updateSounds();
   }
@@ -226,6 +251,7 @@
   function updateSounds() {
     for (const card of $("sounds").children) {
       const { id } = card.dataset;
+      if (!id) continue;
       const active = previewing === id;
       const preview = card.querySelector(".preview");
       card.classList.toggle("picked", picked === id);
@@ -237,32 +263,42 @@
   }
 
   function renderScenes() {
-    for (const [index, name] of sceneNames.entries()) {
+    for (const index of sceneNames.keys()) {
       const code = String.fromCharCode(65 + index);
-      const control = button("scene", null, `Scene ${code}: ${name}`);
-      const label = span("scene-title", name);
-      label.prepend(span("scene-code", code));
+      const control = button("scene");
+      const name = span("scene-name");
+      const label = span("scene-title");
+      label.append(span("scene-code", code), name);
       const activity = span("scene-activity");
       activity.setAttribute("aria-hidden", "true");
-      activity.append(...Array.from({ length: BAR_COUNT }, () => document.createElement("i")));
+      const length = span("scene-length");
       const state = span("scene-state");
       state.setAttribute("aria-hidden", "true");
       control.setAttribute("aria-keyshortcuts", String(index + 1));
-      control.append(label, activity, state);
+      control.append(label, activity, length, state);
       control.addEventListener("click", () => selectScene(index));
-      scenePads.push({ control, activity, state });
+      scenePads.push({ control, activity, length, state, code, name });
       $("scenes").append(control);
     }
   }
 
   function renderSceneState() {
-    for (const [index, { control, activity }] of scenePads.entries()) {
+    for (const [index, { control, activity, length, code, name }] of scenePads.entries()) {
       const grid = project.scenes[index];
+      const bars = grid[0].length;
+      const title = project.sectionNames[index];
+      name.textContent = title;
+      control.setAttribute("aria-label", `Scene ${code}: ${title}`);
+      length.textContent = `${bars} ${bars === 1 ? "bar" : "bars"}`;
+      if (activity.childElementCount !== bars) {
+        activity.style.setProperty("--bars", bars);
+        activity.replaceChildren(...Array.from({ length: bars }, () => document.createElement("i")));
+      }
       control.setAttribute("aria-pressed", String(index === project.selectedScene));
       const count = countClips(grid);
       control.title = count === 0 ? "Empty scene" : `${count} clips · Key ${index + 1}`;
       for (const [bar, block] of [...activity.children].entries()) {
-        const layers = grid.filter(track => track[bar]).length;
+        const layers = grid.filter(track => clipAt(track, bar)).length;
         block.style.setProperty("--layers", layers);
       }
     }
@@ -271,20 +307,26 @@
   }
 
   function selectScene(index, launch = true) {
+    if (moveSource) {
+      moveSource = null;
+      picked = null;
+      updateSounds();
+    }
     project.selectedScene = index;
     selected = null;
     endDrag();
     const changing = player.position().scene !== index || player.queued !== null;
     if (player.running && launch && changing) {
       player.launch(index);
-      say(`${sceneNames[index]} queued for the next available bar.`);
+      say(`${project.sectionNames[index]} queued for the next available bar.`);
     } else {
       if (!player.running) player.cue(index);
-      say(`${sceneNames[index]} ready to edit.`);
+      say(`${project.sectionNames[index]} ready to edit.`);
     }
     save();
     updateGrid();
     drawTransport();
+    if (launch) acted("cue", { scene: index });
   }
 
   function remember(entry) {
@@ -297,12 +339,19 @@
     const before = currentGrid();
     const after = copyGrid(before);
     change(after);
-    if (after.every((lane, row) => lane.every((id, col) => id === before[row][col]))) return;
+    if (after.every((lane, row) => lane.length === before[row].length &&
+      lane.every((id, col) => id === before[row][col]))) return false;
     remember({ scene: project.selectedScene, before, after });
     project.scenes[project.selectedScene] = after;
+    if (moveSource) {
+      moveSource = null;
+      picked = null;
+      updateSounds();
+    }
     save();
     updateGrid();
     say(message);
+    return true;
   }
 
   function place(row, col, clipId, source, copy) {
@@ -313,97 +362,164 @@
     }
     if (source?.row === row && source.col === col) return;
     const moving = source && !copy;
-    const existing = currentGrid()[row][col];
+    const result = placeClip(currentGrid()[row], col, clip, moving ? source.col : null);
+    if (result.error) {
+      say(result.error);
+      return;
+    }
     picked = null;
+    moveSource = null;
     selected = { row, col };
-    mutateGrid(grid => {
-      if (moving) grid[source.row][source.col] = existing;
-      grid[row][col] = clipId;
-    }, `${clip.name} ${moving ? "moved to" : "placed in"} bar ${col + 1}.`);
+    const bars = clip.bars > 1 ? `bars ${col + 1}–${col + clip.bars}` : `bar ${col + 1}`;
+    const changed = mutateGrid(grid => { grid[row] = result.lane; },
+      `${clip.name} ${moving ? "moved to" : "placed in"} ${bars}.`);
     updateSounds();
-    updateGrid();
+    updateTargeting();
+    if (!drag) cells[row][col].control.focus({ preventScroll: true });
+    if (changed) acted("place", { track: clip.track, clipId, scene: project.selectedScene, bar: col });
   }
 
   function remove(row, col) {
-    const clip = byId.get(currentGrid()[row][col]);
-    if (!clip) return;
+    const placement = clipAt(currentGrid()[row], col);
+    if (!placement) return;
     selected = null;
-    mutateGrid(grid => { grid[row][col] = null; }, `Removed ${clip.name} from bar ${col + 1}.`);
-    cells[row][col].cell.focus({ preventScroll: true });
+    mutateGrid(grid => { grid[row][placement.start] = null; }, `Removed ${placement.clip.name}.`);
+    cells[row][col].control.focus({ preventScroll: true });
   }
 
   function selectCell(row, col) {
     if (picked) {
-      place(row, col, picked);
+      place(row, col, picked, moveSource);
       return;
     }
-    const id = currentGrid()[row][col];
-    selected = { row, col };
+    const placement = clipAt(currentGrid()[row], col);
+    selected = { row, col: placement?.start ?? col };
     updateTargeting();
-    say(id ? `Selected ${byId.get(id).name} in bar ${col + 1}.` : "Choose a loop from the library to fill this bar.");
+    say(placement ? `Selected ${placement.clip.name}.` : "Choose a loop from the library to fill this bar.");
+  }
+
+  function gridKeys(event, row, start, width = 1) {
+    const target = {
+      ArrowLeft: [row, start - 1], ArrowRight: [row, start + width],
+      ArrowUp: [row - 1, start], ArrowDown: [row + 1, start],
+    }[event.key];
+    if (target) {
+      event.preventDefault();
+      cells[target[0]]?.[target[1]]?.control.focus();
+    }
+    if (event.key === "Delete" || event.key === "Backspace") {
+      event.preventDefault();
+      event.stopPropagation();
+      remove(row, start);
+    }
+  }
+
+  function columnAt(row, x) {
+    const lane = cells[row];
+    const index = lane.findIndex(({ slot }) => x <= slot.getBoundingClientRect().right + 2.5);
+    return index < 0 ? lane.length - 1 : index;
+  }
+
+  function bindLaneDrag(lane, row) {
+    lane.addEventListener("dragover", event => {
+      const clip = byId.get(drag?.id);
+      if (!clip || clip.track !== tracks[row].id || event.target.closest(".track-label")) return;
+      event.preventDefault();
+      const copy = !Number.isInteger(drag.row) || event.ctrlKey || event.metaKey;
+      const col = columnAt(row, event.clientX) - (drag.grab ?? 0);
+      const result = placeClip(currentGrid()[row], col, clip, copy ? null : drag.col);
+      event.dataTransfer.dropEffect = result.error ? "none" : copy ? "copy" : "move";
+      showDrop(result.error ? [] : cells[row].slice(col, col + clip.bars).map(item => item.slot));
+      if (result.error) say(result.error);
+    });
+    lane.addEventListener("dragleave", event => {
+      if (!lane.contains(event.relatedTarget)) showDrop([]);
+    });
+    lane.addEventListener("drop", event => {
+      if (!drag || event.target.closest(".track-label")) return;
+      event.preventDefault();
+      const col = columnAt(row, event.clientX) - (drag.grab ?? 0);
+      const source = Number.isInteger(drag.row) ? drag : null;
+      place(row, col, drag.id, source, event.ctrlKey || event.metaKey);
+      endDrag();
+    });
   }
 
   function addSlot(lane, row, col) {
     const slot = document.createElement("div");
     slot.className = "slot";
-    const cell = button("cell");
-    const removeButton = button("clip-remove", null, `Remove clip from ${tracks[row].name}, bar ${col + 1}`, "close");
-    removeButton.tabIndex = -1;
-    removeButton.addEventListener("click", () => remove(row, col));
+    slot.style.gridColumn = col + 2;
+    const cell = button("cell", null, `${tracks[row].name}, bar ${col + 1}, empty`);
+    cell.append(span("empty-dot"));
     cell.addEventListener("click", () => selectCell(row, col));
-    cell.addEventListener("keydown", event => {
-      const delta = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[event.key];
-      if (delta) {
-        event.preventDefault();
-        const target = cells[row + delta[0]]?.[col + delta[1]];
-        target?.cell.focus();
-      }
-      if (event.key === "Delete" || event.key === "Backspace") {
-        event.preventDefault();
-        event.stopPropagation();
-        remove(row, col);
-      }
-    });
-    cell.addEventListener("dragstart", event => {
-      const id = currentGrid()[row][col];
-      if (!id) return;
-      beginDrag(event, { id, row, col });
-    });
-    cell.addEventListener("dragend", endDrag);
-    slot.addEventListener("dragover", event => {
-      if (!drag || byId.get(drag.id).track !== tracks[row].id) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = !Number.isInteger(drag.row) || event.ctrlKey || event.metaKey ? "copy" : "move";
-      if (slot !== dropTarget) {
-        dropTarget?.classList.remove("drop-target");
-        dropTarget = slot;
-        slot.classList.add("drop-target");
-      }
-    });
-    slot.addEventListener("dragleave", event => {
-      if (slot.contains(event.relatedTarget)) return;
-      slot.classList.remove("drop-target");
-      if (dropTarget === slot) dropTarget = null;
-    });
-    slot.addEventListener("drop", event => {
-      if (!drag) return;
-      event.preventDefault();
-      const source = Number.isInteger(drag.row) ? drag : null;
-      place(row, col, drag.id, source, event.ctrlKey || event.metaKey);
-      endDrag();
-    });
-    slot.append(cell, removeButton);
+    cell.addEventListener("keydown", event => gridKeys(event, row, col));
+    slot.append(cell);
     lane.append(slot);
-    return { slot, cell, removeButton, id: undefined };
+    return { slot, cell, control: cell };
   }
 
-  function renderTimeline() {
+  function createClipBlock(row, col, clip) {
+    const block = document.createElement("div");
+    block.className = "clip-block";
+    block.style.gridColumn = `${col + 2} / span ${clip.bars}`;
+    block.dataset.start = col;
+    block.dataset.bars = clip.bars;
+    const range = clip.bars === 1 ? `bar ${col + 1}` : `bars ${col + 1}–${col + clip.bars}`;
+    const control = button("cell clip", null, `${tracks[row].name}, ${range}, ${clip.name}`);
+    control.draggable = true;
+    control.append(span("clip-name", clip.name), waveCanvas(clip));
+    if (clip.bars > 1) control.append(span("clip-length", `${clip.bars} bars`));
+    control.addEventListener("click", event => selectCell(row, event.detail ? columnAt(row, event.clientX) : col));
+    control.addEventListener("keydown", event => gridKeys(event, row, col, clip.bars));
+    control.addEventListener("dragstart", event => {
+      beginDrag(event, { id: clip.id, row, col, grab: Math.max(0, columnAt(row, event.clientX) - col) });
+    });
+    const removeButton = button("clip-remove", null, `Remove ${clip.name}`, "close");
+    removeButton.tabIndex = -1;
+    removeButton.addEventListener("click", () => remove(row, col));
+    block.append(control, removeButton);
+    return { block, control };
+  }
+
+  function renderLane(row, grid) {
+    const entry = channelControls[row];
+    const signature = grid.join(",");
+    if (entry.signature === signature) return;
+    entry.signature = signature;
+    for (const block of entry.blocks) block.remove();
+    entry.blocks = [];
+    for (const item of cells[row]) {
+      item.cell.hidden = false;
+      item.control = item.cell;
+      item.block = null;
+    }
+    for (const [col, id] of grid.entries()) {
+      const clip = byId.get(id);
+      if (!clip) continue;
+      const { block, control } = createClipBlock(row, col, clip);
+      for (const item of cells[row].slice(col, col + clip.bars)) {
+        item.cell.hidden = true;
+        item.control = control;
+        item.block = block;
+      }
+      if (currentBar >= col && currentBar < col + clip.bars) block.classList.add("current");
+      entry.blocks.push(block);
+      cells[row][col].slot.after(block);
+    }
+  }
+
+  function renderTimeline(bars) {
+    headers.length = 0;
+    cells.length = 0;
+    channelControls.length = 0;
+    currentBar = -1;
     const board = document.createElement("div");
     board.className = "board";
+    board.style.setProperty("--bars", bars);
     const ruler = document.createElement("div");
     ruler.className = "ruler grid-row";
     ruler.append(span("track-head", "Tracks / bars"));
-    for (let bar = 0; bar < BAR_COUNT; bar += 1) {
+    for (let bar = 0; bar < bars; bar += 1) {
       const header = button("bar", String(bar + 1).padStart(2, "0"), `Cue bar ${bar + 1}`);
       header.addEventListener("click", async () => {
         const wasPlaying = player.running;
@@ -411,6 +527,7 @@
         if (wasPlaying) await start();
         else drawTransport();
         say(`Cued bar ${bar + 1}.`);
+        acted("bar-cue", { scene: project.selectedScene, bar });
       });
       headers.push(header);
       ruler.append(header);
@@ -421,6 +538,7 @@
       const lane = document.createElement("div");
       lane.className = "lane grid-row";
       lane.style.setProperty("--track", track.color);
+      bindLaneDrag(lane, row);
       const label = document.createElement("div");
       label.className = "track-label";
       const name = span("track-name", track.name);
@@ -434,8 +552,7 @@
         const control = button("lane-button", text, `${labelText} ${track.name}`);
         control.title = `${labelText} ${track.name}`;
         control.addEventListener("click", () => {
-          project.lanes[row][field] = !project.lanes[row][field];
-          mixChanged();
+          changeMix(row, field, !project.lanes[row][field]);
           say(`${labelText} ${project.lanes[row][field] ? "on" : "off"} for ${track.name}.`);
         });
         actions.append(control);
@@ -447,60 +564,48 @@
       fader.max = "100";
       fader.value = project.lanes[row].volume;
       fader.setAttribute("aria-label", `${track.name} volume`);
-      fader.addEventListener("input", () => {
-        project.lanes[row].volume = Number(fader.value);
-        mixChanged();
-      });
+      fader.addEventListener("input", () => changeMix(row, "volume", Number(fader.value)));
       actions.append(fader);
       label.append(name, actions);
       lane.append(label);
-      channelControls.push({ lane, mute: actions.children[0], solo: actions.children[1], fader });
-      cells.push(Array.from({ length: BAR_COUNT }, (_, col) => addSlot(lane, row, col)));
+      channelControls.push({ lane, mute: actions.children[0], solo: actions.children[1], fader, blocks: [] });
+      cells.push(Array.from({ length: bars }, (_, col) => addSlot(lane, row, col)));
       board.append(lane);
     }
-    $("timeline").append(board);
+    $("timeline").replaceChildren(board);
+    updateChannels();
   }
 
   function updateGrid() {
     const grid = currentGrid();
+    const bars = grid[0].length;
+    if (headers.length !== bars) renderTimeline(bars);
     const count = countClips(grid);
-    for (const [row, lane] of cells.entries()) {
-      for (const [col, item] of lane.entries()) {
-        const id = grid[row][col];
-        if (id === item.id) continue;
-        item.id = id;
-        const clip = byId.get(id);
-        item.cell.draggable = Boolean(clip);
-        item.slot.classList.toggle("filled", Boolean(clip));
-        item.removeButton.hidden = !clip;
-        item.cell.setAttribute("aria-label", `${tracks[row].name}, bar ${col + 1}, ${clip?.name ?? "empty"}`);
-        item.cell.replaceChildren();
-        if (clip) item.cell.append(span("clip-name", clip.name), waveCanvas(clip, true));
-        else item.cell.append(span("empty-dot"));
-      }
-    }
-    $("clip-count").textContent = `${count} ${count === 1 ? "clip" : "clips"}`;
+    grid.forEach((lane, row) => renderLane(row, lane));
+    $("section-bars").value = bars;
+    $("clip-count").textContent = `${bars} ${bars === 1 ? "bar" : "bars"} · ${count} ${count === 1 ? "clip" : "clips"}`;
     $("undo").disabled = undoStack.length === 0;
     $("redo").disabled = redoStack.length === 0;
     $("clear").disabled = count === 0;
     $("remix").disabled = count === 0;
     const order = exportOrder(project);
-    const exportBars = order.length * BAR_COUNT;
     $("export").disabled = !order.some(hasClips) || $("export").dataset.busy === "true";
-    $("export").title = project.chain ? `Export the ${exportBars}-bar scene chain` : "Export this scene";
+    $("export").title = project.chain ? `Export the ${exportBars(project)}-bar scene chain` : "Export this scene";
     renderSceneState();
     updateTargeting();
   }
 
   function updateTargeting() {
     const target = byId.get(drag?.id ?? picked);
+    $("move-clip").hidden = !moveSource && (Boolean(picked) || !selected ||
+      !clipAt(currentGrid()[selected.row], selected.col));
+    $("move-clip").textContent = moveSource ? "Cancel move" : "Move clip";
     for (const [row, lane] of cells.entries()) {
       const matching = target?.track === tracks[row].id;
       channelControls[row].lane.classList.toggle("matching", matching);
-      for (const [col, item] of lane.entries()) {
-        const focused = selected?.row === row && selected?.col === col;
-        item.cell.setAttribute("aria-pressed", String(focused));
-        item.slot.classList.toggle("selected", focused);
+      const selectedControl = selected?.row === row ? lane[selected.col]?.control : null;
+      for (const control of new Set(lane.map(item => item.control))) {
+        control.setAttribute("aria-pressed", String(control === selectedControl));
       }
     }
   }
@@ -514,6 +619,7 @@
       controls.fader.value = project.lanes[row].volume;
       controls.lane.classList.toggle("inaudible", mute || (soloing && !solo));
     }
+    mixerView?.refresh();
   }
 
   function mixChanged() {
@@ -522,10 +628,22 @@
     updateChannels();
   }
 
+  function changeMix(row, field, value) {
+    if (project.lanes[row][field] === value) return;
+    project.lanes[row][field] = value;
+    mixChanged();
+    const detail = { track: tracks[row].id, field, value };
+    if (field === "mute") acted("mute", detail);
+    if (["tone", "echo", "room"].includes(field)) acted("effect", detail);
+  }
+
   async function start() {
     if (starting) return;
     starting = true;
-    try { await player.play(); }
+    try {
+      await player.play();
+      if (player.running) acted("play", { scene: player.position().scene });
+    }
     catch (error) {
       console.error(error);
       say("Couldn't start audio in this browser.");
@@ -540,12 +658,14 @@
     const beat = Math.floor(progress * 4) + 1;
     const position = `${String(bar + 1).padStart(2, "0")}.${beat}`;
     if ($("position").value !== position) $("position").value = position;
-    const highlightedBar = scene === project.selectedScene ? bar : -1;
+    const highlightedBar = scene === project.selectedScene && headers[bar] ? bar : -1;
     if (currentBar !== highlightedBar) {
       for (const header of headers) header.classList.remove("current");
       for (const lane of cells) {
-        if (currentBar >= 0) lane[currentBar].slot.classList.remove("current");
-        if (highlightedBar >= 0) lane[highlightedBar].slot.classList.add("current");
+        lane[currentBar]?.slot.classList.remove("current");
+        lane[currentBar]?.block?.classList.remove("current");
+        lane[highlightedBar]?.slot.classList.add("current");
+        lane[highlightedBar]?.block?.classList.add("current");
       }
       if (highlightedBar >= 0) headers[highlightedBar].classList.add("current");
       currentBar = highlightedBar;
@@ -574,6 +694,7 @@
     for (const [i, segment] of [...$("level").children].entries()) {
       segment.classList.toggle("lit", levelShown * 12 > i + 0.65);
     }
+    mixerView?.draw();
   }
 
   function togglePlay() {
@@ -597,7 +718,7 @@
   function setTempo(input) {
     project.bpm = asNumber(input, MIN_BPM, MAX_BPM, project.bpm);
     $("bpm").value = project.bpm;
-    save();
+    mixChanged();
   }
 
   function useHistory(from, to, direction) {
@@ -606,6 +727,7 @@
     to.push(entry);
     selected = null;
     picked = null;
+    moveSource = null;
     if (entry.scene === undefined) {
       applyProject(readProject(entry[direction]));
     } else {
@@ -622,6 +744,8 @@
     project = next;
     selected = null;
     picked = null;
+    moveSource = null;
+    endDrag();
     player.cue(project.selectedScene);
     player.stopPreview();
     $("bpm").value = project.bpm;
@@ -631,6 +755,29 @@
     updateChannels();
     updateGrid();
     drawTransport();
+  }
+
+  function openStudioProject(input, label) {
+    const next = readProject(input);
+    remember({ before: readProject(project), after: next });
+    applyProject(readProject(next));
+    say(`${label} opened. Undo to restore your last mix.`);
+  }
+
+  function resizeSection(bars) {
+    const result = resizeGrid(currentGrid(), bars);
+    if (result.error) {
+      $("section-bars").value = currentGrid()[0].length;
+      say(result.error);
+      return;
+    }
+    selected = null;
+    endDrag();
+    if (mutateGrid(grid => result.grid.forEach((lane, row) => { grid[row] = lane; }),
+      `${project.sectionNames[project.selectedScene]} is ${bars} ${bars === 1 ? "bar" : "bars"} long.`)) {
+      drawTransport();
+      acted("resize", { scene: project.selectedScene, bars });
+    }
   }
 
   function download(blob, filename) {
@@ -654,6 +801,23 @@
   $("bpm-down").addEventListener("click", () => setTempo(project.bpm - 1));
   $("bpm-up").addEventListener("click", () => setTempo(project.bpm + 1));
   $("bpm").addEventListener("change", event => setTempo(event.target.valueAsNumber));
+  $("section-bars").addEventListener("change", event => resizeSection(event.target.valueAsNumber));
+  $("move-clip").addEventListener("click", () => {
+    if (moveSource) {
+      moveSource = null;
+      picked = null;
+      updateTargeting();
+      say("Move cancelled.");
+      return;
+    }
+    const { row, col } = selected;
+    const { clip } = clipAt(currentGrid()[row], col);
+    moveSource = { row, col };
+    picked = clip.id;
+    updateTargeting();
+    say(`Choose a new starting bar for ${clip.name}.`);
+    cells[row][col].control.focus({ preventScroll: true });
+  });
   $("volume").addEventListener("input", event => {
     project.volume = Number(event.target.value);
     mixChanged();
@@ -672,7 +836,7 @@
   });
   $("demo").addEventListener("click", () => {
     selected = null;
-    const next = starterScene(project.selectedScene);
+    const next = starterScene(project.selectedScene, currentGrid()[0].length);
     mutateGrid(grid => next.forEach((lane, row) => { grid[row] = lane; }), "Starter mix loaded for this scene.");
   });
   $("chain").addEventListener("click", () => {
@@ -688,6 +852,10 @@
     pack = event.target.value;
     renderSounds();
   });
+  $("phrase-length").addEventListener("change", event => {
+    length = Number(event.target.value);
+    renderSounds();
+  });
   $("export").addEventListener("click", async () => {
     const control = $("export");
     control.dataset.busy = "true";
@@ -696,9 +864,10 @@
     try {
       const snapshot = readProject(project);
       const blob = await exportMix(snapshot);
-      const name = snapshot.chain ? "scene-chain" : sceneNames[snapshot.selectedScene].toLowerCase();
+      const section = snapshot.sectionNames[snapshot.selectedScene].toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const name = snapshot.chain ? "scene-chain" : section.replace(/^-|-$/g, "") || "section";
       download(blob, `axiomixer-${name}.wav`);
-      say(`Exported ${exportOrder(snapshot).length * BAR_COUNT} bars to WAV.`);
+      say(`Exported ${exportBars(snapshot)} bars to WAV.`);
     } catch (error) {
       console.error(error);
       say("Couldn't export WAV in this browser.");
@@ -724,17 +893,14 @@
     if (!file) return;
     try {
       if (file.size > 256000) throw new Error("Project file is too large.");
-      const next = readProject(JSON.parse(await file.text()));
-      remember({ before: readProject(project), after: next });
-      applyProject(readProject(next));
+      openStudioProject(JSON.parse(await file.text()), "Project");
       $("project-dialog").close();
-      say("Project opened. Undo to get back to your previous project.");
     } catch {
       $("project-status").textContent = "Choose a valid Axiomixer project file.";
     }
   });
   document.addEventListener("keydown", event => {
-    if ($("help").open || $("project-dialog").open || event.target.matches("input, textarea, select, [contenteditable]")) return;
+    if (document.querySelector("dialog[open]") || event.target.closest("input, textarea, select, summary, [contenteditable]")) return;
     if (event.code === "Space" && !event.target.closest("button")) {
       event.preventDefault();
       togglePlay();
@@ -754,6 +920,7 @@
     }
     if (event.key === "Escape" && picked) {
       picked = null;
+      moveSource = null;
       updateGrid();
       updateSounds();
       say("Drop loops into their matching tracks.");
@@ -763,7 +930,8 @@
   renderFilters();
   renderSounds();
   renderScenes();
-  renderTimeline();
+  mixerView = window.AxiomMixer.mount({ root: $("mixer-panel"), getProject: () => project, changeMix, player });
+  window.AxiomStudio.mount({ root: $("studio-tools"), getProject: () => project, loadProject: openStudioProject });
   applyProject(project, false);
   setInterval(drawTransport, 40);
 })();

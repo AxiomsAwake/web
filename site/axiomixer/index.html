@@ -6,9 +6,13 @@
   <meta name="theme-color" content="#101513">
   <title>Axiomixer · Loop Studio</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="mixer.css">
   <script defer src="loops.js"></script>
   <script defer src="project.js"></script>
   <script defer src="audio.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="mixer.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -25,7 +29,7 @@
   <main class="page">
     <section class="cover" aria-labelledby="studio-title">
       <div class="cover-copy">
-        <p class="pack"><span aria-hidden="true"></span> 45 original loops <span aria-hidden="true"></span> D minor</p>
+        <p class="pack"><span aria-hidden="true"></span> 55 original loops <span aria-hidden="true"></span> D minor</p>
         <h1 id="studio-title">Loop Studio<span>.</span></h1>
         <p>Drag in a beat. Layer a sound. Make it yours.</p>
       </div>
@@ -55,13 +59,27 @@
       </div>
     </section>
 
+    <div id="studio-tools"></div>
+    <div id="mixer-panel"></div>
+
     <div class="studio">
       <aside class="panel library" aria-labelledby="library-title">
         <div class="panel-heading library-heading">
           <h2 id="library-title">Sound library</h2>
           <span class="tag" id="loop-count"></span>
         </div>
-        <label class="pack-picker" for="pack"><span>Sound pack</span><select id="pack"></select></label>
+        <div class="library-pickers">
+          <label class="pack-picker" for="pack"><span>Sound pack</span><select id="pack"></select></label>
+          <label class="pack-picker" for="phrase-length">
+            <span>Length</span>
+            <select id="phrase-length">
+              <option value="0">Any length</option>
+              <option value="1">1 bar</option>
+              <option value="2">2 bars</option>
+              <option value="4">4 bars</option>
+            </select>
+          </label>
+        </div>
         <div class="filters" id="filters" aria-label="Filter sounds"></div>
         <ul class="sounds" id="sounds" aria-label="Sounds"></ul>
         <p class="library-hint"><span data-icon="grip" aria-hidden="true"></span> Drag a loop or tap to pick it up.</p>
@@ -71,9 +89,12 @@
         <div class="panel-heading arrange-heading">
           <div>
             <h2 id="arrange-title">Arrangement</h2>
-            <p>8 bars <span aria-hidden="true">·</span> <span id="clip-count"></span></p>
+            <p><span id="clip-count"></span></p>
           </div>
           <div class="arrange-actions">
+            <label class="section-size" for="section-bars">Bars
+              <input type="number" id="section-bars" min="1" max="16" value="8" inputmode="numeric" aria-label="Section length in bars">
+            </label>
             <button type="button" class="button quiet" id="undo" data-icon="undo">Undo</button>
             <button type="button" class="button quiet icon-button redo" id="redo" data-icon="redo" aria-label="Redo" title="Redo"></button>
             <button type="button" class="button quiet remix" id="remix" data-icon="shuffle">Remix</button>
@@ -92,6 +113,7 @@
         <div class="arrange-footer">
           <span class="loop-status" data-icon="repeat">Loop on</span>
           <p id="status" role="status">Drop loops into their matching tracks.</p>
+          <button type="button" class="button quiet" id="move-clip" hidden>Move clip</button>
           <span class="keyboard-tip"><kbd>Space</kbd> Play / pause</span>
         </div>
       </section>
@@ -103,9 +125,9 @@
       <div class="dialog-heading"><h2 id="help-title">How to play</h2><button type="submit" class="button icon-button" data-icon="close" aria-label="Close help"></button></div>
       <ol>
         <li><strong>Find a sound.</strong> Press the triangle beside any loop to preview it.</li>
-        <li><strong>Build your mix.</strong> Drag the loop onto a bar in its matching track, or choose a sound and then choose a bar.</li>
-        <li><strong>Play and tweak.</strong> The eight bars repeat. Drag a placed loop to move it or hold Ctrl or ⌘ while dragging to copy. Select a clip and press Delete to remove it.</li>
-        <li><strong>Make it a set.</strong> Each scene has its own eight bars. Pick a scene while playing to queue it on the beat. Turn on <strong>Chain scenes</strong> to play and export filled scenes in A–D order.</li>
+        <li><strong>Build your mix.</strong> Drag a loop onto its starting bar in the matching track, or choose a sound and then choose a bar. Phrases can span two or four bars.</li>
+        <li><strong>Play and tweak.</strong> Grab any part of a clip to move the whole phrase, or select it and choose Move clip. Hold Ctrl or ⌘ while dragging to copy. Press Delete to remove a selected clip.</li>
+        <li><strong>Make it a set.</strong> Set the number of bars for each section. Pick a scene while playing to queue it on the beat. Turn on <strong>Chain scenes</strong> to play and export filled scenes in A–D order.</li>
       </ol>
       <p><strong>Remix</strong> swaps sounds while keeping your clip placement. <strong>Project</strong> saves or opens an editable file.</p>
       <button type="submit" class="button primary">Back to the mix</button>

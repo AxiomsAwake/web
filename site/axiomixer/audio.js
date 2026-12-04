@@ -2,7 +2,7 @@
 
 window.AxiomAudio = (() => {
   const { BAR_COUNT, tracks, byId } = window.AxiomLoops;
-  const { nextScene, exportOrder } = window.AxiomProject;
+  const { nextScene, exportOrder, clipAt } = window.AxiomProject;
   const RATE = 32000;
   const TAU = Math.PI * 2;
   const barSeconds = bpm => 240 / bpm;
@@ -132,7 +132,7 @@ window.AxiomAudio = (() => {
 
   function synthesize(clip, bpm) {
     const stepSeconds = barSeconds(bpm) / 16;
-    const samples = new Float32Array(Math.ceil(16 * stepSeconds * RATE));
+    const samples = new Float32Array(Math.ceil(clip.bars * 16 * stepSeconds * RATE));
     const random = randomGenerator(clip.seed);
     for (const event of clip.events) {
       const start = Math.round(event.step * stepSeconds * RATE);
@@ -166,16 +166,66 @@ window.AxiomAudio = (() => {
 
   function connectMixer(context, destination) {
     const master = context.createGain();
-    master.connect(destination);
-    const lanes = tracks.map(track => {
+    const song = context.createGain();
+    song.connect(master);
+    // Leave room before the final compressor so a busy mix stays clean in both
+    // the live player and the offline renderer.
+    const limiter = context.createDynamicsCompressor();
+    limiter.threshold.value = -5;
+    limiter.knee.value = 0;
+    limiter.ratio.value = 16;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.12;
+    master.connect(limiter);
+    limiter.connect(destination);
+    const lanes = tracks.map((track, row) => {
       const gain = context.createGain();
+      const tone = context.createBiquadFilter();
+      tone.type = "lowpass";
+      tone.frequency.value = 18000;
+      const echoSend = context.createGain();
+      const echo = context.createDelay(1.2);
+      const echoFeedback = context.createGain();
+      const echoReturn = context.createGain();
+      echo.delayTime.value = 0.28;
+      echoFeedback.gain.value = 0.22;
+      echo.connect(echoFeedback);
+      echoFeedback.connect(echo);
+      echo.connect(echoReturn);
+      const roomSend = context.createGain();
+      const room = context.createConvolver();
+      const roomReturn = context.createGain();
+      const irLength = Math.floor(context.sampleRate * 0.62);
+      const impulse = context.createBuffer(2, irLength, context.sampleRate);
+      for (let channel = 0; channel < 2; channel += 1) {
+        const data = impulse.getChannelData(channel);
+        let seed = 801 + channel * 977 + row;
+        for (let i = 0; i < data.length; i += 1) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          data[i] = (seed / 2147483648 - 1) * (1 - i / data.length) ** 3.4;
+        }
+      }
+      room.buffer = impulse;
       const pan = context.createStereoPanner();
       pan.pan.value = track.pan;
-      gain.connect(pan);
-      pan.connect(master);
-      return gain;
+      const output = context.createGain();
+      const meter = context.createAnalyser();
+      meter.fftSize = 256;
+      gain.connect(tone);
+      tone.connect(pan);
+      tone.connect(echoSend);
+      echoSend.connect(echo);
+      echoReturn.connect(pan);
+      tone.connect(roomSend);
+      roomSend.connect(room);
+      room.connect(roomReturn);
+      roomReturn.connect(pan);
+      pan.connect(output);
+      output.connect(meter);
+      meter.connect(song);
+      return { input: gain, output, pan, tone, echo, echoSend, echoReturn, roomSend, roomReturn, meter };
     });
-    return { master, lanes };
+    return { master, song, lanes };
   }
 
   function applyMix(graph, project, now, smooth = false) {
@@ -185,9 +235,22 @@ window.AxiomAudio = (() => {
     }
     const soloing = project.lanes.some(lane => lane.solo);
     for (const [row, lane] of project.lanes.entries()) {
-      set(graph.lanes[row].gain, lane.mute || (soloing && !lane.solo) ? 0 : lane.volume / 100);
+      const chain = graph.lanes[row];
+      const enabled = !lane.mute && (!soloing || lane.solo);
+      set(chain.input.gain, enabled ? clamp((lane.volume ?? 86) / 100, 0, 1) : 0);
+      set(chain.output.gain, enabled ? 1 : 0);
+      set(chain.pan.pan, clamp((lane.pan ?? (tracks[row].pan ?? 0) * 100) / 100, -1, 1));
+      const tone = clamp(lane.tone ?? 100, 0, 100) / 100;
+      set(chain.tone.frequency, 280 + tone * tone * 17720);
+      const echo = clamp(lane.echo ?? 0, 0, 100) / 100;
+      set(chain.echo.delayTime, 45 / project.bpm);
+      set(chain.echoSend.gain, echo * 0.62);
+      set(chain.echoReturn.gain, echo * 0.42);
+      const room = clamp(lane.room ?? 0, 0, 100) / 100;
+      set(chain.roomSend.gain, room * 0.85);
+      set(chain.roomReturn.gain, room * 0.5);
     }
-    set(graph.master.gain, project.volume * 0.0087);
+    set(graph.master.gain, (project.volume ?? 82) * 0.0087);
   }
 
   function createBuffer(context, clip, bpm) {
@@ -209,6 +272,8 @@ window.AxiomAudio = (() => {
     let context;
     let mixer;
     let analyser;
+    let laneAnalysers = [];
+    let laneSamples = [];
     let audioSamples;
     let previewBus;
     let previewSource;
@@ -236,6 +301,9 @@ window.AxiomAudio = (() => {
         analyser.fftSize = 256;
         audioSamples = new Float32Array(analyser.fftSize);
         mixer = connectMixer(context, analyser);
+        mixer.song.gain.value = 0;
+        laneAnalysers = mixer.lanes.map(chain => chain.meter);
+        laneSamples = laneAnalysers.map(meter => new Float32Array(meter.fftSize));
         previewBus = context.createGain();
         previewBus.gain.value = 0.75;
         previewBus.connect(mixer.master);
@@ -277,9 +345,10 @@ window.AxiomAudio = (() => {
           queuedScene = null;
           nextBar = 0;
           initialProgress = 0;
-        } else if (nextBar === BAR_COUNT) {
+        } else if (nextBar >= (project.scenes[scene]?.[0]?.length || BAR_COUNT)) {
           if (project.chain) scene = nextScene(project.scenes, scene);
           nextBar = 0;
+          initialProgress = 0;
         }
         const seconds = barSeconds(project.bpm);
         const offset = seconds * initialProgress;
@@ -287,9 +356,11 @@ window.AxiomAudio = (() => {
         const end = start + seconds - offset;
         timing.push({ scene, launched, bar: nextBar, start: start - offset, end, seconds });
         for (const [row, lane] of project.scenes[scene].entries()) {
-          const clip = byId.get(lane[nextBar]);
-          if (clip) {
-            const source = schedule(context, getBuffer(clip, project.bpm), mixer.lanes[row], start, offset, seconds - offset);
+          const placement = clipAt(lane, nextBar);
+          if (placement) {
+            const buffer = getBuffer(placement.clip, project.bpm);
+            const phraseOffset = (nextBar - placement.start) * seconds + offset;
+            const source = schedule(context, buffer, mixer.lanes[row].input, start, phraseOffset, seconds - offset);
             playing.add(source);
             source.onended = () => playing.delete(source);
           }
@@ -315,6 +386,7 @@ window.AxiomAudio = (() => {
       if (request !== intent) return;
       prepareScene(readProject(), paused.scene);
       running = true;
+      mixer.song.gain.setTargetAtTime(1, context.currentTime, 0.01);
       scene = paused.scene;
       nextBar = paused.bar;
       initialProgress = paused.progress;
@@ -327,6 +399,7 @@ window.AxiomAudio = (() => {
       intent += 1;
       paused = position();
       running = false;
+      if (mixer) mixer.song.gain.setTargetAtTime(0, context.currentTime, 0.008);
       clearInterval(timer);
       for (const source of playing) source.stop();
       playing.clear();
@@ -368,7 +441,8 @@ window.AxiomAudio = (() => {
       },
       cue(target, bar = 0) {
         pause();
-        paused = { scene: target, bar, progress: 0 };
+        const length = readProject().scenes[target]?.[0]?.length || BAR_COUNT;
+        paused = { scene: clamp(Math.floor(target), 0, readProject().scenes.length - 1), bar: clamp(Math.floor(bar), 0, length - 1), progress: 0 };
       },
       updateMix() {
         if (mixer) applyMix(mixer, readProject(), context.currentTime, true);
@@ -380,6 +454,15 @@ window.AxiomAudio = (() => {
         for (const value of audioSamples) energy += value * value;
         return Math.min(1, Math.sqrt(energy / audioSamples.length) * 5);
       },
+      trackLevels() {
+        if (!running) return [];
+        return laneAnalysers.map((meter, index) => {
+          meter.getFloatTimeDomainData(laneSamples[index]);
+          let energy = 0;
+          for (const value of laneSamples[index]) energy += value * value;
+          return Math.min(1, Math.sqrt(energy / laneSamples[index].length) * 5);
+        });
+      },
     };
   }
 
@@ -389,8 +472,19 @@ window.AxiomAudio = (() => {
     const sampleRate = 44100;
     const seconds = barSeconds(project.bpm);
     const order = exportOrder(project);
-    const audio = new Offline(2, Math.round(order.length * BAR_COUNT * seconds * sampleRate), sampleRate);
-    const graph = connectMixer(audio, audio.destination);
+    const sceneOffsets = [];
+    let totalBars = 0;
+    for (const grid of order) {
+      sceneOffsets.push(totalBars);
+      totalBars += grid[0]?.length || BAR_COUNT;
+    }
+    const audio = new Offline(2, Math.round(totalBars * seconds * sampleRate), sampleRate);
+    const renderDuration = audio.length / audio.sampleRate;
+    const endFade = audio.createGain();
+    endFade.connect(audio.destination);
+    endFade.gain.setValueAtTime(1, renderDuration - 0.025);
+    endFade.gain.linearRampToValueAtTime(0, renderDuration);
+    const graph = connectMixer(audio, endFade);
     const buffers = new Map();
     applyMix(graph, project, 0);
     for (const [index, grid] of order.entries()) {
@@ -399,8 +493,9 @@ window.AxiomAudio = (() => {
           const clip = byId.get(id);
           if (!clip) continue;
           if (!buffers.has(id)) buffers.set(id, createBuffer(audio, clip, project.bpm));
-          const time = (index * BAR_COUNT + bar) * seconds;
-          schedule(audio, buffers.get(id), graph.lanes[row], time, 0, seconds);
+          const time = (sceneOffsets[index] + bar) * seconds;
+          const duration = Math.min(clip.bars * seconds, renderDuration - time);
+          if (duration > 0) schedule(audio, buffers.get(id), graph.lanes[row].input, time, 0, duration);
         }
       }
     }

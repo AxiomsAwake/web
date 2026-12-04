@@ -1,0 +1,46 @@
+.axs { margin: 0 0 8px; }
+.axs-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.axs-toolbar .button { min-height: 33px; }
+.axs-dialog { width: min(750px, 100% - 24px); max-height: min(750px, 90vh); overflow-y: auto; }
+.axs-dialog .dialog-heading { padding-bottom: 14px; }
+.axs-load-note { margin: -4px 0 12px; font-size: 12px; }
+.axs-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.axs-card {
+  --demo: #c7eea5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid color-mix(in srgb, var(--demo) 27%, var(--line));
+  border-top: 2px solid var(--demo);
+  border-radius: 8px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--demo) 10%, var(--panel)), var(--panel));
+}
+.axs-color-1 { --demo: #e9c474; }
+.axs-color-2 { --demo: #c5b8ee; }
+.axs-card h3 { margin: 5px 0 3px; }
+.axs-card p { margin: 2px 0 10px; font-size: 12px; }
+.axs-meta { color: var(--demo); font: 600 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.axs-open { margin-top: auto; min-height: 34px; }
+.axs-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 11px;
+  border: 1px solid #4f7052;
+  border-radius: 8px;
+  background: #253727;
+  font-size: 12px;
+  box-shadow: 0 3px 12px #0a0f0a66;
+}
+.axs-lesson strong { color: var(--green); }
+.axs-lesson p { color: var(--text); margin: 4px 0 0; }
+.axs-dismiss { min-height: 30px; }
+@media (max-width: 640px) {
+  #studio-tools:has(.axs-lesson:not([hidden])) { position: sticky; top: 0; z-index: 10; background: var(--background); }
+  .axs-options { grid-template-columns: 1fr; }
+  .axs-card { padding: 11px; }
+}

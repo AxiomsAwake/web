@@ -1,13 +1,13 @@
 {
   "active": true,
-  "artifact_digest": "sha256:778a85b6471266db947e04ed6173180de107db87c33630789397c4b4d9f04299",
-  "artifact_id": 15772963008,
-  "digest": "9b962e11ec44c4a56d1200cb1aa8f4cf760caa5392e4d13b811841316a2af4d2",
+  "artifact_digest": "sha256:931acbaccd648523c1a03d3a8cf04bb801f3646f77f0679647780a68647e8799",
+  "artifact_id": 15837664666,
+  "digest": "d8496c8b9bb7163b67646c2d19245861329926f67d8b03e93c9499e8dfeecbe1",
   "files": [
     {
-      "bytes": 29213,
+      "bytes": 36174,
       "path": "app.js",
-      "sha256": "16f6a301cfcd831c7f4b896257dbb3a0f95a86a3f544a7037be8b3cc491e46ab"
+      "sha256": "f02360a07e6573879d6dd90aa5fcb32f500216ade8735de3d87085ed32165eef"
     },
     {
       "bytes": 113952,
@@ -15,40 +15,80 @@
       "sha256": "439df9d2b36f7fe5cf6e7e8aa361cc09432f90719f45c4641423ce4d265e5400"
     },
     {
-      "bytes": 16139,
+      "bytes": 20615,
       "path": "audio.js",
-      "sha256": "7bd7f579c47e6d15fcc4a5a1237c77d613416b1f45bf812b0c0bb92efb62be8d"
+      "sha256": "4c8aca23085343b3268e66e337d629e8a612e2d04ca54f246eb820490788d577"
     },
     {
-      "bytes": 7167,
+      "bytes": 8174,
       "path": "index.html",
-      "sha256": "300b3249cfde1506ba0508e21937a33ae21b7b6d0764162d00f8db5133731a27"
+      "sha256": "e9ebf721d78a6865f6b31155c15d56df26bf82f031c992f1ea1dc553f52cf437"
     },
     {
-      "bytes": 9947,
+      "bytes": 12624,
       "path": "loops.js",
-      "sha256": "b7f54185655d7de8c97876e5d34189e6470fab2b9f960a977e39eafa2ebc0b5d"
+      "sha256": "8c1745284173ae5b1d2e3a4ec9517f8089c7ee370cfb219d3a1d388c8dc4bca5"
     },
     {
-      "bytes": 5374,
+      "bytes": 2713,
+      "path": "mixer.css",
+      "sha256": "dfe6884a4c4fccd35b8a03a578a13d9ce579fcc9b69ef4f9368a82170946d158"
+    },
+    {
+      "bytes": 5631,
+      "path": "mixer.js",
+      "sha256": "1b736978657a218e2eb332f3ede6b4b68cb1b742876a2c6b1c69d35aa7b814b8"
+    },
+    {
+      "bytes": 8749,
       "path": "project.js",
-      "sha256": "225353a3c9d8656cdf2ede1f4282f1e413ee4f557a4f86735afee74887f0f4ff"
+      "sha256": "86631c72f86977c4c5e0537a6358f4aa7322ece20b972baf139638ba61a741a1"
     },
     {
-      "bytes": 19908,
+      "bytes": 1749,
+      "path": "studio.css",
+      "sha256": "56cc7f84a1f32c4c74fbf0555e7e0594e3d9f507384592ba6d5050f88a68d40f"
+    },
+    {
+      "bytes": 11974,
+      "path": "studio.js",
+      "sha256": "a3e9deab082474af5bad1e725df77b713b2ebcdf1c1ed2af3f679bf5caed3bf2"
+    },
+    {
+      "bytes": 21326,
       "path": "style.css",
-      "sha256": "ca68e87d342aaef2afba9b83c4087189f484829a4e2f5c051dbfd67938152731"
+      "sha256": "a7618db56aa23498d38d26a36b65f8c34350b81e3f39f60e6f9b28645f6c1623"
     }
   ],
   "package_kind": "actions-artifact",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 47203109282,
+  "run_id": 47329001648,
   "schema": 1,
   "site": "axiomixer",
   "smoke": {
     "assert_selector": "#scenes .scene.playing",
     "ready_selector": "#scenes .scene",
+    "routes": [
+      {
+        "assert_selector": "body:has(#scenes .scene.playing):has(.clip-block[data-bars='4']) #mixer-controls canvas",
+        "name": "demo-mixer",
+        "steps": [
+          {
+            "click": "[data-studio='demos']"
+          },
+          {
+            "click": "button[aria-label='Open & edit Sunroom Radio']"
+          },
+          {
+            "click": ".axm__toggle"
+          },
+          {
+            "click": "#play"
+          }
+        ]
+      }
+    ],
     "steps": [
       {
         "click": "#play"
@@ -57,7 +97,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/Axiomixer",
-  "source_sha": "5848e90722da9ff61d69855532574d64c746c927bf3b2d0a99974c2c3bb8a795",
+  "source_sha": "ea9344d29abc1fee10c9d434fbc41d45d9dd155ae30471eb03f7995d310f22cd",
   "suspended": false,
-  "watermark": "5848e90722da9ff61d69855532574d64c746c927bf3b2d0a99974c2c3bb8a795"
+  "watermark": "ea9344d29abc1fee10c9d434fbc41d45d9dd155ae30471eb03f7995d310f22cd"
 }
