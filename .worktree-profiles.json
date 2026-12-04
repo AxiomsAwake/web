@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "admittedBinaryRoots": [],
+  "profiles": {
+    "default": {
+      "description": "Tooling, workflows, tests, and release configuration without static site snapshots",
+      "mode": "cone",
+      "include": [
+        ".github",
+        "catalog",
+        "docs",
+        "information",
+        "releases",
+        "tests",
+        "tools",
+        "work"
+      ]
+    },
+    "full": {
+      "description": "Explicit opt-in full checkout including published site media snapshots",
+      "mode": "full"
+    }
+  }
+}
