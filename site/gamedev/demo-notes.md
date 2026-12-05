@@ -2,10 +2,12 @@
 
 Development demo for internal testing. Visual quality, complete gameplay, device coverage and human acceptance remain in progress. Publishing this build is not stable-release approval.
 
-Source: e17b80328fe6b29a496d0d07d722dd1e08ca9173
+Source: 09af3dbc99c79c31b0b16a95f601d298bb0837c4
 
 ## Recent development changes
 
+- Keep seekable GPU emitters on the verified Forward+ renderer
+- Compare Godot particle backends and texture-free explosion effects
 - Render depth-aware volumetric fire and smoke in the Explosion Lab browser
 - Attach authored skies after Studio creates its environment working copy
 - Preserve authored sky resources during presentation setup
@@ -16,5 +18,3 @@ Source: e17b80328fe6b29a496d0d07d722dd1e08ca9173
 - ci: use blobless sparse checkouts and promisor guards
 - build(swarm): add local Make targets, activity allowlist, and swarm command governance
 - docs(design): add modular GameDev primitive consolidation and cutover plan
-- Publish and retire the reviewed GameDev field history from an isolated checkout
-- Record vehicle support experiment history
