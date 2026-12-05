@@ -845,6 +845,7 @@
     updateGrid();
     say(project.chain ? "Filled scenes play and export in order." : "The playing scene will loop.");
   });
+  $("library-size").textContent = clips.length;
   for (const { id, name } of [{ id: "all", name: "All packs" }, ...packs]) {
     $("pack").add(new Option(name, id));
   }

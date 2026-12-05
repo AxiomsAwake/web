@@ -21,6 +21,7 @@
 .axs-color-2 { --demo: #c5b8ee; }
 .axs-card h3 { margin: 5px 0 3px; }
 .axs-card p { margin: 2px 0 10px; font-size: 12px; }
+.axs-card .axs-credit { margin-bottom: 3px; color: var(--muted); }
 .axs-meta { color: var(--demo); font: 600 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
 .axs-open { margin-top: auto; min-height: 34px; }
 .axs-lesson {

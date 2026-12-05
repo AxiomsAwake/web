@@ -1,13 +1,13 @@
 {
   "active": true,
-  "artifact_digest": "sha256:931acbaccd648523c1a03d3a8cf04bb801f3646f77f0679647780a68647e8799",
-  "artifact_id": 15837664666,
-  "digest": "d8496c8b9bb7163b67646c2d19245861329926f67d8b03e93c9499e8dfeecbe1",
+  "artifact_digest": "sha256:f88264e0f298b0a137b7880987b10602b9515381771e62cec3996aaf94ebff80",
+  "artifact_id": 15935238523,
+  "digest": "d328816622697ac3ded91849ff357bbdb72bb36c00c37e8663fb57043a5fde79",
   "files": [
     {
-      "bytes": 36174,
+      "bytes": 36222,
       "path": "app.js",
-      "sha256": "f02360a07e6573879d6dd90aa5fcb32f500216ade8735de3d87085ed32165eef"
+      "sha256": "2bcdf437bf54099b43550262c3be1fa3e7fae8b0bd82576fabb4c7cd594e2c8a"
     },
     {
       "bytes": 113952,
@@ -20,14 +20,19 @@
       "sha256": "4c8aca23085343b3268e66e337d629e8a612e2d04ca54f246eb820490788d577"
     },
     {
-      "bytes": 8174,
-      "path": "index.html",
-      "sha256": "e9ebf721d78a6865f6b31155c15d56df26bf82f031c992f1ea1dc553f52cf437"
+      "bytes": 9729,
+      "path": "classics.js",
+      "sha256": "7904da5abd8c007c7680026e36a55794a1b6920bc7c4f9f2efe3e05609951de5"
     },
     {
-      "bytes": 12624,
+      "bytes": 8199,
+      "path": "index.html",
+      "sha256": "b4d07b889107c857f50efd3f501ce7ea34fe08fc0114c2c3c59ae402aaf79b7f"
+    },
+    {
+      "bytes": 12712,
       "path": "loops.js",
-      "sha256": "8c1745284173ae5b1d2e3a4ec9517f8089c7ee370cfb219d3a1d388c8dc4bca5"
+      "sha256": "bb40bde105bc0476178b9d95cd386bec705e44cf9c7147b96de8858ce900695e"
     },
     {
       "bytes": 2713,
@@ -45,14 +50,14 @@
       "sha256": "86631c72f86977c4c5e0537a6358f4aa7322ece20b972baf139638ba61a741a1"
     },
     {
-      "bytes": 1749,
+      "bytes": 1816,
       "path": "studio.css",
-      "sha256": "56cc7f84a1f32c4c74fbf0555e7e0594e3d9f507384592ba6d5050f88a68d40f"
+      "sha256": "14388faa1ad0aa37e2fed8c18c884f58d9a594ad18f2d6664f1d102b5ad60a14"
     },
     {
-      "bytes": 11974,
+      "bytes": 12282,
       "path": "studio.js",
-      "sha256": "a3e9deab082474af5bad1e725df77b713b2ebcdf1c1ed2af3f679bf5caed3bf2"
+      "sha256": "187743cf45e336979279671f02c9d832cfbe0f7f08543ef91ea0ce0279629937"
     },
     {
       "bytes": 21326,
@@ -63,7 +68,7 @@
   "package_kind": "actions-artifact",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 47329001648,
+  "run_id": 47527010784,
   "schema": 1,
   "site": "axiomixer",
   "smoke": {
@@ -87,6 +92,21 @@
             "click": "#play"
           }
         ]
+      },
+      {
+        "assert_selector": "body:has(#scenes .scene.playing):has(.bar[aria-label='Cue bar 16']) .clip-block[data-bars='4']",
+        "name": "classical-remixes",
+        "steps": [
+          {
+            "click": "[data-studio='demos']"
+          },
+          {
+            "click": "button[aria-label='Open & edit In the Hall of the Mountain King']"
+          },
+          {
+            "click": "#play"
+          }
+        ]
       }
     ],
     "steps": [
@@ -97,7 +117,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/Axiomixer",
-  "source_sha": "ea9344d29abc1fee10c9d434fbc41d45d9dd155ae30471eb03f7995d310f22cd",
+  "source_sha": "7ccd9ca5b7e36b20ee982f048a71fdff90a4bdcd44ccc520f7633ccb68b9c7be",
   "suspended": false,
-  "watermark": "ea9344d29abc1fee10c9d434fbc41d45d9dd155ae30471eb03f7995d310f22cd"
+  "watermark": "7ccd9ca5b7e36b20ee982f048a71fdff90a4bdcd44ccc520f7633ccb68b9c7be"
 }

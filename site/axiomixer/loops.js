@@ -17,6 +17,7 @@ window.AxiomLoops = (() => {
     { id: "afterhours", name: "Afterhours" },
     { id: "daybreak", name: "Daybreak" },
     { id: "subway", name: "Subway" },
+    window.AxiomClassics.pack,
   ];
   const clips = [];
   function add(id, track, name, detail, events, pack = "afterhours", bars = 1) {
@@ -176,6 +177,8 @@ window.AxiomLoops = (() => {
   add("subway-coils", "bass", "Copper Coils", "Acid call and response",
     notes("acid", [[0, 2.5, 38], [4.5, 1.2, 50], [7, 1, 45], [10, 1.5, 38], [13.5, 1.2, 41],
       [17, 1.7, 38], [20, 1, 50], [22.5, 0.9, 48], [26.5, 2, 45], [30.5, 1.3, 38]], 0.87), subway, 2);
+
+  window.AxiomClassics.addClips(add, notes, kit, drum);
 
   const starter = [
     ["floor", "floor", "floor", "pulse", "floor", "floor", "pulse", "pulse"],

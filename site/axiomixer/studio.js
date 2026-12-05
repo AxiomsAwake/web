@@ -8,6 +8,7 @@ window.AxiomStudio = (() => {
   }
 
   const demos = [
+    ...window.AxiomClassics.demos(section),
     {
       title: "Velvet City", genre: "Deep house", bpm: 118,
       note: "A warm sub, dusky keys and a hook that comes in after the lift.",
@@ -159,7 +160,7 @@ window.AxiomStudio = (() => {
       options.replaceChildren();
       entries.forEach((item, index) => {
         const card = document.createElement("article");
-        card.className = `axs-card axs-color-${index}`;
+        card.className = `axs-card axs-color-${index % 3}`;
         const heading = document.createElement("h3");
         heading.textContent = item.title;
         const info = document.createElement("p");
@@ -176,6 +177,14 @@ window.AxiomStudio = (() => {
         action.textContent = teaching ? "Start tutorial" : songShelf ? "Open & edit" : "Use template";
         action.setAttribute("aria-label", `${action.textContent} ${item.title}`);
         info.textContent = teaching ? item.steps[0][0] : item.note;
+        card.append(heading);
+        if (item.credit) {
+          const credit = document.createElement("p");
+          credit.className = "axs-credit";
+          credit.textContent = `${item.credit} · Axiomixer arrangement`;
+          card.append(credit);
+        }
+        card.append(info, action);
         action.addEventListener("click", () => {
           if (teaching) {
             activeLesson = index;
@@ -189,7 +198,6 @@ window.AxiomStudio = (() => {
           dialog.close();
           if (getProject() !== previous) document.getElementById("play")?.focus();
         });
-        card.append(heading, info, action);
         options.append(card);
       });
       dialog.showModal();
