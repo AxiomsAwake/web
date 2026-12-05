@@ -2,19 +2,19 @@
 
 Development demo for internal testing. Visual quality, complete gameplay, device coverage and human acceptance remain in progress. Publishing this build is not stable-release approval.
 
-Source: 09af3dbc99c79c31b0b16a95f601d298bb0837c4
+Source: 1021256c0afc7addb9401b13b59051244376307b
 
 ## Recent development changes
 
-- Keep seekable GPU emitters on the verified Forward+ renderer
-- Compare Godot particle backends and texture-free explosion effects
-- Render depth-aware volumetric fire and smoke in the Explosion Lab browser
-- Attach authored skies after Studio creates its environment working copy
-- Preserve authored sky resources during presentation setup
-- Use GameDev software display settings for Explosion Lab browser tests
-- Admit catalog evidence and assert retention of the fixture scratch
-- Supply browser release test inputs and isolate process-retirement fixture
-- Ship Explosion Lab as a self-contained GameDev sample in the public Studio gallery
-- ci: use blobless sparse checkouts and promisor guards
-- build(swarm): add local Make targets, activity allowlist, and swarm command governance
-- docs(design): add modular GameDev primitive consolidation and cutover plan
+- Schedule the native GPU child burst on the shared timeline
+- Let GPU child particles separate visibly from their parents
+- Normalize the choreography file ending
+- Keep the full native child-emission step at seek boundaries
+- Merge branch 'lane/explosion-physics' into lane/field-experiment-consolidation
+- Fix GPU sub-emitter particle replay
+- Allocate each choreography rectangle once
+- Verify soft atlas puffs from the range and side cameras
+- Reconstruct lit flipbook depth using the active projection
+- Match lit card size and make flares visible at 320 pixels
+- Avoid rebuilding particle materials for unrelated recipe changes
+- Merge branch 'lane/explosion-choreography' into lane/field-experiment-consolidation
