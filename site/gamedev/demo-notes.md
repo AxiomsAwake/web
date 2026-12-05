@@ -2,10 +2,11 @@
 
 Development demo for internal testing. Visual quality, complete gameplay, device coverage and human acceptance remain in progress. Publishing this build is not stable-release approval.
 
-Source: f29d728060a1f727d9151b44dea03ce61321d813
+Source: e17b80328fe6b29a496d0d07d722dd1e08ca9173
 
 ## Recent development changes
 
+- Render depth-aware volumetric fire and smoke in the Explosion Lab browser
 - Attach authored skies after Studio creates its environment working copy
 - Preserve authored sky resources during presentation setup
 - Use GameDev software display settings for Explosion Lab browser tests
@@ -17,4 +18,3 @@ Source: f29d728060a1f727d9151b44dea03ce61321d813
 - docs(design): add modular GameDev primitive consolidation and cutover plan
 - Publish and retire the reviewed GameDev field history from an isolated checkout
 - Record vehicle support experiment history
-- Record layered surface experiment history
