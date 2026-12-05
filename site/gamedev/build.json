@@ -1,21 +1,32 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "AxiomsAwake/GameDev",
-  "sourceRevision": "a83cdc55bde14427213f77a997155fb5d347ef23",
-  "sourceDigest": "e8da04975f3129180db9686fc5739876a6d74165637678752519a86830bcfcf6",
+  "sourceRevision": "f29d728060a1f727d9151b44dea03ce61321d813",
+  "sourceDigest": "0dbb7921af40ac426c4daaf91263133489b3fbe743d45813c57236ee0af95786",
   "files": {
     "CREDITS.md": "78373fa2b2b24a9915422143cdd95ca81a51f061a5bc2e41ca119f6c3847786a",
     "alpaca/AUTHORS.txt": "9e7495f4a81758c8bd51317d5e399d69742706f09ca7bded2d78ddaca2389b17",
-    "app.html": "d3b23f1934b372455bd05b1f16c7b8686741f89c217ec3aea548e509c9030e0f",
+    "app.html": "0bbd152c00dae51812e3d5293912f575d6db8c51816558285ff7038c5d39ba97",
     "audio/README.md": "0d38bcde5fda34045f67e55750b29f5d2828d6de9674bb67e15a09c19100af51",
     "credits.html": "b454312b0e96d7ec281854bab39ca8fd2e8b8fd1f396895a2791aaba3cc6c103",
-    "demo-notes.html": "3fefa0b17ff04293c22895126eb92e735b0f44f41243a52e8901634e02d284a4",
-    "demo-notes.md": "c9373574e2f87285e2184691536da420842770b8f674f9846ebf3848e891e1aa",
+    "demo-notes.html": "1f65d620df7748764abd8f6c5bd4b234576776b73f2592530f453891c1e088ed",
+    "demo-notes.md": "bb16fa88c14e5ade1eda8029c73349e697a42648c5b6e56209efbf3a94cf5c8c",
     "environment/README.md": "4e8aa58dba467ecf037a53b8c7755dd7918306e1843485eec15175134c97717c",
     "environment/bark-brown-01/SOURCE.json": "6aa7565db9f91519c1541cbc035d1afcdd841e0671c96dfb66f0185ea0b558d8",
     "environment/brown-mud-leaves-01/SOURCE.json": "f10c7611ff324c7af1ad3e36f4d5eed5a6b7ca02618a92c29b2912f1b240cc7a",
     "environment/concrete-floor-painted/SOURCE.json": "75224851031fd0572612156d53f3c9e5f1c8e903665bf3869ef625bab17ea300",
     "environment/nature-reserve-forest/SOURCE.json": "6a6caaf9bdea5e2f3556595d14b68849b9a0f0527de9fa50322c0f388fea4a0b",
+    "explosion-lab/THIRD_PARTY_NOTICES.txt": "8a9e2a806909828bbca44b7c8ed89a2f271549de9c2e18aa37f09936dfed8505",
+    "explosion-lab/build-identity.json": "296c52fe2f901da445d69fded5d4ae1688c198eefb6489927d056b539fe0769f",
+    "explosion-lab/index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+    "explosion-lab/index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "explosion-lab/index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "explosion-lab/index.html": "42074db0700b9caa1f41a5cbc9d9b0c1f176e6d66431092d249ba71fbf6a9b47",
+    "explosion-lab/index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+    "explosion-lab/index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+    "explosion-lab/index.pck": "b9db2de8763a0afcf046ba0ac58b6c7ea406071d9beec255ebc86c2988a07cae",
+    "explosion-lab/index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "explosion-lab/index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
     "fox-LICENSE.md": "9ddaa2edd6a8f72117eec9709d38cd7d284f61f77752d342c32c828e61f78eae",
     "fox-metadata.json": "1d888d832b5eb2a32a461ae6d5e2bc00f925e3a571c1447842466d2061800604",
     "fox-wildlife-authoring.json": "7ed7d863324ded87d099b4ca9346d6a6a96e75283cf46240f4076470b607b0d6",
@@ -27,71 +38,71 @@
     "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
     "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "fe9d5a85c7075940ce943e67b257cbf1d075a63050331bc09d8a8d7190e903b1",
+    "index.html": "eff859378056257bad2b07547fb001dd5ba2aec2f1492c997d514db43dc34fa7",
     "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
     "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
-    "index.pck": "dbc61a0da19485e98f527d42b7309180a373b80197f07374b5ca527b4610d954",
+    "index.pck": "1ebb600d64422e377cb11229ed1cb41e5e06a89a84fd98044758fcb38d1e5fe5",
     "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
     "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
     "manifest.json": "35911a1d6ddca8fa4d3f51d0cf446320d91cb99ca71e2b3f9521f5c0fece05e0",
     "presentation-LICENSE.txt": "9205380e132ec1eaefdaabf4857dfb469a1025c56207d67a6a9dd7eceabd7ada",
     "presentation-NOTICE.txt": "081d0340f8f91fd202481581c3dae3061fcd3802be4205c2a1610698150405f9",
-    "previews/architecture-world.png": "fd9d2a8e0b9069469e20642afff52cc085664367f15516e073cdc0e19f3fe942",
-    "previews/diorama-stage.png": "1ee567f71fd5519f84c36d4d02f543b8efab54f3f347e5b02137c2c95907c775",
-    "previews/laboratory-stage.png": "51e6707445abe122d82f196c8001823af2d63b7d1aee8ecb5e1e1c79a2381c3b",
-    "previews/laboratory-world.png": "2318e1b24b9a6e673675560e944e7426de57e3a97b8a5b9cf3e77e51673f505f",
-    "previews/meadow-world.png": "dc2cbd8291d0b23836d027fa600c3eb791cb341571daf3e08db992fd94d54bee",
+    "previews/architecture-world.png": "64101dd1eb937eed414edf57772a613aed8d642ca9f34261f13fbcdf29b077e1",
+    "previews/diorama-stage.png": "70f55186098f2af43f4f61b7328bddf6b11bea776a87267b597da8f1bc10ec0b",
+    "previews/laboratory-stage.png": "fddec7007891db0cfd2fb5e5bbea91ead4b6c8ee0da9c79c9de21bd36f6313fc",
+    "previews/laboratory-world.png": "591396260b19c3381e46f27af68d90b1c16d77d6eb60c56dbf30b808df7fa774",
+    "previews/meadow-world.png": "fefb25259a09eea110e860f778aff20ac9e6539017fd62b71ef0ebbf204ca3e9",
     "previews/platformer-world.png": "50d5fe26d2a764456a9294b191c9a12e9a793cac1826d90e270649031b49f2d5",
-    "previews/settlement-world.png": "58e2103e9fd12a6000f8dcce35631ca2b67e7ff7096164f6ba079845f8296613",
-    "previews/wildlife-stage.png": "4728f29d75e1184a49ba973f0559df7ef1e29dc4a0f36ab616a97c298cd7edde",
-    "previews/woodland-world.png": "44cb7d9f4719ffd3e2949eb3301d74b98894231c05dff43cbfb39b878ac30b51",
+    "previews/settlement-world.png": "a7c023a1a2d32cc03ecb6ea5f16baf7313b074f0bb891eb894936efcfa5e5309",
+    "previews/wildlife-stage.png": "e8e82db9f337b28f15e07c79158b4ebce882637440e0ccb1938f2c71abb6dbc3",
+    "previews/woodland-world.png": "e1f272f56d85dde2b1a7e770437966941371161f494ea3c26d9cd9c141bae3df",
     "robot-README.md": "14687ac4a51d5e013b0fbc5486dabc743f76c1e37b7ca872af74cfb93115b4b2"
   },
   "previews": {
     "diorama": {
       "path": "previews/diorama-stage.png",
-      "sha256": "1ee567f71fd5519f84c36d4d02f543b8efab54f3f347e5b02137c2c95907c775"
+      "sha256": "70f55186098f2af43f4f61b7328bddf6b11bea776a87267b597da8f1bc10ec0b"
     },
     "wildlife": {
       "path": "previews/wildlife-stage.png",
-      "sha256": "4728f29d75e1184a49ba973f0559df7ef1e29dc4a0f36ab616a97c298cd7edde"
+      "sha256": "e8e82db9f337b28f15e07c79158b4ebce882637440e0ccb1938f2c71abb6dbc3"
     },
     "laboratory": {
       "path": "previews/laboratory-stage.png",
-      "sha256": "51e6707445abe122d82f196c8001823af2d63b7d1aee8ecb5e1e1c79a2381c3b"
+      "sha256": "fddec7007891db0cfd2fb5e5bbea91ead4b6c8ee0da9c79c9de21bd36f6313fc"
     }
   },
   "worlds": {
     "woodland": {
       "path": "previews/woodland-world.png",
-      "sha256": "44cb7d9f4719ffd3e2949eb3301d74b98894231c05dff43cbfb39b878ac30b51",
+      "sha256": "e1f272f56d85dde2b1a7e770437966941371161f494ea3c26d9cd9c141bae3df",
       "width": 1001,
       "height": 503,
-      "definitionSource": "f7c30c79a8d7df9d2c41b4f01dd07ab4264605220164f367c54adf74d4b8c9df",
+      "definitionSource": "349c9e3b3fde514f90034a20b5c71af4f57f63684acc3a0d2f12889bab03283b",
       "scope": "default-world-initial-still"
     },
     "laboratory": {
       "path": "previews/laboratory-world.png",
-      "sha256": "2318e1b24b9a6e673675560e944e7426de57e3a97b8a5b9cf3e77e51673f505f",
+      "sha256": "591396260b19c3381e46f27af68d90b1c16d77d6eb60c56dbf30b808df7fa774",
       "width": 1001,
       "height": 503,
-      "definitionSource": "12cd2de7d62235d04fa331ec986c2d3a897cee639f321d2c89fdb0668abda481",
+      "definitionSource": "995b61af0c06e4d6f29bea1e77dee1ced66cc32831a03f21c9dc68cb73fb55f1",
       "scope": "default-world-initial-still"
     },
     "meadow": {
       "path": "previews/meadow-world.png",
-      "sha256": "dc2cbd8291d0b23836d027fa600c3eb791cb341571daf3e08db992fd94d54bee",
+      "sha256": "fefb25259a09eea110e860f778aff20ac9e6539017fd62b71ef0ebbf204ca3e9",
       "width": 1001,
       "height": 503,
-      "definitionSource": "b28cb61e62ff1067e45ad1393762dbb37c0737225e03a6f2fcff335bfad26242",
+      "definitionSource": "ee8c047733c381805627d8efa68d77b2f062296bce8817192f394e85ce782e17",
       "scope": "default-world-initial-still"
     },
     "architecture": {
       "path": "previews/architecture-world.png",
-      "sha256": "fd9d2a8e0b9069469e20642afff52cc085664367f15516e073cdc0e19f3fe942",
+      "sha256": "64101dd1eb937eed414edf57772a613aed8d642ca9f34261f13fbcdf29b077e1",
       "width": 1001,
       "height": 503,
-      "definitionSource": "3a9ca96db6d306b2ec135726326a24ade7b96b1a3edcb559365ffd3ab5c9f6ba",
+      "definitionSource": "a0dd5131a4a624d3f0eab7c03b2a9b97e9ccc23a88538340e057228d7333c7bc",
       "scope": "default-world-initial-still"
     },
     "platformer": {
@@ -99,15 +110,15 @@
       "sha256": "50d5fe26d2a764456a9294b191c9a12e9a793cac1826d90e270649031b49f2d5",
       "width": 1001,
       "height": 503,
-      "definitionSource": "d0d6ff4782bd26c7f740eba33be5fc5bfbbe182c7ccdd226c2618bd535c88733",
+      "definitionSource": "7d8816b71b2eed422668d572987e44befb7eb2d2b478934ecce186232b3dc78d",
       "scope": "default-world-initial-still"
     },
     "settlement": {
       "path": "previews/settlement-world.png",
-      "sha256": "58e2103e9fd12a6000f8dcce35631ca2b67e7ff7096164f6ba079845f8296613",
+      "sha256": "a7c023a1a2d32cc03ecb6ea5f16baf7313b074f0bb891eb894936efcfa5e5309",
       "width": 1001,
       "height": 503,
-      "definitionSource": "c52fa6c9654b16445edd2f730bfa8782598722a1786a472c06ba083a83e2a098",
+      "definitionSource": "609c7987c76bd4d45deb9773023aceee64245854d853b358b7c0ee09e62effae",
       "scope": "default-world-initial-still"
     }
   },

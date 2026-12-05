@@ -2,19 +2,19 @@
 
 Development demo for internal testing. Visual quality, complete gameplay, device coverage and human acceptance remain in progress. Publishing this build is not stable-release approval.
 
-Source: a83cdc55bde14427213f77a997155fb5d347ef23
+Source: f29d728060a1f727d9151b44dea03ce61321d813
 
 ## Recent development changes
 
-- docs: retain qualified physics and measured Player continuation
-- ci: separate full native Studio acceptance from helper budget
-- test: preserve failure exit and qualify complete Studio regression
-- test: observe native audio retirement and refresh generated views
-- docs: retain corrected geometry delivery and diagnostic measurements
-- test(physics): install and challenge rigid geometry in Studio
-- feat(physics): admit nonvisual rigid surfaces and geometric queries
-- docs: place geometry authority in shared nonvisual physics
-- docs: record calibrated delivery effects and remaining qualification
-- docs: audit weekly delivery and calibrate existing execution tasks
-- docs: verify live deployment and link missing reuse showcase coverage
-- docs: retain successful export beside pending workflow completion
+- Attach authored skies after Studio creates its environment working copy
+- Preserve authored sky resources during presentation setup
+- Use GameDev software display settings for Explosion Lab browser tests
+- Admit catalog evidence and assert retention of the fixture scratch
+- Supply browser release test inputs and isolate process-retirement fixture
+- Ship Explosion Lab as a self-contained GameDev sample in the public Studio gallery
+- ci: use blobless sparse checkouts and promisor guards
+- build(swarm): add local Make targets, activity allowlist, and swarm command governance
+- docs(design): add modular GameDev primitive consolidation and cutover plan
+- Publish and retire the reviewed GameDev field history from an isolated checkout
+- Record vehicle support experiment history
+- Record layered surface experiment history

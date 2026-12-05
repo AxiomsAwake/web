@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:7e407119af1737b7b8b4646990e516d36201e1654c5a2e9dd6e0501f26781e0c",
-  "digest": "85b868f6be4d7ab9afb8b6dc97590eed63b16928c1afeb256ca0822aaec3b88a",
+  "artifact_digest": "sha256:9a537f3695288db066a2cf83cf27d91b48f8d7a972a795b486b40077bb63a007",
+  "digest": "fc6a10717e7e84296cc1f6cd80e543f272e51c626cf13d4d1ca66141d2f4625d",
   "files": [
     {
       "bytes": 7498,
@@ -16,7 +16,7 @@
     {
       "bytes": 5461,
       "path": "app.html",
-      "sha256": "d3b23f1934b372455bd05b1f16c7b8686741f89c217ec3aea548e509c9030e0f"
+      "sha256": "0bbd152c00dae51812e3d5293912f575d6db8c51816558285ff7038c5d39ba97"
     },
     {
       "bytes": 276,
@@ -24,9 +24,9 @@
       "sha256": "0d38bcde5fda34045f67e55750b29f5d2828d6de9674bb67e15a09c19100af51"
     },
     {
-      "bytes": 7007,
+      "bytes": 8178,
       "path": "build.json",
-      "sha256": "2f65e06061b542c8bf2641ed765c3039bc52daeb2838f9165445f090e1cdd28c"
+      "sha256": "610a74c4a2254f1c4d46ed3adc1a200a0977573823ec4f3c4cf3df5a1fd662a7"
     },
     {
       "bytes": 5340,
@@ -34,14 +34,14 @@
       "sha256": "b454312b0e96d7ec281854bab39ca8fd2e8b8fd1f396895a2791aaba3cc6c103"
     },
     {
-      "bytes": 1697,
+      "bytes": 1712,
       "path": "demo-notes.html",
-      "sha256": "3fefa0b17ff04293c22895126eb92e735b0f44f41243a52e8901634e02d284a4"
+      "sha256": "1f65d620df7748764abd8f6c5bd4b234576776b73f2592530f453891c1e088ed"
     },
     {
-      "bytes": 1108,
+      "bytes": 1123,
       "path": "demo-notes.md",
-      "sha256": "c9373574e2f87285e2184691536da420842770b8f674f9846ebf3848e891e1aa"
+      "sha256": "bb16fa88c14e5ade1eda8029c73349e697a42648c5b6e56209efbf3a94cf5c8c"
     },
     {
       "bytes": 2622,
@@ -67,6 +67,61 @@
       "bytes": 819,
       "path": "environment/nature-reserve-forest/SOURCE.json",
       "sha256": "6a6caaf9bdea5e2f3556595d14b68849b9a0f0527de9fa50322c0f388fea4a0b"
+    },
+    {
+      "bytes": 111081,
+      "path": "explosion-lab/THIRD_PARTY_NOTICES.txt",
+      "sha256": "8a9e2a806909828bbca44b7c8ed89a2f271549de9c2e18aa37f09936dfed8505"
+    },
+    {
+      "bytes": 1089,
+      "path": "explosion-lab/build-identity.json",
+      "sha256": "296c52fe2f901da445d69fded5d4ae1688c198eefb6489927d056b539fe0769f"
+    },
+    {
+      "bytes": 11944,
+      "path": "explosion-lab/index.apple-touch-icon.png",
+      "sha256": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5"
+    },
+    {
+      "bytes": 2973,
+      "path": "explosion-lab/index.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "bytes": 7298,
+      "path": "explosion-lab/index.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "bytes": 5125,
+      "path": "explosion-lab/index.html",
+      "sha256": "42074db0700b9caa1f41a5cbc9d9b0c1f176e6d66431092d249ba71fbf6a9b47"
+    },
+    {
+      "bytes": 5700,
+      "path": "explosion-lab/index.icon.png",
+      "sha256": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5"
+    },
+    {
+      "bytes": 279815,
+      "path": "explosion-lab/index.js",
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    {
+      "bytes": 3165348,
+      "path": "explosion-lab/index.pck",
+      "sha256": "b9db2de8763a0afcf046ba0ac58b6c7ea406071d9beec255ebc86c2988a07cae"
+    },
+    {
+      "bytes": 21443,
+      "path": "explosion-lab/index.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    {
+      "bytes": 39514754,
+      "path": "explosion-lab/index.wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     {
       "bytes": 1061,
@@ -124,9 +179,9 @@
       "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
     },
     {
-      "bytes": 16398,
+      "bytes": 16704,
       "path": "index.html",
-      "sha256": "fe9d5a85c7075940ce943e67b257cbf1d075a63050331bc09d8a8d7190e903b1"
+      "sha256": "eff859378056257bad2b07547fb001dd5ba2aec2f1492c997d514db43dc34fa7"
     },
     {
       "bytes": 5700,
@@ -139,9 +194,9 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     {
-      "bytes": 90030788,
+      "bytes": 90121608,
       "path": "index.pck",
-      "sha256": "dbc61a0da19485e98f527d42b7309180a373b80197f07374b5ca527b4610d954"
+      "sha256": "1ebb600d64422e377cb11229ed1cb41e5e06a89a84fd98044758fcb38d1e5fe5"
     },
     {
       "bytes": 21443,
@@ -169,29 +224,29 @@
       "sha256": "081d0340f8f91fd202481581c3dae3061fcd3802be4205c2a1610698150405f9"
     },
     {
-      "bytes": 382687,
+      "bytes": 382623,
       "path": "previews/architecture-world.png",
-      "sha256": "fd9d2a8e0b9069469e20642afff52cc085664367f15516e073cdc0e19f3fe942"
+      "sha256": "64101dd1eb937eed414edf57772a613aed8d642ca9f34261f13fbcdf29b077e1"
     },
     {
-      "bytes": 128487,
+      "bytes": 123016,
       "path": "previews/diorama-stage.png",
-      "sha256": "1ee567f71fd5519f84c36d4d02f543b8efab54f3f347e5b02137c2c95907c775"
+      "sha256": "70f55186098f2af43f4f61b7328bddf6b11bea776a87267b597da8f1bc10ec0b"
     },
     {
-      "bytes": 344065,
+      "bytes": 345259,
       "path": "previews/laboratory-stage.png",
-      "sha256": "51e6707445abe122d82f196c8001823af2d63b7d1aee8ecb5e1e1c79a2381c3b"
+      "sha256": "fddec7007891db0cfd2fb5e5bbea91ead4b6c8ee0da9c79c9de21bd36f6313fc"
     },
     {
-      "bytes": 360583,
+      "bytes": 363173,
       "path": "previews/laboratory-world.png",
-      "sha256": "2318e1b24b9a6e673675560e944e7426de57e3a97b8a5b9cf3e77e51673f505f"
+      "sha256": "591396260b19c3381e46f27af68d90b1c16d77d6eb60c56dbf30b808df7fa774"
     },
     {
-      "bytes": 545712,
+      "bytes": 545700,
       "path": "previews/meadow-world.png",
-      "sha256": "dc2cbd8291d0b23836d027fa600c3eb791cb341571daf3e08db992fd94d54bee"
+      "sha256": "fefb25259a09eea110e860f778aff20ac9e6539017fd62b71ef0ebbf204ca3e9"
     },
     {
       "bytes": 474013,
@@ -199,19 +254,19 @@
       "sha256": "50d5fe26d2a764456a9294b191c9a12e9a793cac1826d90e270649031b49f2d5"
     },
     {
-      "bytes": 287569,
+      "bytes": 287091,
       "path": "previews/settlement-world.png",
-      "sha256": "58e2103e9fd12a6000f8dcce35631ca2b67e7ff7096164f6ba079845f8296613"
+      "sha256": "a7c023a1a2d32cc03ecb6ea5f16baf7313b074f0bb891eb894936efcfa5e5309"
     },
     {
-      "bytes": 618496,
+      "bytes": 726170,
       "path": "previews/wildlife-stage.png",
-      "sha256": "4728f29d75e1184a49ba973f0559df7ef1e29dc4a0f36ab616a97c298cd7edde"
+      "sha256": "e8e82db9f337b28f15e07c79158b4ebce882637440e0ccb1938f2c71abb6dbc3"
     },
     {
-      "bytes": 877922,
+      "bytes": 993968,
       "path": "previews/woodland-world.png",
-      "sha256": "44cb7d9f4719ffd3e2949eb3301d74b98894231c05dff43cbfb39b878ac30b51"
+      "sha256": "e1f272f56d85dde2b1a7e770437966941371161f494ea3c26d9cd9c141bae3df"
     },
     {
       "bytes": 364,
@@ -220,14 +275,14 @@
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 667726789,
-  "release_asset_name": "gamedev-a83cdc55bde14427213f77a997155fb5d347ef23.zip",
-  "release_asset_size": 101509215,
-  "release_id": 421389378,
-  "release_tag": "studio-a83cdc55bde14427213f77a997155fb5d347ef23",
+  "release_asset_id": 837546529,
+  "release_asset_name": "gamedev-f29d728060a1f727d9151b44dea03ce61321d813.zip",
+  "release_asset_size": 115228539,
+  "release_id": 470507481,
+  "release_tag": "studio-f29d728060a1f727d9151b44dea03ce61321d813",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 39888734037,
+  "run_id": 47546030485,
   "schema": 1,
   "site": "gamedev",
   "smoke": {
@@ -241,7 +296,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "a83cdc55bde14427213f77a997155fb5d347ef23",
+  "source_sha": "f29d728060a1f727d9151b44dea03ce61321d813",
   "suspended": false,
-  "watermark": "a83cdc55bde14427213f77a997155fb5d347ef23"
+  "watermark": "f29d728060a1f727d9151b44dea03ce61321d813"
 }
