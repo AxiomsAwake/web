@@ -98,6 +98,7 @@
             </label>
             <button type="button" class="button quiet" id="undo" data-icon="undo">Undo</button>
             <button type="button" class="button quiet icon-button redo" id="redo" data-icon="redo" aria-label="Redo" title="Redo"></button>
+            <button type="button" class="button quiet" id="add-tracks">Add tracks</button>
             <button type="button" class="button quiet remix" id="remix" data-icon="shuffle">Remix</button>
             <button type="button" class="button quiet" id="demo" data-icon="layers">Starter mix</button>
             <button type="button" class="button quiet clear" id="clear" data-icon="trash">Clear</button>
@@ -106,14 +107,16 @@
         <div class="scene-section">
           <div class="scene-heading">
             <span id="scene-label">Scenes</span>
-            <button type="button" class="button chain" id="chain" aria-pressed="false" data-icon="chain">Chain scenes</button>
+            <div class="scene-actions"><button type="button" class="button chain" id="repeat" aria-pressed="false" data-icon="repeat">Repeat</button>
+            <button type="button" class="button chain" id="chain" aria-pressed="false" data-icon="chain">Chain scenes</button></div>
           </div>
           <div class="scene-pads" id="scenes" role="group" aria-labelledby="scene-label"></div>
         </div>
         <div id="timeline" class="timeline" role="group" aria-label="Arrangement grid" tabindex="0"></div>
         <div class="arrange-footer">
-          <span class="loop-status" data-icon="repeat">Loop on</span>
+          <span class="loop-status" data-icon="repeat">Scene plays once</span>
           <p id="status" role="status">Drop loops into their matching tracks.</p>
+          <button type="button" class="button quiet" id="note-pattern" hidden>New pattern</button>
           <button type="button" class="button quiet" id="move-clip" hidden>Move clip</button>
           <span class="keyboard-tip"><kbd>Space</kbd> Play / pause</span>
         </div>
@@ -126,12 +129,35 @@
       <div class="dialog-heading"><h2 id="help-title">How to play</h2><button type="submit" class="button icon-button" data-icon="close" aria-label="Close help"></button></div>
       <ol>
         <li><strong>Find a sound.</strong> Press the triangle beside any loop to preview it.</li>
-        <li><strong>Build your mix.</strong> Drag a loop onto its starting bar in the matching track, or choose a sound and then choose a bar. Phrases can span two or four bars.</li>
+        <li><strong>Build your mix.</strong> Drag a loop onto its starting bar in the matching track, or choose a sound and then choose a bar. Phrases can span two or four bars. Select an empty bar and choose <strong>New pattern</strong> to write notes or drum hits with a built-in instrument.</li>
         <li><strong>Play and tweak.</strong> Grab any part of a clip to move the whole phrase, or select it and choose Move clip. Hold Ctrl or ⌘ while dragging to copy. Press Delete to remove a selected clip.</li>
-        <li><strong>Make it a set.</strong> Set the number of bars for each section. Pick a scene while playing to queue it on the beat. Turn on <strong>Chain scenes</strong> to play and export filled scenes in A–D order.</li>
+        <li><strong>Make it a set.</strong> Set the number of bars for each section. Pick a scene while playing to queue it on the beat. Turn on <strong>Chain scenes</strong> to play and export filled scenes in A–D order. Use <strong>Repeat</strong> to loop the scene or whole song.</li>
       </ol>
       <p><strong>Remix</strong> swaps sounds while keeping your clip placement. <strong>Project</strong> saves or opens an editable file.</p>
+      <p>Built-in instruments and generic loops are available under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>.</p>
       <button type="submit" class="button primary">Back to the mix</button>
+    </form>
+  </dialog>
+  <dialog id="pattern-dialog" aria-labelledby="pattern-title">
+    <form id="pattern-form">
+      <div class="dialog-heading">
+        <h2 id="pattern-title">Note pattern</h2>
+        <button type="button" class="button icon-button" id="pattern-close" data-icon="close" aria-label="Close pattern"></button>
+      </div>
+      <div class="pattern-fields">
+        <label>Name<input id="pattern-name" maxlength="40" required autofocus></label>
+        <label>Instrument<select id="pattern-sound"></select></label>
+        <label>Bars<select id="pattern-bars"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      </div>
+      <label class="pattern-score">Notes and hits
+        <textarea id="pattern-events" rows="7" required spellcheck="false" aria-describedby="pattern-guide"></textarea>
+      </label>
+      <p id="pattern-guide">Enter step, length, pitch, and strength on each line. Steps start at 0. There are 16 per bar. Use C4 for middle C or – for a drum hit. Notes on the same step form a chord.</p>
+      <div class="project-actions">
+        <button type="button" class="button" id="pattern-preview">Preview pattern</button>
+        <button type="submit" class="button primary">Save pattern</button>
+      </div>
+      <p id="pattern-status" role="status"></p>
     </form>
   </dialog>
   <dialog id="project-dialog" aria-labelledby="project-title">

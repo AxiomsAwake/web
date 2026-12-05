@@ -103,6 +103,7 @@ window.AxiomStudio = (() => {
     ];
     project.bpm = item.bpm;
     project.chain = demo;
+    project.expanded = item.expanded === true;
     if (item.mix) window.AxiomLoops.tracks.forEach((track, row) => {
       Object.assign(project.lanes[row], item.mix[track.id]);
     });
@@ -111,6 +112,12 @@ window.AxiomStudio = (() => {
       const pattern = parts[row];
       return Array.from({ length: bars }, (_, bar) => pattern?.length ? pattern[bar % pattern.length] : null);
     }));
+    if (item.credit) {
+      const { classicalScore } = window.AxiomLoops;
+      for (const id of new Set(project.scenes.flat(2))) {
+        if (Object.hasOwn(classicalScore, id)) project.patterns[id] = classicalScore[id];
+      }
+    }
     return project;
   }
 

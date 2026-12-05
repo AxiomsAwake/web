@@ -307,6 +307,7 @@ input[type="range"] { accent-color: var(--green); cursor: pointer; margin: 0; }
   min-height: 27px;
   margin-bottom: 5px;
 }
+.scene-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 #scene-label { color: var(--muted); font: 600 10px var(--mono); letter-spacing: .075em; text-transform: uppercase; }
 .button.chain { min-height: 26px; padding: 0 7px; font-size: 10px; color: #c6d2c5; background: #202b22; }
 .button.chain[aria-pressed="true"] { color: var(--green); background: #293b2b; border-color: #658569; }
@@ -645,3 +646,18 @@ dialog strong { color: var(--text); }
   .lane-button { width: 23px; height: 23px; }
   .fader { width: 32px; }
 }
+
+.pattern-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, .65fr); gap: 8px; }
+.pattern-fields label, .pattern-score { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+.pattern-score { margin-top: 12px; }
+#pattern-dialog input, #pattern-dialog select, #pattern-dialog textarea {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--line-light);
+  border-radius: 5px;
+  padding: 7px;
+}
+#pattern-events { font: 13px var(--mono); resize: vertical; }
+#pattern-guide, #pattern-status { font-size: 12px; }

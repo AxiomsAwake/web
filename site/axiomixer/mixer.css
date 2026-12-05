@@ -34,7 +34,7 @@
 }
 .axm__master strong { font-size: 12px; }
 .axm__visual { width: min(320px, 62%); height: 42px; border-radius: 6px; background: #101613; }
-.axm__strips { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; }
+.axm__strips { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; }
 .axm__strip {
   min-width: 0;
   padding: 9px;
@@ -74,7 +74,7 @@
 
 @media (max-width: 720px) {
   .axm__strips {
-    grid-template-columns: repeat(5, minmax(130px, 1fr));
+    grid-template-columns: repeat(var(--tracks, 5), minmax(130px, 1fr));
     overflow-x: auto;
     padding: 3px;
     scrollbar-width: thin;

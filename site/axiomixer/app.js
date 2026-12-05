@@ -1,14 +1,14 @@
 "use strict";
 
 (() => {
-  const { MIN_BPM, MAX_BPM, tracks, packs, clips, byId } = window.AxiomLoops;
+  const { MIN_BPM, MAX_BPM, tracks, packs, clips, instruments, pitchedInstruments } = window.AxiomLoops;
   const {
     sceneNames, copyGrid, starterScene, countClips, hasClips, asNumber,
-    createProject, readProject, nextScene, exportOrder, exportBars, remixGrid, clipAt, placeClip, resizeGrid,
+    createProject, readProject, nextScene, exportOrder, exportBars, remixGrid, clipAt, placeClip, resizeGrid, resolveClip, normalizePattern,
   } = window.AxiomProject;
   const { createPlayer, exportMix, waveform } = window.AxiomAudio;
-  const key = "axiomixer.project.v3";
-  const previousKeys = ["axiomixer.project.v2", "axiomixer.project.v1"];
+  const key = "axiomixer.project.v4";
+  const previousKeys = ["axiomixer.project.v3", "axiomixer.project.v2", "axiomixer.project.v1"];
   const $ = id => document.getElementById(id);
   const icons = {
     play: "M6 3.5 14 8l-8 4.5z", pause: "M6 4v8m4-8v8", stop: "M5 5h6v6H5z",
@@ -76,13 +76,15 @@
   }
 
   let project = loadProject();
+  const getClip = id => resolveClip(id, project.patterns);
+  const placementAt = (lane, bar) => clipAt(lane, bar, project.patterns);
   const currentGrid = () => project.scenes[project.selectedScene];
   const clipGroups = tracks.map(track => clips.filter(clip => clip.track === track.id));
   const discoveryOrder = Array.from({ length: Math.max(...clipGroups.map(group => group.length)) },
     (_, index) => clipGroups.map(group => group[index]).filter(Boolean)).flat();
   const undoStack = [];
   const redoStack = [];
-  const waves = new Map();
+  const waves = new WeakMap();
   const headers = [];
   const cells = [];
   const channelControls = [];
@@ -100,11 +102,15 @@
   let currentBar = -1;
   let renderedPlayback = "";
   let levelShown = 0;
+  let finished = false;
   let mixerView;
 
   const player = createPlayer(() => project, () => {
     previewing = null;
     updateSounds();
+  }, () => {
+    finished = true;
+    say(project.chain ? "Song finished." : "Section finished.");
   });
 
   function save() {
@@ -121,8 +127,8 @@
 
   function waveCanvas(clip) {
     const bins = 48;
-    if (!waves.has(clip.id)) waves.set(clip.id, waveform(clip, bins * clip.bars));
-    const peaks = waves.get(clip.id);
+    if (!waves.has(clip)) waves.set(clip, waveform(clip, bins * clip.bars));
+    const peaks = waves.get(clip);
     const canvas = document.createElement("canvas");
     canvas.width = 192;
     canvas.height = 42;
@@ -140,7 +146,7 @@
 
   function renderFilters() {
     $("filters").replaceChildren();
-    for (const { id, name } of [{ id: "all", name: "All" }, ...tracks]) {
+    for (const { id, name } of [{ id: "all", name: "All" }, ...tracks.filter((_, row) => clipGroups[row].length)]) {
       const tab = button("filter", name);
       tab.dataset.filter = id;
       tab.setAttribute("aria-pressed", String(id === filter));
@@ -196,7 +202,7 @@
   function beginDrag(event, info) {
     drag = info;
     event.dataTransfer.effectAllowed = Number.isInteger(info.row) ? "copyMove" : "copy";
-    event.dataTransfer.setData("text/plain", byId.get(info.id).name);
+    event.dataTransfer.setData("text/plain", getClip(info.id).name);
     updateTargeting();
   }
 
@@ -255,7 +261,7 @@
       const active = previewing === id;
       const preview = card.querySelector(".preview");
       card.classList.toggle("picked", picked === id);
-      preview.setAttribute("aria-label", `${active ? "Stop preview of" : "Preview"} ${byId.get(id).name}`);
+      preview.setAttribute("aria-label", `${active ? "Stop preview of" : "Preview"} ${getClip(id).name}`);
       preview.setAttribute("aria-pressed", String(active));
       if (preview.dataset.icon !== (active ? "pause" : "play")) setIcon(preview, active ? "pause" : "play");
       card.querySelector(".pick").setAttribute("aria-pressed", String(picked === id));
@@ -298,12 +304,14 @@
       const count = countClips(grid);
       control.title = count === 0 ? "Empty scene" : `${count} clips · Key ${index + 1}`;
       for (const [bar, block] of [...activity.children].entries()) {
-        const layers = grid.filter(track => clipAt(track, bar)).length;
+        const layers = grid.filter(track => placementAt(track, bar)).length;
         block.style.setProperty("--layers", layers);
       }
     }
     $("chain").setAttribute("aria-pressed", String(project.chain));
-    document.querySelector(".loop-status").textContent = project.chain ? "Chain on" : "Scene loop";
+    $("repeat").setAttribute("aria-pressed", String(project.repeat));
+    document.querySelector(".loop-status").textContent =
+      (project.chain ? "Song" : "Scene") + (project.repeat ? " loops" : " plays once");
   }
 
   function selectScene(index, launch = true) {
@@ -312,6 +320,7 @@
       picked = null;
       updateSounds();
     }
+    finished = false;
     project.selectedScene = index;
     selected = null;
     endDrag();
@@ -355,14 +364,14 @@
   }
 
   function place(row, col, clipId, source, copy) {
-    const clip = byId.get(clipId);
+    const clip = getClip(clipId);
     if (clip.track !== tracks[row].id) {
       say(`${clip.name} belongs on the ${tracks.find(track => track.id === clip.track).name} track.`);
       return;
     }
     if (source?.row === row && source.col === col) return;
     const moving = source && !copy;
-    const result = placeClip(currentGrid()[row], col, clip, moving ? source.col : null);
+    const result = placeClip(currentGrid()[row], col, clip, moving ? source.col : null, project.patterns);
     if (result.error) {
       say(result.error);
       return;
@@ -380,7 +389,7 @@
   }
 
   function remove(row, col) {
-    const placement = clipAt(currentGrid()[row], col);
+    const placement = placementAt(currentGrid()[row], col);
     if (!placement) return;
     selected = null;
     mutateGrid(grid => { grid[row][placement.start] = null; }, `Removed ${placement.clip.name}.`);
@@ -392,7 +401,7 @@
       place(row, col, picked, moveSource);
       return;
     }
-    const placement = clipAt(currentGrid()[row], col);
+    const placement = placementAt(currentGrid()[row], col);
     selected = { row, col: placement?.start ?? col };
     updateTargeting();
     say(placement ? `Selected ${placement.clip.name}.` : "Choose a loop from the library to fill this bar.");
@@ -422,12 +431,12 @@
 
   function bindLaneDrag(lane, row) {
     lane.addEventListener("dragover", event => {
-      const clip = byId.get(drag?.id);
+      const clip = getClip(drag?.id);
       if (!clip || clip.track !== tracks[row].id || event.target.closest(".track-label")) return;
       event.preventDefault();
       const copy = !Number.isInteger(drag.row) || event.ctrlKey || event.metaKey;
       const col = columnAt(row, event.clientX) - (drag.grab ?? 0);
-      const result = placeClip(currentGrid()[row], col, clip, copy ? null : drag.col);
+      const result = placeClip(currentGrid()[row], col, clip, copy ? null : drag.col, project.patterns);
       event.dataTransfer.dropEffect = result.error ? "none" : copy ? "copy" : "move";
       showDrop(result.error ? [] : cells[row].slice(col, col + clip.bars).map(item => item.slot));
       if (result.error) say(result.error);
@@ -494,7 +503,7 @@
       item.block = null;
     }
     for (const [col, id] of grid.entries()) {
-      const clip = byId.get(id);
+      const clip = getClip(id);
       if (!clip) continue;
       const { block, control } = createClipBlock(row, col, clip);
       for (const item of cells[row].slice(col, col + clip.bars)) {
@@ -522,6 +531,7 @@
     for (let bar = 0; bar < bars; bar += 1) {
       const header = button("bar", String(bar + 1).padStart(2, "0"), `Cue bar ${bar + 1}`);
       header.addEventListener("click", async () => {
+        finished = false;
         const wasPlaying = player.running;
         player.cue(project.selectedScene, bar);
         if (wasPlaying) await start();
@@ -581,7 +591,11 @@
     const bars = grid[0].length;
     if (headers.length !== bars) renderTimeline(bars);
     const count = countClips(grid);
-    grid.forEach((lane, row) => renderLane(row, lane));
+    grid.forEach((lane, row) => {
+      channelControls[row].lane.hidden = tracks[row].extra === true && !project.expanded;
+      if (!channelControls[row].lane.hidden) renderLane(row, lane);
+    });
+    $("add-tracks").hidden = project.expanded;
     $("section-bars").value = bars;
     $("clip-count").textContent = `${bars} ${bars === 1 ? "bar" : "bars"} · ${count} ${count === 1 ? "clip" : "clips"}`;
     $("undo").disabled = undoStack.length === 0;
@@ -596,9 +610,13 @@
   }
 
   function updateTargeting() {
-    const target = byId.get(drag?.id ?? picked);
+    const target = getClip(drag?.id ?? picked);
     $("move-clip").hidden = !moveSource && (Boolean(picked) || !selected ||
-      !clipAt(currentGrid()[selected.row], selected.col));
+      !placementAt(currentGrid()[selected.row], selected.col));
+    const existing = selected && placementAt(currentGrid()[selected.row], selected.col);
+    const editor = $("note-pattern");
+    editor.hidden = !selected || Boolean(picked) || Boolean(existing && !Object.hasOwn(project.patterns, existing.clip.id));
+    editor.textContent = existing ? "Edit notes" : "New pattern";
     $("move-clip").textContent = moveSource ? "Cancel move" : "Move clip";
     for (const [row, lane] of cells.entries()) {
       const matching = target?.track === tracks[row].id;
@@ -655,6 +673,16 @@
 
   function drawTransport() {
     const { scene, bar, progress } = player.position();
+    const playing = player.running;
+    const queued = player.queued;
+    if (playing && project.chain && queued === null && scene !== project.selectedScene) {
+      project.selectedScene = scene;
+      selected = null;
+      endDrag();
+      updateGrid();
+      $("timeline").scrollLeft = 0;
+      save();
+    }
     const beat = Math.floor(progress * 4) + 1;
     const position = `${String(bar + 1).padStart(2, "0")}.${beat}`;
     if ($("position").value !== position) $("position").value = position;
@@ -667,12 +695,21 @@
         lane[highlightedBar]?.slot.classList.add("current");
         lane[highlightedBar]?.block?.classList.add("current");
       }
-      if (highlightedBar >= 0) headers[highlightedBar].classList.add("current");
+      if (highlightedBar >= 0) {
+        const header = headers[highlightedBar];
+        header.classList.add("current");
+        if (playing) {
+          const timeline = $("timeline");
+          const viewport = timeline.getBoundingClientRect();
+          const barBox = header.getBoundingClientRect();
+          const left = viewport.left + headers[0].previousElementSibling.getBoundingClientRect().width;
+          if (barBox.right > viewport.right) timeline.scrollLeft += barBox.right - viewport.right + 6;
+          else if (barBox.left < left) timeline.scrollLeft += barBox.left - left - 6;
+        }
+      }
       currentBar = highlightedBar;
     }
     if (highlightedBar >= 0) headers[highlightedBar].style.setProperty("--progress", player.running ? progress : 0);
-    const playing = player.running;
-    const queued = player.queued;
     const playback = `${playing ? scene : -1}/${queued}`;
     if (playback !== renderedPlayback) {
       for (const [index, { control, state }] of scenePads.entries()) {
@@ -702,6 +739,11 @@
       player.pause();
       drawTransport();
       return;
+    }
+    if (finished) {
+      const first = project.chain ? project.scenes.findIndex(hasClips) : project.selectedScene;
+      player.cue(first < 0 ? project.selectedScene : first);
+      finished = false;
     }
     const { scene } = player.position();
     if (!hasClips(project.scenes[scene])) {
@@ -742,6 +784,7 @@
 
   function applyProject(next, persist = true) {
     project = next;
+    finished = false;
     selected = null;
     picked = null;
     moveSource = null;
@@ -752,7 +795,7 @@
     $("volume").value = project.volume;
     if (persist) save();
     player.updateMix();
-    updateChannels();
+    renderTimeline(currentGrid()[0].length);
     updateGrid();
     drawTransport();
   }
@@ -760,12 +803,12 @@
   function openStudioProject(input, label) {
     const next = readProject(input);
     remember({ before: readProject(project), after: next });
-    applyProject(readProject(next));
+    applyProject(next);
     say(`${label} opened. Undo to restore your last mix.`);
   }
 
   function resizeSection(bars) {
-    const result = resizeGrid(currentGrid(), bars);
+    const result = resizeGrid(currentGrid(), bars, project.patterns);
     if (result.error) {
       $("section-bars").value = currentGrid()[0].length;
       say(result.error);
@@ -794,6 +837,7 @@
   for (const element of document.querySelectorAll("[data-icon]")) setIcon(element, element.dataset.icon);
   $("play").addEventListener("click", togglePlay);
   $("stop").addEventListener("click", () => {
+    finished = false;
     player.cue(project.selectedScene);
     player.stopPreview();
     drawTransport();
@@ -811,7 +855,7 @@
       return;
     }
     const { row, col } = selected;
-    const { clip } = clipAt(currentGrid()[row], col);
+    const { clip } = placementAt(currentGrid()[row], col);
     moveSource = { row, col };
     picked = clip.id;
     updateTargeting();
@@ -843,7 +887,115 @@
     project.chain = !project.chain;
     save();
     updateGrid();
-    say(project.chain ? "Filled scenes play and export in order." : "The playing scene will loop.");
+    say(project.chain ? "Filled scenes play and export in order." : "Playback and export use the selected scene.");
+  });
+  $("repeat").addEventListener("click", () => {
+    project.repeat = !project.repeat;
+    save();
+    renderSceneState();
+    say(project.repeat ? "Repeat on." : "Repeat off.");
+  });
+  const patternDialog = $("pattern-dialog");
+  const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  let editedPattern;
+  let patternTarget;
+
+  function patternInput() {
+    const voice = $("pattern-sound").value;
+    const events = $("pattern-events").value.trim().split(/\n/).filter(line => line.trim()).map(line => {
+      const [at, duration, pitch, strength, instrument = voice, ...tail] = line.trim().split(/\s+/);
+      const match = /^([A-G]#?)(-?\d)$/i.exec(pitch ?? "");
+      const note = match
+        ? (Number(match[2]) + 1) * 12 + noteNames.indexOf(match[1].toUpperCase())
+        : Number(pitch);
+      if (tail.length || (match && !noteNames.includes(match[1].toUpperCase()))) {
+        throw new Error("Use a note such as C4 or F#4.");
+      }
+      const event = { voice: instrument, step: Number(at), length: Number(duration), velocity: Number(strength) };
+      if (pitch !== "-" && pitch !== "–") event.note = note;
+      return event;
+    });
+    return normalizePattern(editedPattern.id, {
+      ...editedPattern, name: $("pattern-name").value, bars: Number($("pattern-bars").value), events,
+    });
+  }
+
+  $("note-pattern").addEventListener("click", () => {
+    const { row, col } = selected;
+    const placement = placementAt(currentGrid()[row], col);
+    const track = tracks[row].id;
+    const hit = ["drums", "fx", "percussion"].includes(track);
+    const defaultVoice = hit ? (track === "fx" ? "rise" : "kick") : (track === "bass" ? "sub" : "keys");
+    let serial = Object.keys(project.patterns).length + 1;
+    while (Object.hasOwn(project.patterns, `pattern-${serial}`)) serial += 1;
+    editedPattern = placement?.clip ?? { id: `pattern-${serial}`, track, name: "New pattern", bars: 1, seed: 200 + serial,
+      events: [{voice: defaultVoice, step: 0, length: 3, velocity: 0.8, ...(hit ? {} : {note: 60})}] };
+    patternTarget = { row, col, scene: project.selectedScene, create: !placement };
+    const voice = editedPattern.events[0].voice;
+    const pitched = pitchedInstruments.includes(voice);
+    const choices = Object.entries(instruments).filter(([id]) => pitchedInstruments.includes(id) === pitched);
+    $("pattern-sound").replaceChildren(...choices.map(([id, label]) => new Option(label, id)));
+    $("pattern-sound").value = voice;
+    $("pattern-title").textContent = placement ? "Edit note pattern" : "New note pattern";
+    $("pattern-name").value = editedPattern.name;
+    $("pattern-bars").value = editedPattern.bars;
+    $("pattern-bars").disabled = Boolean(placement);
+    $("pattern-events").value = editedPattern.events.map(event => {
+      const pitch = event.note === undefined ? "-" : noteNames[event.note % 12] + (Math.floor(event.note / 12) - 1);
+      return [event.step, Number(event.length.toFixed(3)), pitch, Number(event.velocity.toFixed(3)),
+        event.voice === voice ? "" : event.voice].join(" ").trimEnd();
+    }).join("\n");
+    $("pattern-status").textContent = "";
+    patternDialog.showModal();
+  });
+
+  $("pattern-close").addEventListener("click", () => patternDialog.close());
+  patternDialog.addEventListener("close", () => player.stopPreview());
+  $("pattern-preview").addEventListener("click", async () => {
+    try {
+      const clip = patternInput();
+      player.stopPreview();
+      await player.preview(clip);
+      $("pattern-status").textContent = "Previewing pattern.";
+    } catch (error) {
+      $("pattern-status").textContent = error.message;
+    }
+  });
+  $("pattern-form").addEventListener("submit", event => {
+    event.preventDefault();
+    try {
+      const clip = patternInput();
+      const before = readProject(project);
+      const next = { ...project, patterns: { ...project.patterns }, scenes: project.scenes.map(copyGrid) };
+      next.patterns[clip.id] = clip;
+      const { scene, row, col, create } = patternTarget;
+      if (create) {
+        const result = placeClip(next.scenes[scene][row], col, clip, null, next.patterns);
+        if (result.error) throw new Error(result.error);
+        next.scenes[scene][row] = result.lane;
+      }
+      next.selectedScene = scene;
+      const after = readProject(next);
+      remember({ before, after });
+      patternDialog.close();
+      applyProject(after);
+      selected = { row, col };
+      updateTargeting();
+      cells[row][col].control.focus({ preventScroll: true });
+      say(`${clip.name} saved. Copies in this project use these notes.`);
+    } catch (error) {
+      $("pattern-status").textContent = error.message;
+    }
+  });
+  $("add-tracks").addEventListener("click", () => {
+    const before = readProject(project);
+    project.expanded = true;
+    remember({ before, after: readProject(project) });
+    save();
+    updateChannels();
+    updateGrid();
+    say("Percussion, Texture, and Countermelody are ready.");
+    $("timeline").focus({ preventScroll: true });
   });
   $("library-size").textContent = clips.length;
   for (const { id, name } of [{ id: "all", name: "All packs" }, ...packs]) {

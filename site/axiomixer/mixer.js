@@ -54,7 +54,9 @@ window.AxiomMixer = (() => {
 
     function refresh() {
       const project = getProject();
+      strips.style.setProperty("--tracks", project.expanded ? tracks.length : tracks.filter(track => !track.extra).length);
       for (const [row, element] of rows.entries()) {
+        element.hidden = tracks[row].extra === true && !project.expanded;
         const lane = project.lanes[row] || {};
         for (const [field] of controls) {
           const input = element.querySelector(`[data-field="${field}"]`);

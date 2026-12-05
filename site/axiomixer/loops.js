@@ -11,13 +11,22 @@ window.AxiomLoops = (() => {
     { id: "chords", name: "Chords", icon: "chords", color: "#94dacd", pan: -0.22 },
     { id: "lead", name: "Lead", icon: "lead", color: "#c7b7f3", pan: 0.22 },
     { id: "fx", name: "FX", icon: "fx", color: "#edc77f", pan: 0.14 },
+    { id: "percussion", name: "Percussion", icon: "drums", color: "#c5db82", pan: 0.16, extra: true },
+    { id: "texture", name: "Texture", icon: "chords", color: "#82bccb", pan: -0.28, extra: true },
+    { id: "counter", name: "Countermelody", icon: "lead", color: "#e0a8d6", pan: 0.28, extra: true },
   ];
 
+  const instruments = {
+    kick: "Kick", clap: "Clap", hat: "Hi-hat", tick: "Tick", shaker: "Shaker", metal: "Metal hit",
+    rise: "Noise rise", wash: "Noise wash", dust: "Dust hit",
+    sub: "Sine sub", acid: "Acid bass", rubber: "FM bass", keys: "Electric keys", pad: "Soft pad",
+    glass: "Glass synth", pluck: "Pluck", mallet: "Mallet",
+  };
+  const pitchedInstruments = ["sub", "acid", "rubber", "keys", "pad", "glass", "pluck", "mallet"];
   const packs = [
     { id: "afterhours", name: "Afterhours" },
     { id: "daybreak", name: "Daybreak" },
     { id: "subway", name: "Subway" },
-    window.AxiomClassics.pack,
   ];
   const clips = [];
   function add(id, track, name, detail, events, pack = "afterhours", bars = 1) {
@@ -178,7 +187,8 @@ window.AxiomLoops = (() => {
     notes("acid", [[0, 2.5, 38], [4.5, 1.2, 50], [7, 1, 45], [10, 1.5, 38], [13.5, 1.2, 41],
       [17, 1.7, 38], [20, 1, 50], [22.5, 0.9, 48], [26.5, 2, 45], [30.5, 1.3, 38]], 0.87), subway, 2);
 
-  window.AxiomClassics.addClips(add, notes, kit, drum);
+  const classicalScore = Object.fromEntries(
+    window.AxiomClassics.score(notes, kit, drum).map(clip => [clip.id, clip]));
 
   const starter = [
     ["floor", "floor", "floor", "pulse", "floor", "floor", "pulse", "pulse"],
@@ -188,5 +198,5 @@ window.AxiomLoops = (() => {
     [null, null, null, "airlock", "comet", null, null, "airlock"],
   ];
   const byId = new Map(clips.map(clip => [clip.id, clip]));
-  return { BAR_COUNT, DEFAULT_BPM, MIN_BPM, MAX_BPM, tracks, packs, clips, byId, starter };
+  return { BAR_COUNT, DEFAULT_BPM, MIN_BPM, MAX_BPM, tracks, instruments, pitchedInstruments, packs, clips, byId, starter, classicalScore };
 })();

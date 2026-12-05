@@ -1,8 +1,8 @@
 "use strict";
 
 window.AxiomAudio = (() => {
-  const { BAR_COUNT, tracks, byId } = window.AxiomLoops;
-  const { nextScene, exportOrder, clipAt } = window.AxiomProject;
+  const { BAR_COUNT, tracks } = window.AxiomLoops;
+  const { nextScene, exportOrder, clipAt, resolveClip } = window.AxiomProject;
   const RATE = 32000;
   const TAU = Math.PI * 2;
   const barSeconds = bpm => 240 / bpm;
@@ -268,7 +268,7 @@ window.AxiomAudio = (() => {
     return source;
   }
 
-  function createPlayer(readProject, onPreviewEnd) {
+  function createPlayer(readProject, onPreviewEnd, onSongEnd) {
     let context;
     let mixer;
     let analyser;
@@ -289,7 +289,7 @@ window.AxiomAudio = (() => {
     let timing = [];
     let bpmCached;
     let intent = 0;
-    const buffers = new Map();
+    let buffers = new WeakMap();
     const playing = new Set();
 
     async function unlock() {
@@ -316,15 +316,15 @@ window.AxiomAudio = (() => {
     function getBuffer(clip, bpm) {
       if (bpmCached !== bpm) {
         bpmCached = bpm;
-        buffers.clear();
+        buffers = new WeakMap();
       }
-      if (!buffers.has(clip.id)) buffers.set(clip.id, createBuffer(context, clip, bpm));
-      return buffers.get(clip.id);
+      if (!buffers.has(clip)) buffers.set(clip, createBuffer(context, clip, bpm));
+      return buffers.get(clip);
     }
 
     function prepareScene(project, index) {
       for (const id of new Set(project.scenes[index].flat())) {
-        const clip = byId.get(id);
+        const clip = resolveClip(id, project.patterns);
         if (clip) getBuffer(clip, project.bpm);
       }
     }
@@ -332,6 +332,16 @@ window.AxiomAudio = (() => {
     function tick() {
       const now = context.currentTime;
       const project = readProject();
+      const length = project.scenes[scene][0].length;
+      if (queuedScene === null && nextBar >= length && !project.repeat &&
+          (!project.chain || nextScene(project.scenes, scene, false) === null)) {
+        if (now >= nextTime) {
+          pause();
+          paused = { scene, bar: length - 1, progress: 0.9999 };
+          onSongEnd?.();
+        }
+        return;
+      }
       if (nextTime < now - 0.2) {
         // Resume on a bar boundary after a long timer stall, with no catch-up burst.
         nextTime = now + 0.03;
@@ -346,7 +356,7 @@ window.AxiomAudio = (() => {
           nextBar = 0;
           initialProgress = 0;
         } else if (nextBar >= (project.scenes[scene]?.[0]?.length || BAR_COUNT)) {
-          if (project.chain) scene = nextScene(project.scenes, scene);
+          if (project.chain) scene = nextScene(project.scenes, scene, project.repeat);
           nextBar = 0;
           initialProgress = 0;
         }
@@ -356,7 +366,7 @@ window.AxiomAudio = (() => {
         const end = start + seconds - offset;
         timing.push({ scene, launched, bar: nextBar, start: start - offset, end, seconds });
         for (const [row, lane] of project.scenes[scene].entries()) {
-          const placement = clipAt(lane, nextBar);
+          const placement = clipAt(lane, nextBar, project.patterns);
           if (placement) {
             const buffer = getBuffer(placement.clip, project.bpm);
             const phraseOffset = (nextBar - placement.start) * seconds + offset;
@@ -490,7 +500,7 @@ window.AxiomAudio = (() => {
     for (const [index, grid] of order.entries()) {
       for (const [row, lane] of grid.entries()) {
         for (const [bar, id] of lane.entries()) {
-          const clip = byId.get(id);
+          const clip = resolveClip(id, project.patterns);
           if (!clip) continue;
           if (!buffers.has(id)) buffers.set(id, createBuffer(audio, clip, project.bpm));
           const time = (sceneOffsets[index] + bar) * seconds;
