@@ -2,19 +2,19 @@
 
 Development demo for internal testing. Visual quality, complete gameplay, device coverage and human acceptance remain in progress. Publishing this build is not stable-release approval.
 
-Source: 1021256c0afc7addb9401b13b59051244376307b
+Source: edde9cc01a1bd5a2964376fab3fec7acd13969f9
 
 ## Recent development changes
 
+- Retain Explosion Lab GPU evidence through the bounded runner store
+- Restore the original canvas shape when rewinding a tear
+- Keep long structure names within the mobile preview
+- Add material-specific fracture and shuffle controls to Explosion Lab
+- Splinter wooden shed boards during the initial blast
+- Keep the structure selector beside the preview on narrow screens
+- Split individual structure pieces on hard contact and keep fire attached
+- Package all structure studies and record GPU admission
+- Add four structure destruction studies to Explosion Lab
 - Schedule the native GPU child burst on the shared timeline
 - Let GPU child particles separate visibly from their parents
 - Normalize the choreography file ending
-- Keep the full native child-emission step at seek boundaries
-- Merge branch 'lane/explosion-physics' into lane/field-experiment-consolidation
-- Fix GPU sub-emitter particle replay
-- Allocate each choreography rectangle once
-- Verify soft atlas puffs from the range and side cameras
-- Reconstruct lit flipbook depth using the active projection
-- Match lit card size and make flares visible at 320 pixels
-- Avoid rebuilding particle materials for unrelated recipe changes
-- Merge branch 'lane/explosion-choreography' into lane/field-experiment-consolidation

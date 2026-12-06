@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:821d8c680e9daac36191465abda321a73dc7250cbdd74daf991b74aa39e81140",
-  "digest": "adee5596876c95c93e1d794c098ffaa976f7c887d0d9e5a627f294c99fb331b7",
+  "artifact_digest": "sha256:fe973b739ecc375c4ddaa8be5151e545733b705357c457d7786551cf313c74bf",
+  "digest": "fd2b6545d6871914eb04f72c06f3874248df3e1a90758389c7c006c998edcec9",
   "files": [
     {
       "bytes": 7498,
@@ -16,7 +16,7 @@
     {
       "bytes": 5461,
       "path": "app.html",
-      "sha256": "9fef2cab762814ef63396ac7ef022b0f0d6d1301a3b2971410b3c99d98877621"
+      "sha256": "c8e0867acca9a23cb27b14d8d38e361b52af61559e6d128c9fc6838a029da314"
     },
     {
       "bytes": 276,
@@ -26,7 +26,7 @@
     {
       "bytes": 8178,
       "path": "build.json",
-      "sha256": "3573c374fcea03fc0552e4a95f89d56e78e32fa8868467781ebd6c36a65ae131"
+      "sha256": "38ce7accefada040ad7d92b572b04061242e6f70df23aab1256d0976ea9a14b2"
     },
     {
       "bytes": 5340,
@@ -34,14 +34,14 @@
       "sha256": "b454312b0e96d7ec281854bab39ca8fd2e8b8fd1f396895a2791aaba3cc6c103"
     },
     {
-      "bytes": 1621,
+      "bytes": 1612,
       "path": "demo-notes.html",
-      "sha256": "971851da9f779ef45fbe0ec1746a4e4c78892953bb4e8cdf16fc0c9cba8caaf3"
+      "sha256": "7fdc0277c71a834b2a943bd3907c2d5004612284ddd176ed85575e8844b429d4"
     },
     {
-      "bytes": 1016,
+      "bytes": 1023,
       "path": "demo-notes.md",
-      "sha256": "8e59669549e383d54b322aea1cd6c83d8faf603a841b4f1a2b9b2c58e5813ee1"
+      "sha256": "02ced4d0e6928d9bb03a607eb5d5b947f3bd4e27b4a7ae030b69e6907e95821b"
     },
     {
       "bytes": 2622,
@@ -76,7 +76,7 @@
     {
       "bytes": 1089,
       "path": "explosion-lab/build-identity.json",
-      "sha256": "a41847d60050d9888b6f86002e8b25ce68ba54423282cf5d29449b92116d7452"
+      "sha256": "0ab560634b195d94053cd64fcfadcf4076aa04ac1a7eac07d98e6ca4c72bc3b0"
     },
     {
       "bytes": 11944,
@@ -96,7 +96,7 @@
     {
       "bytes": 5342,
       "path": "explosion-lab/index.html",
-      "sha256": "20eadd204fe1504e09310069b5926a7524519c21b864ce0d8feb0d35a1ec9cee"
+      "sha256": "becd6001c801b5cbbc40ca58e82d384f158d74d47a5cd4f815b9aee507d19d61"
     },
     {
       "bytes": 5700,
@@ -109,9 +109,9 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     {
-      "bytes": 4245328,
+      "bytes": 4272444,
       "path": "explosion-lab/index.pck",
-      "sha256": "9d8ccd24b5961b9f4d7ad87a0dfdb9fa538bf5d084caac3cc42347ff69c44723"
+      "sha256": "53f7797d1533322a08eac6f6dd7766528ac93cee70828da9f0273258dd13e864"
     },
     {
       "bytes": 21443,
@@ -194,9 +194,9 @@
       "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
     },
     {
-      "bytes": 90121640,
+      "bytes": 90121624,
       "path": "index.pck",
-      "sha256": "db05d272604c99f79211b2f087e6199d4e00d3e9df037fd3d194c7a8b2e6c878"
+      "sha256": "91a84df8429bbc7fcd4ef291f61d9024daf29d5635a8e3565a40d8b420a79785"
     },
     {
       "bytes": 21443,
@@ -224,9 +224,9 @@
       "sha256": "081d0340f8f91fd202481581c3dae3061fcd3802be4205c2a1610698150405f9"
     },
     {
-      "bytes": 382907,
+      "bytes": 382811,
       "path": "previews/architecture-world.png",
-      "sha256": "b8306f606f0de92fff99100beb071d615fd5c4d3c704e407f5ba0377a078545f"
+      "sha256": "b251e39330804dd22a5b2c71e6c96a20a4f203a6e9b2a49f60da257b59d0a2cd"
     },
     {
       "bytes": 123016,
@@ -239,9 +239,9 @@
       "sha256": "fddec7007891db0cfd2fb5e5bbea91ead4b6c8ee0da9c79c9de21bd36f6313fc"
     },
     {
-      "bytes": 363280,
+      "bytes": 363024,
       "path": "previews/laboratory-world.png",
-      "sha256": "091c9b5def542976fd5d6e41643cad9e73344a904b4ed6bb8ac0fadd18474dec"
+      "sha256": "ac925eac850942e5f271fa47b484031f5af3de81eda76b91b9352763bb0397f4"
     },
     {
       "bytes": 545700,
@@ -254,9 +254,9 @@
       "sha256": "50d5fe26d2a764456a9294b191c9a12e9a793cac1826d90e270649031b49f2d5"
     },
     {
-      "bytes": 287059,
+      "bytes": 287178,
       "path": "previews/settlement-world.png",
-      "sha256": "7ed3d9fa92ac0ed9d62f0f147a04bd4dba8de4c94c0622e2dac3e628571e9625"
+      "sha256": "32826ee709eb6b20df9b9f94881957055e77c869c0ebd450fc7416d0803098cd"
     },
     {
       "bytes": 726170,
@@ -275,14 +275,14 @@
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 837911171,
-  "release_asset_name": "gamedev-1021256c0afc7addb9401b13b59051244376307b.zip",
-  "release_asset_size": 116299556,
-  "release_id": 470591936,
-  "release_tag": "studio-1021256c0afc7addb9401b13b59051244376307b",
+  "release_asset_id": 840148300,
+  "release_asset_name": "gamedev-edde9cc01a1bd5a2964376fab3fec7acd13969f9.zip",
+  "release_asset_size": 116326228,
+  "release_id": 471025779,
+  "release_tag": "studio-edde9cc01a1bd5a2964376fab3fec7acd13969f9",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 47557170088,
+  "run_id": 47627748654,
   "schema": 1,
   "site": "gamedev",
   "smoke": {
@@ -296,7 +296,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "1021256c0afc7addb9401b13b59051244376307b",
+  "source_sha": "edde9cc01a1bd5a2964376fab3fec7acd13969f9",
   "suspended": false,
-  "watermark": "1021256c0afc7addb9401b13b59051244376307b"
+  "watermark": "edde9cc01a1bd5a2964376fab3fec7acd13969f9"
 }
