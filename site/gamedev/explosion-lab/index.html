@@ -28,12 +28,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b25;col
 <input type="file" id="preset-file" accept=".json,application/json" hidden>
 <script>
 (() => {
+  document.querySelector('#canvas').addEventListener('contextmenu', event => event.preventDefault());
   const dialog = document.querySelector('#transfer');
   const field = document.querySelector('#preset-text');
   const info = document.querySelector('#transfer-info');
   const apply = document.querySelector('#apply-preset');
   const file = document.querySelector('#preset-file');
   let notify = () => {};
+  let copyRevision = 0;
+  const presetKey = 'axiomsawake.explosion-lab.presets.v1';
   function open(edit, text) {
     document.querySelector('#transfer-title').textContent = edit ? 'Paste parameters' : 'Copy parameters';
     field.readOnly = !edit;
@@ -60,14 +63,36 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b25;col
   };
   window.ExplosionExchange = {
     listen(fn) { notify = fn; },
+    readPresets() {
+      try { return localStorage.getItem(presetKey) ?? '{}'; }
+      catch { return '{}'; }
+    },
+    writePresets(text) {
+      try { localStorage.setItem(presetKey, text); return true; }
+      catch { return false; }
+    },
     setWarming(active, elapsed) {
       const preview = document.getElementById('canvas');
       preview.setAttribute('aria-busy', String(active));
-      if (!active) preview.dataset.setupMs = String(elapsed);
+      if (!active) {
+        preview.dataset.setupMs = String(elapsed);
+        if (!preview.dataset.firstReadyMs) {
+          preview.dataset.firstReadyMs = String(performance.now());
+          document.getElementById('status').style.display = 'none';
+          preview.style.visibility = 'visible';
+          preview.focus();
+        }
+      }
+    },
+    setPresetLibrary(state, count) {
+      const {dataset} = document.getElementById('canvas');
+      dataset.presetLibrary = state;
+      dataset.presetCount = String(count);
     },
     async copy(text) {
       try { await navigator.clipboard.writeText(text); notify('notice', 'Parameters copied.'); }
       catch { open(false, text); }
+      document.getElementById('canvas').dataset.copyRevision = String(++copyRevision);
     },
     paste() { open(true, ''); },
     pick() { file.click(); },
@@ -82,8 +107,27 @@ const canvas=document.getElementById('canvas');
 const status=document.getElementById('status');
 const text=document.getElementById('status-text');
 const progress=document.getElementById('progress');
-const engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4294588,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
-engine.startGame({canvas,onProgress:(current,total)=>{if(total>0){progress.max=total;progress.value=current;}},onExit:()=>{status.style.display='grid';text.textContent='Simulation closed. Reload to start again.';progress.hidden=true;}}).then(()=>{status.style.display='none';canvas.style.visibility='visible';canvas.focus();}).catch(error=>{text.textContent='The simulation could not start. Check WebGL 2 support and reload. '+String(error);progress.hidden=true;console.error(error);});
+const engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4349696,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+engine.startGame({
+  canvas,
+  onProgress: (current, total) => {
+    if (total > 0) { progress.max = total; progress.value = current; }
+  },
+  onExit: () => {
+    status.style.display = 'grid';
+    text.textContent = 'Simulation closed. Reload to start again.';
+    progress.hidden = true;
+  }
+}).then(() => {
+  if (!canvas.dataset.firstReadyMs) {
+    text.textContent = 'Opening the workbench…';
+    progress.removeAttribute('value');
+  }
+}).catch(error => {
+  text.textContent = 'The simulation could not start. Check WebGL 2 support and reload. ' + String(error);
+  progress.hidden = true;
+  console.error(error);
+});
 </script>
 </body>
 </html>
