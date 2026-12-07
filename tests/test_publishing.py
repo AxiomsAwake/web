@@ -54,6 +54,56 @@ class ContractTests(unittest.TestCase):
         init_tree(self.repo)
         self.payload = payload(self.root / 'payload')
 
+    def test_nested_owner_replaces_only_its_legacy_mount_and_unpublish_does_not_restore_it(self):
+        from live_check import inventory
+        from pages_plan import fingerprint
+        registry_path = self.repo / 'catalog/sites.json'
+        value = read_json(registry_path)
+        value['sites']['beta']['public_path'] = 'alpha/beta'
+        write_json(registry_path, value)
+        legacy = payload(self.payload / 'beta', 'bundled Lab')
+        (legacy / 'obsolete.txt').write_text('old sidecar')
+        studio = install(self.repo, 'alpha', self.payload, candidate(self.payload), None)
+        out = self.root / 'assembled'
+        assemble(self.repo, out, A)
+        self.assertTrue((out / 'alpha/beta/obsolete.txt').exists())
+        self.assertFalse((out / 'alpha/beta/__release.json').exists())
+
+        lab = payload(self.root / 'lab', 'standalone Lab')
+        release = dict(candidate(lab, 'beta', B), public_path='alpha/beta')
+        with self.assertRaisesRegex(ValueError, 'public path changed'):
+            promote_mutation('beta', lab, candidate(lab, 'beta', B), compare)(self.repo)
+        self.assertEqual(promote_mutation('beta', lab, release, compare)(self.repo), 'publish')
+        result = assemble(self.repo, out, B)
+        self.assertEqual(read_json(self.repo / 'releases/alpha.json'), studio)
+        self.assertEqual(rows(self.repo / 'site/alpha'), rows(self.payload))
+        self.assertFalse((out / 'beta').exists())
+        self.assertFalse((out / 'alpha/beta/obsolete.txt').exists())
+        self.assertEqual((out / 'alpha/beta/app.js').read_bytes(), (lab / 'app.js').read_bytes())
+        self.assertEqual(read_json(out / 'alpha/beta/__release.json'), result['sites']['beta'])
+        self.assertIn('href="./alpha/beta/"', (out / 'index.html').read_text())
+        self.assertIn(('alpha/beta/__release.json', result['sites']['beta']),
+                      inventory(read_json(out / 'deployment.json'), 'https://example.org/web/'))
+        self.assertEqual(fingerprint(out)[2]['sites']['beta']['source_sha'], B)
+
+        newer_studio = payload(self.root / 'new-studio', 'Studio no longer bundles the Lab')
+        install(self.repo, 'alpha', newer_studio, candidate(newer_studio, 'alpha', C), studio)
+        assemble(self.repo, out, C)
+        self.assertEqual((out / 'alpha/beta/app.js').read_bytes(), (lab / 'app.js').read_bytes())
+        install(self.repo, 'alpha', self.payload, candidate(self.payload), studio)
+        admin_mutation('beta', 'unpublish', None)(self.repo)
+        assemble(self.repo, out, C)
+        self.assertFalse((out / 'alpha/beta').exists())
+
+    def test_nested_public_path_requires_exact_owner_suffix_and_registered_root(self):
+        path = self.repo / 'catalog/sites.json'
+        value = read_json(path)
+        for invalid in ('../beta', 'alpha/other', 'missing/beta', 'alpha/alpha/beta', 'beta/beta', 'alpha/beta?x'):
+            with self.subTest(path=invalid), self.assertRaisesRegex(ValueError, '[Nn]ested public path|Invalid public path'):
+                value['sites']['beta']['public_path'] = invalid
+                write_json(path, value)
+                registry(self.repo)
+
     def test_path_guards(self):
         for name in ('../secret', '/root', 'a/../x', 'a//x', 'a\\x', '.github/workflows/x.yml', '.env', 'x.key', 'x.map', 'node_modules/x', '__release.json', 'x%2fy'):
             with self.subTest(name=name), self.assertRaises(ValueError):

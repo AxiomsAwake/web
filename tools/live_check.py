@@ -13,6 +13,7 @@ import tempfile
 import time
 import urllib.error
 from urllib.parse import urlsplit
+from contract import public_path
 
 MAX_JSON = 256 * 1024
 MAX_SITES = 32
@@ -69,7 +70,7 @@ def inventory(expected: dict, base_url: str):
     for site, identity in sites.items():
         if not isinstance(site, str) or not re.fullmatch('[a-z][a-z0-9-]{0,47}', site) or not isinstance(identity, dict):
             raise ValueError('Invalid assembled sub-site identity')
-        probes.append((site + '/__release.json', identity))
+        probes.append((public_path(site, identity) + '/__release.json', identity))
     return [probes[0], *sorted(probes[1:])]
 
 

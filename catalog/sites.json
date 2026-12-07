@@ -93,6 +93,17 @@
       "description": "Explore runnable Godot examples for game design, implementation and evaluation.",
       "release_asset": "gamedev-{sha}.zip"
     },
+    "explosion-lab": {
+      "producer": "AxiomsAwake/GameDev",
+      "enabled": true,
+      "workflow": ".github/workflows/explosion-lab-web.yml",
+      "manifest_path": "web-publish-explosion-lab.json",
+      "artifact": "explosion-lab-{sha}",
+      "public_path": "gamedev/explosion-lab",
+      "title": "Explosion Lab",
+      "kind": "Interactive effects lab",
+      "description": "Compare, tune and share reproducible real-time explosion effects."
+    },
     "living-worlds": {
       "producer": "AxiomsAwake/LivingWorlds",
       "enabled": false,

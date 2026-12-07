@@ -7,6 +7,7 @@ import time
 import urllib.error
 from pathlib import Path
 from urllib.parse import urlsplit
+from contract import public_path
 
 
 def summary(value):
@@ -29,7 +30,7 @@ def diagnose(expected, base_url, fetch_json, emit=print):
     for site, identity in sites.items():
         if not isinstance(site, str) or not site or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in site):
             raise ValueError('Invalid assembled site identifier')
-        probes.append((site + '/__release.json', identity))
+        probes.append((public_path(site, identity) + '/__release.json', identity))
     records = []
     for path, wanted in probes:
         emit('LIVE_DIAGNOSTIC_REQUEST ' + path)

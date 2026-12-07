@@ -16,6 +16,8 @@ The publisher can change only `site/<registered-id>/**` and `releases/<registere
 
 The destination Pages workflow assembles all current accepted folders into `_site/`, generates the catalogue, uploads one complete artifact, and verifies public deployment/sub-site identities. It does not install or build every game's engine. Deployments are serialized; each acquires current main after its slot starts, so coalesced deployments include accepted publications from other games.
 
+The registry can mount an independently owned package at `<parent>/<site-id>` while keeping its Git storage, release record, verification workflow and credentials unchanged. Explosion Lab owns `site/explosion-lab/` and serves at `/web/gamedev/explosion-lab/`. Until its first independent release the previous Studio bundle still serves that path. Afterward assembly reserves it for the Lab, even if the Lab is later unpublished. Older Studio packages cannot overwrite it, and updating the Lab does not publish a new Studio release.
+
 The credential is restricted to this repository, but **GitHub does not grant Contents write by subdirectory**. Folder ownership is enforced by the reviewed helper and tests for trusted producers, not a sandbox against malicious maintainers who possess the destination credential. Do not grant it to untrusted repositories.
 
 | Site ID / public folder | Source repository | Registered producer workflow | Exact artifact |

@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
-from contract import ID, SHA, MAX_SITE, MAX_TOTAL, assemble, decide, digest, install, read_json, registry, require, rows, safe_name, source_branch, stage, validate_state, write_json
+from contract import ID, SHA, MAX_SITE, MAX_TOTAL, assemble, decide, digest, install, public_path, read_json, registry, require, rows, safe_name, source_branch, stage, validate_state, write_json
 
 TARGET = 'AxiomsAwake/web'
 BASE_URL = 'https://axiomsawake.github.io/web/'
@@ -79,6 +79,7 @@ def release_assets(source: str, release_id: int, expected_name: str) -> list[dic
 
 def resolve(repo: Path, site_id: str, run_id: str, output: Path) -> dict:
     entry = registry(repo)[site_id]
+    mount = public_path(site_id, entry)
     source = os.environ.get('GITHUB_REPOSITORY', '')
     require(entry['enabled'], f'{site_id} is not enabled in the public registry')
     require(source == entry['producer'], 'Caller does not own this site')
@@ -154,6 +155,8 @@ def resolve(repo: Path, site_id: str, run_id: str, output: Path) -> dict:
                          package_kind='release-asset', release_id=release['id'], release_tag=tag,
                          release_asset_id=asset['id'], release_asset_name=name,
                          release_asset_size=asset['size'], artifact_digest=asset_digest, config=config)
+        if mount != site_id:
+            candidate['public_path'] = mount
         write_json(output, candidate)
         outputs(package_kind='release-asset', release_asset_id=asset['id'], source_sha=sha,
                 source_run=run_id)
@@ -171,6 +174,8 @@ def resolve(repo: Path, site_id: str, run_id: str, output: Path) -> dict:
     candidate = dict(schema=1, site=site_id, source=source, source_sha=sha, run_id=int(run_id),
                      package_kind='actions-artifact', artifact_id=artifact['id'],
                      artifact_digest=artifact.get('digest'), config=config)
+    if mount != site_id:
+        candidate['public_path'] = mount
     write_json(output, candidate)
     outputs(package_kind='actions-artifact', artifact_id=artifact['id'], source_sha=sha, source_run=run_id)
     return candidate
@@ -282,6 +287,7 @@ def promote_mutation(site_id: str, payload: Path, candidate: dict, compare):
     def mutate(repo: Path) -> str:
         entry = registry(repo)[site_id]
         require(entry['enabled'] and candidate['source'] == entry['producer'] and candidate['site'] == site_id, 'Producer/ownership disabled or changed')
+        require(public_path(site_id, entry) == public_path(site_id, candidate), 'Registered public path changed; repeat staging')
         require(digest(rows(payload)) == candidate['digest'], 'Staged bytes changed')
         record = repo / 'releases' / f'{site_id}.json'
         old = read_json(record) if record.exists() else None
@@ -337,7 +343,7 @@ def public_json(url: str):
 
 def wait_live(site_id: str, candidate: dict, base: str, seconds: int = 360) -> str:
     deadline = time.monotonic() + seconds
-    url = base.rstrip('/') + '/' + site_id + '/__release.json'
+    url = base.rstrip('/') + '/' + public_path(site_id, candidate) + '/__release.json'
     while time.monotonic() < deadline:
         try:
             live = public_json(url + '?check=' + str(time.time_ns()))
@@ -387,7 +393,7 @@ def main() -> None:
                 actual = public_json(args.base_url.rstrip('/') + '/deployment.json?check=' + str(time.time_ns()))
                 require(actual == expected, 'Live deployment identity differs')
                 for site_id, identity in expected['sites'].items():
-                    observed = public_json(args.base_url.rstrip('/') + '/' + site_id + '/__release.json?check=' + str(time.time_ns()))
+                    observed = public_json(args.base_url.rstrip('/') + '/' + public_path(site_id, identity) + '/__release.json?check=' + str(time.time_ns()))
                     require(observed == identity, 'Live sub-site identity differs')
                 print('Verified live deployment', expected['commit'])
                 return

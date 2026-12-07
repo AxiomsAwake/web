@@ -13,7 +13,7 @@ import threading
 import time
 from urllib.parse import urlparse
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
-from contract import ID, read_json, require, write_json
+from contract import ID, public_path, read_json, require, write_json
 from smoke_plan import plan, staged_smoke_config
 from console_diagnostics import ConsoleDiagnostics
 
@@ -142,6 +142,7 @@ def main():
     args = parser.parse_args()
     require(bool(ID.fullmatch(args.site)), 'Invalid site')
     candidate = read_json(args.candidate)
+    mount = public_path(args.site, candidate)
     config = staged_smoke_config(args.site, candidate, args.payload, candidate.get('smoke', {}))
     if args.url:
         print(json.dumps(check_routes(args.url, config, args.output)))
@@ -149,12 +150,12 @@ def main():
     require(args.payload is not None, 'Need a payload or public URL')
     with tempfile.TemporaryDirectory(prefix='axioms-prefix-') as temp:
         root = Path(temp)
-        shutil.copytree(args.payload, root / 'web' / args.site)
+        shutil.copytree(args.payload, root / 'web' / mount)
         server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root)))
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            result = check_routes(f'http://127.0.0.1:{server.server_port}/web/{args.site}/', config, args.output)
+            result = check_routes(f'http://127.0.0.1:{server.server_port}/web/{mount}/', config, args.output)
             if config != candidate.get('smoke', {}):
                 # Preserve the actual strengthened, successfully verified plan for later checks.
                 write_json(args.candidate, dict(candidate, smoke=config))

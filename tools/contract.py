@@ -94,6 +94,17 @@ def digest(files: list[dict]) -> str:
     return hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def public_path(site_id: str, entry: dict) -> str:
+    """Map a storage owner to its one canonical URL, never a filesystem input."""
+    require(isinstance(site_id, str) and ID.fullmatch(site_id) is not None, "Invalid site id")
+    path = entry.get("public_path", site_id)
+    require(isinstance(path, str), "Invalid public path")
+    parts = path.split("/")
+    require(len(parts) in (1, 2) and parts[-1] == site_id and
+            all(ID.fullmatch(part) is not None for part in parts), "Invalid public path")
+    return path
+
+
 def registry(repo: Path) -> dict:
     value = read_json(repo / "catalog/sites.json")
     require(value.get("schema") == SCHEMA, "Unsupported registry schema")
@@ -102,6 +113,11 @@ def registry(repo: Path) -> dict:
     for key, entry in sites.items():
         require(bool(ID.fullmatch(key)), "Invalid site id")
         require(key not in INFORMATION, "Site id collides with maintainer information")
+        path = public_path(key, entry)
+        if "/" in path:
+            parent = path.split("/")[0]
+            require(parent != key and parent in sites and public_path(parent, sites[parent]) == parent,
+                    "Nested public path requires a distinct registered top-level parent")
         require(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", entry.get("producer", "")) is not None, "Invalid producer")
         require(isinstance(entry.get("enabled"), bool), "enabled must be explicit")
         require(re.fullmatch(r"\.github/workflows/[A-Za-z0-9_-]+\.ya?ml", entry.get("workflow", "")) is not None, "Invalid source workflow")
@@ -228,6 +244,7 @@ def install(repo: Path, site_id: str, payload: Path, candidate: dict, old: dict 
 
 def assemble(repo: Path, output: Path, commit: str) -> dict:
     sites = registry(repo)
+    mounts = {site: public_path(site, entry) for site, entry in sites.items()}
     require(output.resolve() != repo.resolve() and not repo.resolve().is_relative_to(output.resolve()), "Unsafe output directory")
     require(not output.is_symlink(), "Unsafe output symlink")
     source = repo / "site"
@@ -262,7 +279,15 @@ def assemble(repo: Path, output: Path, commit: str) -> dict:
     require(total <= MAX_TOTAL, "Assembled site exceeds 900 MiB budget")
     for prefix in selected_information:
         shutil.copytree(information / prefix, output / prefix)
-    for site_id, entry in sites.items():
+    # A nested release owns its URL once an independent state exists, even if
+    # suspended. Before first publication only, preserve the former bundled URL.
+    masked = {}
+    for site_id, path in mounts.items():
+        if "/" in path and (release_dir / f"{site_id}.json").is_file():
+            parent, child = path.split("/")
+            masked.setdefault(parent, set()).add(child)
+    for site_id in sorted(sites, key=lambda site: mounts[site].count("/")):
+        entry = sites[site_id]
         record = release_dir / f"{site_id}.json"
         if not record.exists():
             require(not (source / site_id).exists(), f"Files without release metadata: {site_id}")
@@ -272,14 +297,21 @@ def assemble(repo: Path, output: Path, commit: str) -> dict:
         if not state.get("active"):
             continue
         require(entry['enabled'], f"Disable by unpublishing first: {site_id}")
-        total += sum(r["bytes"] for r in state["files"] + state.get('retained', []))
+        masked_children = masked.get(site_id, set())
+        total += sum(r["bytes"] for r in state["files"] + state.get('retained', [])
+                     if r["path"].split("/")[0] not in masked_children)
         require(total <= MAX_TOTAL, "Assembled site exceeds 900 MiB budget")
-        shutil.copytree(source / site_id, output / site_id)
+        path = mounts[site_id]
+        source_dir = source / site_id
+        shutil.copytree(source_dir, output / path,
+                        ignore=lambda directory, names: masked_children if Path(directory) == source_dir else ())
         public = {k: state.get(k) for k in ("site", "source_sha", "digest", "watermark", "run_id")}
+        if path != site_id:
+            public['public_path'] = path
         public['deployment_commit'] = commit
-        write_json(output / site_id / "__release.json", public)
+        write_json(output / path / "__release.json", public)
         deployment['sites'][site_id] = public
-        cards.append(f'<article><small>{html.escape(entry.get("kind", "game"))}</small><h2>{html.escape(entry["title"])}</h2><p>{html.escape(entry.get("description", ""))}</p><a href="./{site_id}/">Open {html.escape(entry["title"])} <span aria-hidden="true">→</span></a></article>')
+        cards.append(f'<article><small>{html.escape(entry.get("kind", "game"))}</small><h2>{html.escape(entry["title"])}</h2><p>{html.escape(entry.get("description", ""))}</p><a href="./{path}/">Open {html.escape(entry["title"])} <span aria-hidden="true">→</span></a></article>')
     template = (repo / "catalog/index.html").read_text(encoding="utf-8")
     empty = '<p class="empty">The catalogue is being prepared. Games appear here after their first successful publication.</p>'
     (output / "index.html").write_text(template.replace("<!-- CARDS -->", "\n".join(cards) or empty), encoding="utf-8")

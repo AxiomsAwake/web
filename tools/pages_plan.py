@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import time
 import urllib.error
+from contract import public_path
 
 FIELD = 'content_sha256'
 SHA = re.compile(r'[a-f0-9]{40}\Z')
@@ -42,7 +43,7 @@ def fingerprint(root):
         raise ValueError('Expected an assembled directory')
     identity = json.loads((root / 'deployment.json').read_bytes())
     stable = normalized(identity)
-    names = {site + '/__release.json': item for site, item in identity['sites'].items()}
+    names = {public_path(site, item) + '/__release.json': item for site, item in identity['sites'].items()}
     entries, raw_rows = [], []
     for file in sorted(root.rglob('*')):
         if file.is_symlink():
