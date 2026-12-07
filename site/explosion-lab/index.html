@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111b25">
+<title>Explosion Lab · Axioms Awake</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b25;color:#e6f4f4;font:16px system-ui,sans-serif}
+#canvas{visibility:hidden;display:block;width:100%;height:100%;outline:none;touch-action:none}
+#canvas:focus-visible{outline:2px solid #f5bc6d;outline-offset:-3px}
+#status{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#111b25;z-index:2;padding:24px}
+#status strong{font-size:clamp(24px,5vw,48px);letter-spacing:.02em}#status p{max-width:38em;line-height:1.5;margin:0 auto;color:#bdcdd4}
+#status a{color:#f5bc6d}progress{width:min(70vw,320px);accent-color:#eaae67;margin:auto}
+#transfer{width:min(86vw,470px);background:#20272a;border:1px solid #52605e;border-radius:8px;color:#f6f2e9;padding:20px}
+#transfer::backdrop{background:#0a0d0fbb}#transfer h2{margin:0 0 12px}
+#preset-text{box-sizing:border-box;width:100%;height:min(36vh,240px);background:#101518;color:#f6f2e9;border:1px solid #445052;padding:10px;font:13px monospace}
+#transfer button{border:0;background:#ffb165;color:#261a11;border-radius:4px;padding:9px 16px;margin-right:5px}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Explosion Lab interactive simulation. Trigger an effect, tune its layers, and copy your parameters.">Your browser needs WebGL 2 to play Explosion Lab.</canvas>
+<div id="status" role="status" aria-live="polite"><strong>Explosion Lab</strong><p id="status-text">Preparing the simulation…</p><progress id="progress"></progress><p><a href="THIRD_PARTY_NOTICES.txt">Engine credits and licenses</a></p></div>
+<dialog id="transfer"><h2 id="transfer-title"></h2><textarea id="preset-text" aria-label="Preset JSON" maxlength="8193" spellcheck="false"></textarea><p id="transfer-info" role="status"></p><button id="apply-preset">Apply preset</button><button id="close-preset">Close</button></dialog>
+<input type="file" id="preset-file" accept=".json,application/json" hidden>
+<script>
+(() => {
+  document.querySelector('#canvas').addEventListener('contextmenu', event => event.preventDefault());
+  const dialog = document.querySelector('#transfer');
+  const field = document.querySelector('#preset-text');
+  const info = document.querySelector('#transfer-info');
+  const apply = document.querySelector('#apply-preset');
+  const file = document.querySelector('#preset-file');
+  let notify = () => {};
+  let copyRevision = 0;
+  const presetKey = 'axiomsawake.explosion-lab.presets.v1';
+  function open(edit, text) {
+    document.querySelector('#transfer-title').textContent = edit ? 'Paste parameters' : 'Copy parameters';
+    field.readOnly = !edit;
+    field.value = text;
+    apply.hidden = !edit;
+    info.textContent = edit ? 'Paste a preset, then apply it to the range.' : 'Select and copy the parameters below.';
+    if (!dialog.open) dialog.showModal();
+    field.focus();
+    if (!edit) field.select();
+  }
+  function close() { if (dialog.open) dialog.close(); document.querySelector('#canvas').focus(); }
+  apply.onclick = () => notify('import', field.value);
+  document.querySelector('#close-preset').onclick = close;
+  file.onchange = async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    try {
+      if (selected.size > 8192) throw new Error('Preset exceeds the size limit.');
+      const text = await selected.text();
+      open(true, text);
+      notify('import', text);
+    } catch (error) { open(true, ''); info.textContent = error.message; }
+    finally { file.value = ''; }
+  };
+  window.ExplosionExchange = {
+    listen(fn) { notify = fn; },
+    readPresets() {
+      try { return localStorage.getItem(presetKey) ?? '{}'; }
+      catch { return '{}'; }
+    },
+    writePresets(text) {
+      try { localStorage.setItem(presetKey, text); return true; }
+      catch { return false; }
+    },
+    setWarming(active, elapsed) {
+      const preview = document.getElementById('canvas');
+      preview.setAttribute('aria-busy', String(active));
+      if (!active) {
+        preview.dataset.setupMs = String(elapsed);
+        if (!preview.dataset.firstReadyMs) {
+          preview.dataset.firstReadyMs = String(performance.now());
+          document.getElementById('status').style.display = 'none';
+          preview.style.visibility = 'visible';
+          preview.focus();
+        }
+      }
+    },
+    setPresetLibrary(state, count) {
+      const {dataset} = document.getElementById('canvas');
+      dataset.presetLibrary = state;
+      dataset.presetCount = String(count);
+    },
+    async copy(text) {
+      try { await navigator.clipboard.writeText(text); notify('notice', 'Parameters copied.'); }
+      catch { open(false, text); }
+      document.getElementById('canvas').dataset.copyRevision = String(++copyRevision);
+    },
+    paste() { open(true, ''); },
+    pick() { file.click(); },
+    close, error(message) { info.textContent = message; }
+  };
+})();
+</script>
+<script src="index.js"></script>
+<script>
+'use strict';
+const canvas=document.getElementById('canvas');
+const status=document.getElementById('status');
+const text=document.getElementById('status-text');
+const progress=document.getElementById('progress');
+const engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4349696,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+engine.startGame({
+  canvas,
+  onProgress: (current, total) => {
+    if (total > 0) { progress.max = total; progress.value = current; }
+  },
+  onExit: () => {
+    status.style.display = 'grid';
+    text.textContent = 'Simulation closed. Reload to start again.';
+    progress.hidden = true;
+  }
+}).then(() => {
+  if (!canvas.dataset.firstReadyMs) {
+    text.textContent = 'Opening the workbench…';
+    progress.removeAttribute('value');
+  }
+}).catch(error => {
+  text.textContent = 'The simulation could not start. Check WebGL 2 support and reload. ' + String(error);
+  progress.hidden = true;
+  console.error(error);
+});
+</script>
+</body>
+</html>
+
