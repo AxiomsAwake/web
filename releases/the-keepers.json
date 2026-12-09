@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:997768661ccedc631024b4b75a826b644406a621fd797eee25996b85a3267e2c",
-  "digest": "29d2370d19faf82c3d7ac285994c98972dff41e615675ef309b5135d4779409a",
+  "artifact_digest": "sha256:5460290a2ad4e7aee9c674b2e306ed148231863a4fe3da07124c698f836ddf49",
+  "digest": "0baca468f1128ebc20f69a7beae2dad8a26512ceb76417ee046342c0b8aaa0f9",
   "files": [
     {
       "bytes": 11358,
@@ -19,9 +19,9 @@
       "sha256": "194ff99bc0be8a3f88a9d57a40229d1a211630af06480739fc37b3eb7ebffef0"
     },
     {
-      "bytes": 163132,
+      "bytes": 150799,
       "path": "build.json",
-      "sha256": "8c718844ad984977fedbf70169b3a824990cc1a7814e60d3666fc5e5d18d9669"
+      "sha256": "a66545449a7f42a9332cf9f9e096591ea2e7e9742eb6275ba704a8898c923ba8"
     },
     {
       "bytes": 8784,
@@ -51,7 +51,7 @@
     {
       "bytes": 2393,
       "path": "index.html",
-      "sha256": "f81130780aa75d30fadc033d3b2582bcdf80538e9af82d97499eaf7e05598d05"
+      "sha256": "d2017a1bb079c8b26e13793a25f02d6158d17d10be25aed426b4a63a959c30af"
     },
     {
       "bytes": 314653,
@@ -69,9 +69,9 @@
       "sha256": "b0a5d443e78f58717adac780bac91c1431bfa3b801c41f4707d507fb5ad2e47f"
     },
     {
-      "bytes": 36452044,
+      "bytes": 38321380,
       "path": "index.pck",
-      "sha256": "6334f99a82a664a8f9e919f79f59df9a9d65469ea88906188bdbb544ea1b38a0"
+      "sha256": "b9771daaa64f5b63d8e754bc2bbcf62e1d6a6bea82e2199d5f5e79b079028d9f"
     },
     {
       "bytes": 21443,
@@ -81,7 +81,7 @@
     {
       "bytes": 5909,
       "path": "index.service.worker.js",
-      "sha256": "fbf29caba630686181c22f822e7c64bdcc25820181ef05ec003ef232adfd0006"
+      "sha256": "ab80dfa57a55f3502075693f2acea12e99ba6eb08c60e7f29f5d760c4bf04a08"
     },
     {
       "bytes": 2973,
@@ -120,14 +120,14 @@
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 833745796,
-  "release_asset_name": "TheKeepers-v0.11.0-web.zip",
-  "release_asset_size": 45925109,
-  "release_id": 469638403,
-  "release_tag": "v0.11.0",
+  "release_asset_id": 854223602,
+  "release_asset_name": "TheKeepers-v0.12.0-web.zip",
+  "release_asset_size": 46906751,
+  "release_id": 474797752,
+  "release_tag": "v0.12.0",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 47410438394,
+  "run_id": 48248580692,
   "schema": 1,
   "site": "the-keepers",
   "smoke": {
@@ -151,7 +151,7 @@
     "wait_hidden": "#status"
   },
   "source": "AxiomsAwake/TheKeepers",
-  "source_sha": "cfd6a85bcc777cc16ce39a5504df7f12532b6f86",
+  "source_sha": "51501a82aa8e48840582eb939e78578b50a62c9b",
   "suspended": false,
-  "watermark": "cfd6a85bcc777cc16ce39a5504df7f12532b6f86"
+  "watermark": "51501a82aa8e48840582eb939e78578b50a62c9b"
 }
