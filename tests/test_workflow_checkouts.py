@@ -56,6 +56,26 @@ class WorkflowCheckoutTests(unittest.TestCase):
         self.assertIn("filter: blob:none", cleanup_blocks[0])
         self.assertEqual(sparse_entries(cleanup_blocks[0]), ["tools"])
 
+    def test_pages_deploy_waits_for_the_exact_attempt_artifact(self):
+        text = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        deploy_section = text.split("\n  cleanup:\n", 1)[0]
+        upload = deploy_section.split("id: upload\n", 1)[1].split("      - name:", 1)[0]
+        wait = deploy_section.split("      - name: Wait for the uploaded artifact metadata\n", 1)[1].split(
+            "      - name: Deploy exact assembled snapshot\n", 1
+        )[0]
+        self.assertIn("actions: read", deploy_section)
+        self.assertIn("name: github-pages-${{ github.run_attempt }}", upload)
+        self.assertIn("PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}", wait)
+        self.assertIn('"repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"', wait)
+        self.assertIn('"name=github-pages-$GITHUB_RUN_ATTEMPT"', wait)
+        self.assertIn("select(.id == $PAGES_ARTIFACT_ID and .expired == false)", wait)
+        self.assertIn("for attempt in {1..12}", wait)
+        self.assertIn("sleep 2", wait)
+        self.assertLess(
+            deploy_section.index("Wait for the uploaded artifact metadata"),
+            deploy_section.index("Deploy exact assembled snapshot"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

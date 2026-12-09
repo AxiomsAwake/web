@@ -25,6 +25,7 @@ jobs:
     runs-on: [self-hosted, romik-desktop, general]
     timeout-minutes: 30
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -66,6 +67,26 @@ jobs:
           name: github-pages-${{ github.run_attempt }}
           path: _site
           retention-days: 1
+      - name: Wait for the uploaded artifact metadata
+        if: steps.plan.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          [[ "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          for attempt in {1..12}; do
+            if visible=$(gh api --method GET \
+                "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+                -f "name=github-pages-$GITHUB_RUN_ATTEMPT" \
+                --jq ".artifacts[] | select(.id == $PAGES_ARTIFACT_ID and .expired == false) | .id") &&
+                [[ "$visible" == "$PAGES_ARTIFACT_ID" ]]; then
+              exit 0
+            fi
+            if ((attempt < 12)); then sleep 2; fi
+          done
+          echo '::error::Uploaded Pages artifact did not become visible to the deployment API.'
+          exit 1
       - name: Deploy exact assembled snapshot
         if: steps.plan.outputs.deploy == 'true'
         id: deployment
