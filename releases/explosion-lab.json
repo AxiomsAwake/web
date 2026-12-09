@@ -1,8 +1,8 @@
 {
   "active": true,
-  "artifact_digest": "sha256:1bdbf8fde6aee639bc9c50f2fb066a2f21aa54f91ff225a32757f5be74379ce6",
-  "artifact_id": 16106365261,
-  "digest": "580df1cbd023578cb116321c94363b558b9efc549cf3d6f5cdd58093d26ab3da",
+  "artifact_digest": "sha256:a1e327a59eaea8422651a2cfab67ea0a37e4deaf228dc45746a6428ba6be03f2",
+  "artifact_id": 16265288036,
+  "digest": "4c01db4007329e521feb0c1295216ed54dec2f74c5f512cbfeaa276e7c1c39dc",
   "files": [
     {
       "bytes": 122573,
@@ -12,7 +12,7 @@
     {
       "bytes": 1087,
       "path": "build-identity.json",
-      "sha256": "389a0205f8c529f80ac1e81667bbdb9ec2dbcd8e028d4fb6d62b085016e20811"
+      "sha256": "05d7f87d5ef988439278403afe8414b2bcaadf897a0d4176c4e17ccf84af17de"
     },
     {
       "bytes": 11944,
@@ -47,7 +47,7 @@
     {
       "bytes": 4349696,
       "path": "index.pck",
-      "sha256": "c181fae56731db912ed56413f3161fe07a7ec4ece5c9ba3b4a3c6618ca886217"
+      "sha256": "669aa8b0494c049d74ff01c1864771a7cda80df7663e8df49c0ec9a945a0e7a7"
     },
     {
       "bytes": 21443,
@@ -64,7 +64,7 @@
   "public_path": "gamedev/explosion-lab",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 47919204562,
+  "run_id": 48265680112,
   "schema": 1,
   "site": "explosion-lab",
   "smoke": {
@@ -74,7 +74,7 @@
     "wait_hidden": "#status"
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "fd936e00c99426245bdac54b4b4204628805f10b",
+  "source_sha": "9a3240616842db0fce01daf3fa014b66cd3c95bd",
   "suspended": false,
-  "watermark": "fd936e00c99426245bdac54b4b4204628805f10b"
+  "watermark": "9a3240616842db0fce01daf3fa014b66cd3c95bd"
 }
