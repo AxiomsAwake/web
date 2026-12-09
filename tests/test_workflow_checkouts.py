@@ -76,6 +76,21 @@ class WorkflowCheckoutTests(unittest.TestCase):
             deploy_section.index("Deploy exact assembled snapshot"),
         )
 
+    def test_pages_deployment_mutex_does_not_cover_cleanup(self):
+        text = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        workflow_header, deploy_and_cleanup = text.split("\njobs:\n", 1)
+        deploy_section, cleanup_section = deploy_and_cleanup.split("\n  cleanup:\n", 1)
+        self.assertNotIn("\nconcurrency:\n", workflow_header)
+        self.assertIn("\n    concurrency:\n      group: axioms-web-pages\n      cancel-in-progress: false", deploy_section)
+        self.assertNotIn("concurrency:", cleanup_section)
+        self.assertIn("\n    runs-on: ubuntu-latest", cleanup_section)
+        self.assertIn("needs: deploy", cleanup_section)
+        self.assertIn("needs.deploy.outputs.verified == 'true'", cleanup_section)
+        self.assertIn("needs.deploy.outputs.artifact_id", cleanup_section)
+        self.assertIn("actions: write", cleanup_section)
+        self.assertIn("uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262", cleanup_section)
+        self.assertIn("PAGES_ARTIFACT_ID: ${{ needs.deploy.outputs.artifact_id }}", cleanup_section)
+
 
 if __name__ == "__main__":
     unittest.main()
