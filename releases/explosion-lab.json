@@ -1,28 +1,28 @@
 {
   "active": true,
-  "artifact_digest": "sha256:49f41e16af32be082489cfbcda1b8981ede110f2f0397a539b3e9252043c9d9b",
-  "artifact_id": 16536162769,
-  "digest": "1aabf29efed6c9a8b9b11c18c1158976e865638c3c60d69d82d09ac256695fe1",
+  "artifact_digest": "sha256:25f919c8bdf9c9405824a1d10f60ce05a9ec6de7347f0e26b4a119ad11b27dc2",
+  "artifact_id": 17370005255,
+  "digest": "3feaad7137f299cb2289f620d7b8ee00405e0db5725a658b24852f05236dbac3",
   "files": [
     {
-      "bytes": 122573,
+      "bytes": 123044,
       "path": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "3e3c01c4eb82d2c0a9d329d9cde9afaef0089062b4fb2caf569913ecedd7c6a7"
+      "sha256": "58da2e50fc510eee3202034d28603360c27e4d89731a6f60c438b17bc0ad3c45"
     },
     {
-      "bytes": 1087,
+      "bytes": 1085,
       "path": "build-identity.json",
-      "sha256": "ef009c3e3f15d5d755a473f09123b07d2008460492924416407f6fc82049626b"
+      "sha256": "ba3871f11d75c16cb53f505571de0fed1c484918dc6458a60cadb6e26d74505b"
     },
     {
-      "bytes": 11944,
+      "bytes": 11928,
       "path": "index.apple-touch-icon.png",
-      "sha256": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5"
+      "sha256": "4de9a93ef69d22e5c3640579404e2fdddb14008c73d8120268ab0dcf999afc45"
     },
     {
-      "bytes": 2973,
+      "bytes": 2968,
       "path": "index.audio.position.worklet.js",
-      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+      "sha256": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9"
     },
     {
       "bytes": 7298,
@@ -32,22 +32,22 @@
     {
       "bytes": 6464,
       "path": "index.html",
-      "sha256": "2add2360230cf877197b95ba0885962e022793cca959a2c867b41c113200f01f"
+      "sha256": "5b1d54be5bdf1f1fc864ae4875a83c6001068aaa9f0f2974a1bf2de1b41ec510"
     },
     {
-      "bytes": 5700,
+      "bytes": 5687,
       "path": "index.icon.png",
-      "sha256": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5"
+      "sha256": "bf68dd0bf74c96e995192784d2d58b5c5bb9683edba834184048284b5ff634a4"
     },
     {
-      "bytes": 279815,
+      "bytes": 282807,
       "path": "index.js",
-      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+      "sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16"
     },
     {
-      "bytes": 4349696,
+      "bytes": 4349348,
       "path": "index.pck",
-      "sha256": "927ba583326fc4cc83358d278345eafdd3aa1dbc88e06c19624b38296241bb5b"
+      "sha256": "16a666ba15779f541c62d6c74bb5dc896dc4c7ea03b5d442bb255e89113a4be2"
     },
     {
       "bytes": 21443,
@@ -55,16 +55,16 @@
       "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
     },
     {
-      "bytes": 39514754,
+      "bytes": 32012415,
       "path": "index.wasm",
-      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+      "sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0"
     }
   ],
   "package_kind": "actions-artifact",
   "public_path": "gamedev/explosion-lab",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 48810916547,
+  "run_id": 50633673417,
   "schema": 1,
   "site": "explosion-lab",
   "smoke": {
@@ -74,7 +74,7 @@
     "wait_hidden": "#status"
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "0af32cded779f6a7ad477d9fe187a598841a0763",
+  "source_sha": "41e1dd9c62e92a6beb4cf86b434000ded20a6418",
   "suspended": false,
-  "watermark": "0af32cded779f6a7ad477d9fe187a598841a0763"
+  "watermark": "41e1dd9c62e92a6beb4cf86b434000ded20a6418"
 }
