@@ -32,6 +32,28 @@ def sparse_entries(block: str) -> list[str]:
 
 
 class WorkflowCheckoutTests(unittest.TestCase):
+    def test_all_publishing_jobs_use_the_local_pool(self):
+        for path in (ROOT / ".github" / "workflows").iterdir():
+            if path.suffix not in {".yml", ".yaml"}:
+                continue
+            with self.subTest(workflow=path.name):
+                _, jobs = path.read_text(encoding="utf-8").split("\njobs:\n")
+                jobs = re.split(r"^[^\s#]", jobs, maxsplit=1, flags=re.MULTILINE)[0]
+                entries = re.split(r"^  ([^\s#].*)$", jobs, flags=re.MULTILINE)
+                self.assertGreater(len(entries), 1)
+                for header, body in zip(entries[1::2], entries[2::2]):
+                    self.assertRegex(header, r"^[\w-]+:\s*(?:#.*)?$")
+                    selectors = re.findall(r"^    runs-on: *(.*)$", body, re.MULTILINE)
+                    self.assertEqual(len(selectors), 1, header)
+                    self.assertRegex(selectors[0], r"^\[[\w, -]+\]$")
+                    labels = {value.strip() for value in selectors[0][1:-1].split(",")}
+                    self.assertTrue({"self-hosted", "romik-desktop"} <= labels, header)
+
+    def test_supply_chain_excludes_untrusted_fork_code(self):
+        text = (ROOT / ".github/workflows/supply-chain.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event_name != 'pull_request' || "
+                      "github.event.pull_request.head.repo.full_name == github.repository", text)
+
     def test_non_deploy_workflows_use_blobless_sparse_checkouts(self):
         for name in ("infra.yml", "manage-site.yml"):
             text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
@@ -83,7 +105,7 @@ class WorkflowCheckoutTests(unittest.TestCase):
         self.assertNotIn("\nconcurrency:\n", workflow_header)
         self.assertIn("\n    concurrency:\n      group: axioms-web-pages\n      cancel-in-progress: false", deploy_section)
         self.assertNotIn("concurrency:", cleanup_section)
-        self.assertIn("\n    runs-on: ubuntu-latest", cleanup_section)
+        self.assertIn("\n    runs-on: [self-hosted, romik-desktop, general]", cleanup_section)
         self.assertIn("needs: deploy", cleanup_section)
         self.assertIn("needs.deploy.outputs.verified == 'true'", cleanup_section)
         self.assertIn("needs.deploy.outputs.artifact_id", cleanup_section)
