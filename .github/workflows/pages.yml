@@ -47,6 +47,10 @@ jobs:
       - name: Record the actual checkout identity
         id: source
         run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      # A reused worker may have tested this same SHA without the site tree.
+      # Restore only the assembly inputs from the checkout inside this slot.
+      - name: Materialize the selected releases and site files
+        run: git restore --source=HEAD --worktree --ignore-skip-worktree-bits -- catalog information releases site
       - name: Verify publication contract and collision regressions
         run: python3 -m unittest discover -s tests -v
       - name: Assemble every accepted output without rebuilding any game

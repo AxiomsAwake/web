@@ -1,5 +1,7 @@
 """Verify CI checkouts stay lean where published site media is not needed."""
 import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -77,6 +79,33 @@ class WorkflowCheckoutTests(unittest.TestCase):
         self.assertNotIn("filter:", deploy_blocks[0])
         self.assertIn("filter: blob:none", cleanup_blocks[0])
         self.assertEqual(sparse_entries(cleanup_blocks[0]), ["tools"])
+
+    def test_reused_worker_materializes_the_selected_site_before_assembly(self):
+        text = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        deploy = text.split("\n  cleanup:\n", 1)[0]
+        roots = ["catalog", "information", "releases", "site"]
+        restore = ["restore", "--source=HEAD", "--worktree", "--ignore-skip-worktree-bits", "--", *roots]
+        step = "run: git " + " ".join(restore)
+        self.assertLess(deploy.index("id: source"), deploy.index(step))
+        self.assertLess(deploy.index(step), deploy.index("tools/publish.py assemble"))
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+
+            def git(*args):
+                subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+            git("init", "-b", "main")
+            for folder in roots:
+                (repo / folder).mkdir()
+                (repo / folder / "sample").write_text(folder, encoding="utf-8")
+            git("add", "--", *roots)
+            git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                "commit", "-m", "Fixture with a published site")
+            git("sparse-checkout", "set", "--cone", "catalog", "information", "releases")
+            self.assertFalse((repo / "site").exists())
+            git(*restore)
+            for folder in roots:
+                self.assertEqual((repo / folder / "sample").read_text(encoding="utf-8"), folder)
 
     def test_pages_deploy_waits_for_the_exact_attempt_artifact(self):
         text = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
