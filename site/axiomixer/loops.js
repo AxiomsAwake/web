@@ -16,7 +16,19 @@ window.AxiomLoops = (() => {
     { id: "counter", name: "Countermelody", icon: "lead", color: "#e0a8d6", pan: 0.28, extra: true },
   ];
 
+  // Generated from GameDev Studio interaction presets via make gamedev-sync.
+  const studioTones = {
+    "studio-guide-beep": {"label":"Selection tone","hz":530,"duration":0.11,"gain":0.095,"harmonics":0.15},
+    "studio-guide-confirm": {"label":"Order tone","hz":330,"duration":0.16,"gain":0.13,"harmonics":0.15},
+    "studio-goal-chime": {"label":"Success chime","hz":660,"duration":0.95,"gain":0.2,"harmonics":0.15},
+    "studio-depth-impact": {"label":"Water impact","hz":94,"duration":0.34,"gain":0.19,"harmonics":0.15},
+    "studio-depth-alarm": {"label":"Submerged tone","hz":131,"duration":0.45,"gain":0.16,"harmonics":0.15},
+    "studio-hazard-warning": {"label":"Alarm","hz":213,"duration":0.37,"gain":0.17,"harmonics":0.15},
+    "studio-hazard-bell": {"label":"Timeout tone","hz":72,"duration":0.62,"gain":0.22,"harmonics":0.15},
+    "studio-engage-chime": {"label":"Switch tone","hz":717,"duration":0.24,"gain":0.15,"harmonics":0.15},
+  };
   const instruments = {
+    ...Object.fromEntries(Object.entries(studioTones).map(([id, tone]) => [id, tone.label])),
     kick: "Kick", clap: "Clap", hat: "Hi-hat", tick: "Tick", shaker: "Shaker", metal: "Metal hit",
     rise: "Noise rise", wash: "Noise wash", dust: "Dust hit",
     sub: "Sine sub", acid: "Acid bass", rubber: "FM bass", keys: "Electric keys", pad: "Soft pad",
@@ -27,6 +39,7 @@ window.AxiomLoops = (() => {
     { id: "afterhours", name: "Afterhours" },
     { id: "daybreak", name: "Daybreak" },
     { id: "subway", name: "Subway" },
+    { id: "studio", name: "Studio signals" },
   ];
   const clips = [];
   function add(id, track, name, detail, events, pack = "afterhours", bars = 1) {
@@ -187,6 +200,16 @@ window.AxiomLoops = (() => {
     notes("acid", [[0, 2.5, 38], [4.5, 1.2, 50], [7, 1, 45], [10, 1.5, 38], [13.5, 1.2, 41],
       [17, 1.7, 38], [20, 1, 50], [22.5, 0.9, 48], [26.5, 2, 45], [30.5, 1.3, 38]], 0.87), subway, 2);
 
+  add("studio-ping", "fx", "Switchboard", "GameDev · signal bells", [
+    ...drum("studio-guide-confirm", [2, 10], 0.8), ...drum("studio-guide-beep", [6, 7.5], 0.75),
+    ...drum("studio-goal-chime", [12], 0.6),
+  ], "studio");
+  add("studio-tide", "drums", "Undertow", "GameDev · sonar beat", [
+    ...drum("studio-hazard-bell", [0, 6, 8, 11], 1.1), ...drum("studio-depth-impact", [4, 12], 1),
+    ...drum("studio-depth-alarm", [3, 14], 0.5), ...drum("studio-hazard-warning", [7, 15], 0.5),
+    ...drum("studio-engage-chime", [2, 10], 0.48),
+  ], "studio");
+
   const classicalScore = Object.fromEntries(
     window.AxiomClassics.score(notes, kit, drum).map(clip => [clip.id, clip]));
 
@@ -198,5 +221,5 @@ window.AxiomLoops = (() => {
     [null, null, null, "airlock", "comet", null, null, "airlock"],
   ];
   const byId = new Map(clips.map(clip => [clip.id, clip]));
-  return { BAR_COUNT, DEFAULT_BPM, MIN_BPM, MAX_BPM, tracks, instruments, pitchedInstruments, packs, clips, byId, starter, classicalScore };
+  return { BAR_COUNT, DEFAULT_BPM, MIN_BPM, MAX_BPM, tracks, instruments, studioTones, pitchedInstruments, packs, clips, byId, starter, classicalScore };
 })();

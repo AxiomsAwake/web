@@ -1,13 +1,13 @@
 {
   "active": true,
-  "artifact_digest": "sha256:42804f8dc884ccbf2eb9e7c3bb679e1f375ac653b120fefcd668406af9771677",
-  "artifact_id": 15936656089,
-  "digest": "7cbd45a798080d854c97cee76c59223b87770308f56c831563da6bec9c4180a4",
+  "artifact_digest": "sha256:36e1fc2f3347bddadcfde88ea044a71324625b6cb813026b80704a3baef01d55",
+  "artifact_id": 17919953119,
+  "digest": "a8087ecc686905a4105ab075da8b9a578f50da275db4e23f2cbab55633f9e0fc",
   "files": [
     {
-      "bytes": 43455,
+      "bytes": 39823,
       "path": "app.js",
-      "sha256": "bef7bbf340af5e90980f4a550916b27656603f5be5eb26a20d360bfb1e77e5ea"
+      "sha256": "7774108bb115b24b05361b1d1720641ec375da02579783deb7894c421b811d1b"
     },
     {
       "bytes": 113952,
@@ -15,9 +15,9 @@
       "sha256": "439df9d2b36f7fe5cf6e7e8aa361cc09432f90719f45c4641423ce4d265e5400"
     },
     {
-      "bytes": 21094,
+      "bytes": 26330,
       "path": "audio.js",
-      "sha256": "66177c8c10a839e9395a2cc940cd07d4de6d0fc234184cf029609af2bb90f3a7"
+      "sha256": "d25bbc5e7bfdbf19a16a41ae6d5a9734dd22663f77e4a228461d389340b37754"
     },
     {
       "bytes": 10207,
@@ -25,14 +25,24 @@
       "sha256": "7baa0500f2df03cf63f1d5982f7728dc29e57d9a8f5e5f667861a8d59f1edfa6"
     },
     {
-      "bytes": 10257,
-      "path": "index.html",
-      "sha256": "8b4467fdb21f94370feaa8cf48727a6cc3e402be0afa47a560353c60c4bc04e6"
+      "bytes": 11368,
+      "path": "flight.css",
+      "sha256": "463799db462883dba3fac291e9bacb02e9549d8f9689e7d4cec6b05c96677f8b"
     },
     {
-      "bytes": 13551,
+      "bytes": 7678,
+      "path": "flight.js",
+      "sha256": "2755a533431b5035d6e8f428af0bfb3c8250f010872d5d086755835c6bc03af9"
+    },
+    {
+      "bytes": 14850,
+      "path": "index.html",
+      "sha256": "fbc7fe4e88ce00870d74f27afab3f237d4cd46c6ef440e76d25004d0546947e5"
+    },
+    {
+      "bytes": 15219,
       "path": "loops.js",
-      "sha256": "ba8a3a748ce30cd251716ccd7d229e899d29ebfa299d4c622586b0c7d3e84618"
+      "sha256": "29973906abd1025c90f7458fdbda51152cfe9afc162f83dae004763c25d02bd2"
     },
     {
       "bytes": 2735,
@@ -45,9 +55,29 @@
       "sha256": "030271a66c41abaf15c2a2dfe31ad44679d3de65f0ecb12e9c0a8c96ac1fbdb8"
     },
     {
-      "bytes": 11398,
+      "bytes": 13179,
       "path": "project.js",
-      "sha256": "0ba0e0392cf1cde46e63b4306e6a53812aa9e891818aaedfaae01358f2e7253d"
+      "sha256": "f43427f539a63c2249301eba9f39e9286fb50da09eb30aa989e8392dcd704a40"
+    },
+    {
+      "bytes": 2275,
+      "path": "roll.css",
+      "sha256": "10bdff623e3f84516bb32f93c80fa9ab4670fad0f6ac6c56915968b3dae2ec48"
+    },
+    {
+      "bytes": 10967,
+      "path": "roll.js",
+      "sha256": "f320143ebabca8105064a70aef7f4ef976f750bb1ad2f5db35909ae862a1e065"
+    },
+    {
+      "bytes": 11049,
+      "path": "skyline.js",
+      "sha256": "0dacc6fd512a173c2364945059e75cfea8ac36f1c8dd826dc7e381fa1a2af435"
+    },
+    {
+      "bytes": 16615,
+      "path": "stage.js",
+      "sha256": "2492298261307f6b4c541916c64df505439095b85f39e04e02518da1b1819f6e"
     },
     {
       "bytes": 1816,
@@ -68,13 +98,40 @@
   "package_kind": "actions-artifact",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 47528899028,
+  "run_id": 51965978446,
   "schema": 1,
   "site": "axiomixer",
   "smoke": {
     "assert_selector": "#scenes .scene.playing",
     "ready_selector": "#scenes .scene",
     "routes": [
+      {
+        "assert_selector": "#flight[data-state='live'] #flight-pads button[data-lane='5']",
+        "name": "night-flight",
+        "steps": [
+          {
+            "click": "#flight-open"
+          },
+          {
+            "click": "#flight-start"
+          }
+        ]
+      },
+      {
+        "assert_selector": "#roll [aria-label='F2, step 15'][aria-pressed='true']",
+        "name": "studio-roll",
+        "steps": [
+          {
+            "click": "button[aria-label='Bass, bar 2, Velvet Sub']"
+          },
+          {
+            "click": "#note-pattern"
+          },
+          {
+            "click": "#roll [aria-label='F2, step 15']"
+          }
+        ]
+      },
       {
         "assert_selector": "body:has(#scenes .scene.playing):has(.clip-block[data-bars='4']) #mixer-controls canvas",
         "name": "demo-mixer",
@@ -138,7 +195,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/Axiomixer",
-  "source_sha": "c678824255bf52aae9ae6f59fe2c2534a8c7f21542ce1872e71dd1d117ff32b1",
+  "source_sha": "41dd4204c0b66e5bc655e3a576108964c1c35a762622e7118b5077795dd67e1e",
   "suspended": false,
-  "watermark": "c678824255bf52aae9ae6f59fe2c2534a8c7f21542ce1872e71dd1d117ff32b1"
+  "watermark": "41dd4204c0b66e5bc655e3a576108964c1c35a762622e7118b5077795dd67e1e"
 }

@@ -1,10 +1,10 @@
 "use strict";
 
 (() => {
-  const { MIN_BPM, MAX_BPM, tracks, packs, clips, instruments, pitchedInstruments } = window.AxiomLoops;
+  const { MIN_BPM, MAX_BPM, tracks, packs, clips } = window.AxiomLoops;
   const {
     sceneNames, copyGrid, starterScene, countClips, hasClips, asNumber,
-    createProject, readProject, nextScene, exportOrder, exportBars, remixGrid, clipAt, placeClip, resizeGrid, resolveClip, normalizePattern,
+    createProject, readProject, nextScene, exportOrder, exportBars, remixGrid, clipAt, placeClip, resizeGrid, resolveClip,
   } = window.AxiomProject;
   const { createPlayer, exportMix, waveform } = window.AxiomAudio;
   const key = "axiomixer.project.v4";
@@ -483,6 +483,7 @@
     control.addEventListener("dragstart", event => {
       beginDrag(event, { id: clip.id, row, col, grab: Math.max(0, columnAt(row, event.clientX) - col) });
     });
+    control.addEventListener("dblclick", () => { if (!picked) roll.open(row, col); });
     const removeButton = button("clip-remove", null, `Remove ${clip.name}`, "close");
     removeButton.tabIndex = -1;
     removeButton.addEventListener("click", () => remove(row, col));
@@ -614,8 +615,9 @@
     $("move-clip").hidden = !moveSource && (Boolean(picked) || !selected ||
       !placementAt(currentGrid()[selected.row], selected.col));
     const existing = selected && placementAt(currentGrid()[selected.row], selected.col);
+    $("flight-clip").hidden = !existing || Boolean(picked);
     const editor = $("note-pattern");
-    editor.hidden = !selected || Boolean(picked) || Boolean(existing && !Object.hasOwn(project.patterns, existing.clip.id));
+    editor.hidden = !selected || Boolean(picked);
     editor.textContent = existing ? "Edit notes" : "New pattern";
     $("move-clip").textContent = moveSource ? "Cancel move" : "Move clip";
     for (const [row, lane] of cells.entries()) {
@@ -895,98 +897,19 @@
     renderSceneState();
     say(project.repeat ? "Repeat on." : "Repeat off.");
   });
-  const patternDialog = $("pattern-dialog");
-  const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-  let editedPattern;
-  let patternTarget;
-
-  function patternInput() {
-    const voice = $("pattern-sound").value;
-    const events = $("pattern-events").value.trim().split(/\n/).filter(line => line.trim()).map(line => {
-      const [at, duration, pitch, strength, instrument = voice, ...tail] = line.trim().split(/\s+/);
-      const match = /^([A-G]#?)(-?\d)$/i.exec(pitch ?? "");
-      const note = match
-        ? (Number(match[2]) + 1) * 12 + noteNames.indexOf(match[1].toUpperCase())
-        : Number(pitch);
-      if (tail.length || (match && !noteNames.includes(match[1].toUpperCase()))) {
-        throw new Error("Use a note such as C4 or F#4.");
-      }
-      const event = { voice: instrument, step: Number(at), length: Number(duration), velocity: Number(strength) };
-      if (pitch !== "-" && pitch !== "–") event.note = note;
-      return event;
-    });
-    return normalizePattern(editedPattern.id, {
-      ...editedPattern, name: $("pattern-name").value, bars: Number($("pattern-bars").value), events,
-    });
+  function commitPattern(next, row, col) {
+    remember({ before: readProject(project), after: readProject(next) });
+    applyProject(next);
+    selected = { row, col };
+    updateTargeting();
+    cells[row][col].control.focus();
+    say(getClip(currentGrid()[row][col]).name + " saved. Press E to edit notes.");
   }
 
-  $("note-pattern").addEventListener("click", () => {
-    const { row, col } = selected;
-    const placement = placementAt(currentGrid()[row], col);
-    const track = tracks[row].id;
-    const hit = ["drums", "fx", "percussion"].includes(track);
-    const defaultVoice = hit ? (track === "fx" ? "rise" : "kick") : (track === "bass" ? "sub" : "keys");
-    let serial = Object.keys(project.patterns).length + 1;
-    while (Object.hasOwn(project.patterns, `pattern-${serial}`)) serial += 1;
-    editedPattern = placement?.clip ?? { id: `pattern-${serial}`, track, name: "New pattern", bars: 1, seed: 200 + serial,
-      events: [{voice: defaultVoice, step: 0, length: 3, velocity: 0.8, ...(hit ? {} : {note: 60})}] };
-    patternTarget = { row, col, scene: project.selectedScene, create: !placement };
-    const voice = editedPattern.events[0].voice;
-    const pitched = pitchedInstruments.includes(voice);
-    const choices = Object.entries(instruments).filter(([id]) => pitchedInstruments.includes(id) === pitched);
-    $("pattern-sound").replaceChildren(...choices.map(([id, label]) => new Option(label, id)));
-    $("pattern-sound").value = voice;
-    $("pattern-title").textContent = placement ? "Edit note pattern" : "New note pattern";
-    $("pattern-name").value = editedPattern.name;
-    $("pattern-bars").value = editedPattern.bars;
-    $("pattern-bars").disabled = Boolean(placement);
-    $("pattern-events").value = editedPattern.events.map(event => {
-      const pitch = event.note === undefined ? "-" : noteNames[event.note % 12] + (Math.floor(event.note / 12) - 1);
-      return [event.step, Number(event.length.toFixed(3)), pitch, Number(event.velocity.toFixed(3)),
-        event.voice === voice ? "" : event.voice].join(" ").trimEnd();
-    }).join("\n");
-    $("pattern-status").textContent = "";
-    patternDialog.showModal();
-  });
-
-  $("pattern-close").addEventListener("click", () => patternDialog.close());
-  patternDialog.addEventListener("close", () => player.stopPreview());
-  $("pattern-preview").addEventListener("click", async () => {
-    try {
-      const clip = patternInput();
-      player.stopPreview();
-      await player.preview(clip);
-      $("pattern-status").textContent = "Previewing pattern.";
-    } catch (error) {
-      $("pattern-status").textContent = error.message;
-    }
-  });
-  $("pattern-form").addEventListener("submit", event => {
-    event.preventDefault();
-    try {
-      const clip = patternInput();
-      const before = readProject(project);
-      const next = { ...project, patterns: { ...project.patterns }, scenes: project.scenes.map(copyGrid) };
-      next.patterns[clip.id] = clip;
-      const { scene, row, col, create } = patternTarget;
-      if (create) {
-        const result = placeClip(next.scenes[scene][row], col, clip, null, next.patterns);
-        if (result.error) throw new Error(result.error);
-        next.scenes[scene][row] = result.lane;
-      }
-      next.selectedScene = scene;
-      const after = readProject(next);
-      remember({ before, after });
-      patternDialog.close();
-      applyProject(after);
-      selected = { row, col };
-      updateTargeting();
-      cells[row][col].control.focus({ preventScroll: true });
-      say(`${clip.name} saved. Copies in this project use these notes.`);
-    } catch (error) {
-      $("pattern-status").textContent = error.message;
-    }
-  });
+  const roll = window.AxiomRoll.mount({ player, getProject: () => project, commit: commitPattern });
+  $("note-pattern").onclick = () => roll.open(selected.row, selected.col);
+  const stage = window.AxiomStage.mount({ player, getProject: () => project, commit: commitPattern });
+  $("flight-clip").onclick = () => stage.openClip(selected.row, selected.col);
   $("add-tracks").addEventListener("click", () => {
     const before = readProject(project);
     project.expanded = true;
@@ -1059,6 +982,11 @@
       togglePlay();
     }
     const keyName = event.key.toLowerCase();
+    if (keyName === "e" && selected && !picked && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      roll.open(selected.row, selected.col);
+      return;
+    }
     if (["z", "y"].includes(keyName) && (event.ctrlKey || event.metaKey)) {
       event.preventDefault();
       if (keyName === "y" || event.shiftKey) redo();

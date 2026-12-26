@@ -1,7 +1,7 @@
 "use strict";
 
 window.AxiomAudio = (() => {
-  const { BAR_COUNT, tracks } = window.AxiomLoops;
+  const { BAR_COUNT, tracks, studioTones } = window.AxiomLoops;
   const { nextScene, exportOrder, clipAt, resolveClip } = window.AxiomProject;
   const RATE = 32000;
   const TAU = Math.PI * 2;
@@ -17,6 +17,19 @@ window.AxiomAudio = (() => {
 
   function percussion(samples, start, duration, event, random) {
     const { voice, velocity } = event;
+    const tone = studioTones[voice];
+    if (tone) {
+      const count = Math.min(samples.length - start, Math.ceil(tone.duration * RATE));
+      for (let i = 0; i < count; i++) {
+        const t = i / RATE;
+        const phase = TAU * tone.hz * t;
+        const ring = Math.sin(phase * 1.5) * 0.65 + Math.sin(phase * 1.5 * 2.13) * 0.35;
+        const wave = Math.sin(phase) * Math.exp(-3.2 * t / tone.duration) +
+          tone.harmonics * ring * Math.exp(-5.6 * t / tone.duration);
+        samples[start + i] += wave * velocity * tone.gain * Math.min(1, t / 0.003, (count - i - 1) / 160);
+      }
+      return;
+    }
     const maxLength = { kick: 0.4, clap: 0.22, hat: 0.16, tick: 0.057, shaker: 0.135, metal: 0.21,
       rise: duration, wash: duration, dust: duration }[voice];
     const count = Math.min(samples.length - start, Math.ceil(maxLength * RATE));
@@ -439,8 +452,103 @@ window.AxiomAudio = (() => {
       };
     }
 
+    // A short, bounded take uses the same graph, clip offsets and device clock as the transport.
+    // Schedule the backing before the count-in so drawing a frame never starts a beat.
+    async function perform({ row, col, bars, pads, phrase, metronome, loop }) {
+      pause();
+      stopPreview();
+      const request = intent;
+      await unlock();
+      if (request !== intent) return null;
+      const project = readProject();
+      const seconds = barSeconds(project.bpm);
+      const grid = project.scenes[project.selectedScene];
+      const backing = [];
+      for (let bar = 0; bar < bars; bar++) {
+        grid.forEach((lane, index) => {
+          if (index === row) return;
+          const part = clipAt(lane, col + bar, project.patterns);
+          if (!part) return;
+          const buffer = getBuffer(part.clip, project.bpm);
+          backing.push({ buffer, index, bar, offset: (col + bar - part.start) * seconds });
+        });
+      }
+      for (const pad of pads) if (pad) getBuffer(pad, project.bpm);
+      const take = phrase && getBuffer(phrase, project.bpm);
+      const cycle = seconds * bars;
+      const stems = new Map();
+      if (loop) {
+        // Stitch only the requested bars, including a start inside a longer source phrase.
+        for (const { buffer, index, bar, offset } of backing) {
+          if (!stems.has(index)) stems.set(index, context.createBuffer(1, Math.ceil(cycle * RATE), RATE));
+          const from = Math.round(offset * RATE);
+          const start = Math.round(bar * seconds * RATE);
+          const count = Math.round((bar + 1) * seconds * RATE) - start;
+          stems.get(index).copyToChannel(buffer.getChannelData(0).subarray(from, from + count), 0, start);
+        }
+      }
+      const click = getBuffer({ bars: 1, seed: 7, events: [0, 4, 8, 12].map(step => ({
+        voice: step ? "studio-guide-confirm" : "studio-guide-beep", step, length: 1, velocity: step ? 0.7 : 1,
+      })) }, project.bpm);
+      const start = context.currentTime + 0.065;
+      const downbeat = start + (take ? 0 : seconds);
+      mixer.song.gain.setTargetAtTime(1, context.currentTime, 0.01);
+      function own(source) {
+        playing.add(source);
+        source.onended = () => playing.delete(source);
+        return source;
+      }
+      function sound(...args) { return own(schedule(context, ...args)); }
+      function repeat(buffer, bus, time) {
+        const source = own(context.createBufferSource());
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopEnd = cycle;
+        source.connect(bus);
+        source.start(time);
+        return source;
+      }
+      if (!take) sound(click, previewBus, start);
+      if (loop) {
+        for (const [index, stem] of stems) repeat(stem, mixer.lanes[index].input, downbeat);
+        if (metronome) {
+          const clicks = context.createBuffer(1, Math.ceil(cycle * RATE), RATE);
+          for (let i = 0; i < bars; ++i) clicks.copyToChannel(click.getChannelData(0), 0, Math.round(i * seconds * RATE));
+          repeat(clicks, previewBus, downbeat);
+        }
+      } else if (metronome && !take) {
+        for (let i = 0; i < bars; i++) sound(click, previewBus, downbeat + i * seconds);
+      }
+      if (!loop) for (const { buffer, index, bar, offset } of backing) {
+        sound(buffer, mixer.lanes[index].input, downbeat + bar * seconds, offset, seconds);
+      }
+      const input = mixer.lanes[row].input;
+      if (take) sound(take, input, downbeat);
+      // One sparse loop per played key. Schedule only its next pass, leaving the first hit immediate.
+      const loops = new Map();
+      function updateLoop(index, events) {
+        const buffer = events.length ? getBuffer({ bars, seed: 1, events }, project.bpm) : null;
+        const elapsed = Math.max(0, context.currentTime - downbeat);
+        const boundary = downbeat + (1 + Math.floor(elapsed / cycle)) * cycle;
+        const prior = loops.get(index);
+        // Don't cut off previously recorded notes later in this pass during an overdub.
+        if (prior) prior.source.stop(prior.start >= boundary ? context.currentTime : boundary);
+        loops.delete(index);
+        if (buffer) loops.set(index, { start: boundary, source: repeat(buffer, input, boundary) });
+      }
+      return {
+        step: () => (context.currentTime - downbeat) * 16 / seconds,
+        strike(pad) {
+          if (request === intent) sound(getBuffer(pad, project.bpm), input, context.currentTime);
+        },
+        updateLoop,
+        suspend: () => context.suspend(),
+        resume: () => context.resume(),
+      };
+    }
+
     return {
-      play, pause, position, preview, stopPreview,
+      play, pause, position, preview, stopPreview, perform,
       get running() { return running; },
       get queued() {
         return queuedScene ?? timing.find(mark => mark.launched && mark.start > context.currentTime)?.scene ?? null;

@@ -1,0 +1,41 @@
+#pattern-dialog { width: min(800px, 96vw); max-height: 96dvh; padding: clamp(12px, 2.3vw, 22px); }
+#pattern-form { display: grid; gap: 12px; }
+.pattern-fields label { min-width: 0; }
+#pattern-dialog .roll-tools, #roll-bars, #roll-stack, #roll-apply {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px;
+}
+#pattern-dialog #roll-stack input { width: auto; accent-color: var(--track); }
+#pattern-dialog #roll-scope { width: auto; }
+.roll-tools .button, #roll-bars button {
+  padding: 5px 9px; min-height: 30px; font-size: 12px;
+  border: 1px solid var(--line-light); border-radius: 6px; background: #202922;
+}
+#roll-bars button[aria-pressed=true] { background: var(--track); color: #131b16; }
+#roll-undo { margin-left: auto; }
+.roll-scroll { overflow: auto; max-height: min(45dvh, 394px); scrollbar-width: thin; }
+#roll { display: grid; grid-template-columns: 96px repeat(16, minmax(31px, 1fr)); gap: 3px; }
+#roll span, #roll button {
+  border: none; font: 11px var(--mono); color: var(--muted); padding: 0;
+  height: 25px; border-radius: 4px; background: #242d29; touch-action: manipulation;
+}
+#roll span { text-align: center; position: sticky; top: 0; background: var(--panel); z-index: 2; height: 18px; }
+#roll .roll-label {
+  position: sticky; left: 0; text-align: right; z-index: 1; color: var(--track);
+  background: var(--panel-deep); padding-right: 8px; font: 600 11px/1 sans-serif;
+}
+#roll .downbeat { background: #314038; }
+#roll button:focus-visible { outline-offset: -2px; }
+#roll button[aria-pressed=true] { background: var(--track); box-shadow: inset 0 -3px #0003; }
+#roll .roll-tail { background: color-mix(in srgb, var(--track) 32%, #17201b); }
+#roll button:hover { box-shadow: inset 0 0 0 2px var(--track); }
+#pattern-dialog p { font-size: 12px; margin: 0; }
+#pattern-status { color: var(--track); min-height: 18px; }
+#roll-details { font-size: 12px; color: var(--muted); }
+#roll-details summary { cursor: pointer; }
+#pattern-form .project-actions .primary { margin-left: auto; }
+@media (max-width: 620px) {
+  #roll { grid-template-columns: 79px repeat(16, 34px); }
+  #roll button { height: 32px; }
+  #pattern-form .project-actions { gap: 5px; }
+  #pattern-form .project-actions .button { padding-inline: 7px; font-size: 11px; }
+}

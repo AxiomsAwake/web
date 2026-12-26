@@ -4,16 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101513">
-  <title>Axiomixer · Loop Studio</title>
+  <title>Axiomixer · Night Flight &amp; Loop Studio</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="mixer.css">
+  <link rel="stylesheet" href="roll.css">
+  <link rel="stylesheet" href="flight.css">
   <script defer src="classics.js"></script>
   <script defer src="loops.js"></script>
   <script defer src="project.js"></script>
   <script defer src="audio.js"></script>
   <script defer src="studio.js"></script>
   <script defer src="mixer.js"></script>
+  <script defer src="roll.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="skyline.js"></script>
+  <script defer src="stage.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -28,6 +34,7 @@
   </header>
 
   <main class="page">
+    <div class="headliners">
     <section class="cover" aria-labelledby="studio-title">
       <div class="cover-copy">
         <p class="pack"><span aria-hidden="true"></span> <b id="library-size"></b> sounds to mix</p>
@@ -35,6 +42,13 @@
         <p>Drag in a beat. Layer a sound. Make it yours.</p>
       </div>
     </section>
+    <button type="button" id="flight-open" aria-label="Play Night Flight">
+      <canvas id="flight-poster" aria-hidden="true"></canvas>
+      <span class="poster-copy"><small>RHYTHM GAME</small><strong>Night Flight</strong>
+        <span>Play a melody over your mix</span></span>
+      <span class="poster-play" aria-hidden="true">▶</span>
+    </button>
+    </div>
 
     <section class="transport" aria-label="Playback and export">
       <div class="transport-main">
@@ -116,6 +130,7 @@
         <div class="arrange-footer">
           <span class="loop-status" data-icon="repeat">Scene plays once</span>
           <p id="status" role="status">Drop loops into their matching tracks.</p>
+          <button type="button" class="button quiet" id="flight-clip" hidden>Fly clip</button>
           <button type="button" class="button quiet" id="note-pattern" hidden>New pattern</button>
           <button type="button" class="button quiet" id="move-clip" hidden>Move clip</button>
           <span class="keyboard-tip"><kbd>Space</kbd> Play / pause</span>
@@ -124,17 +139,65 @@
     </div>
   </main>
 
+  <dialog id="flight" aria-label="Night Flight" data-state="ready">
+    <canvas id="flight-view" aria-hidden="true"></canvas>
+    <header class="flight-top">
+      <button id="flight-close" type="button">‹ <span>Loop </span>Studio</button>
+      <div class="flight-logo"><i></i> Night Flight</div>
+      <button id="flight-pause" type="button" hidden>Pause</button>
+      <div id="flight-tempo"></div>
+    </header>
+    <div id="flight-brief">
+      <div id="flight-modes" role="group" aria-label="Flight difficulty"></div>
+      <h2 id="flight-goal"></h2>
+      <p id="flight-instructions"></p>
+      <div id="flight-best"></div>
+    </div>
+    <section id="flight-hud" hidden aria-label="Live performance">
+      <div><small id="flight-stat">HITS</small><strong id="flight-hits"></strong></div>
+      <div><small id="flight-section"></small><strong id="flight-bar"></strong><div id="flight-beats"><i></i><i></i><i></i><i></i></div></div>
+      <div><small id="flight-chain">STREAK</small><strong id="flight-combo"></strong></div>
+    </section>
+    <section id="flight-result" hidden aria-label="Take summary">
+      <div id="flight-stars" aria-hidden="true"></div>
+      <h2 id="flight-heading"></h2>
+      <p id="flight-stats"></p>
+      <div id="flight-phrase" aria-label="Recorded melody"></div>
+      <button type="button" id="flight-replay">▶ Hear take</button>
+      <button type="button" id="flight-retry">↻ Retry</button>
+    </section>
+    <div id="flight-inputs">
+      <div id="flight-pads" role="group" aria-label="Performance keys"></div>
+      <div id="flight-feedback" role="status"></div>
+      <div class="flight-controls">
+        <div id="flight-options">
+          <label>Record to<select id="flight-track"></select></label>
+          <label>Sound<select id="flight-voice"></select></label>
+          <label>Key<select id="flight-root"></select></label>
+          <label id="flight-click"><input type="checkbox" id="flight-metro"> Click</label>
+        </div>
+        <button id="flight-shuffle" type="button">New route</button>
+        <button id="flight-listen" type="button" hidden>Hear clip</button>
+        <button id="flight-start" class="fly" type="button">Start flight</button>
+        <button id="flight-again" type="button" hidden>New flight</button>
+        <button id="flight-keep" class="fly" type="button" hidden>Keep take</button>
+        <button id="flight-undo" type="button" hidden>Undo note</button>
+        <button id="flight-stop" type="button" hidden>End take</button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="help" aria-labelledby="help-title">
     <form method="dialog">
       <div class="dialog-heading"><h2 id="help-title">How to play</h2><button type="submit" class="button icon-button" data-icon="close" aria-label="Close help"></button></div>
       <ol>
+        <li><strong>Night Flight.</strong> Play the pads with A S D J K L or by touch. Match lights at the white line, or loop and layer notes in Freestyle. Select any clip and choose <strong>Fly clip</strong> to play its own notes. Keep a take to edit or export it.</li>
         <li><strong>Find a sound.</strong> Press the triangle beside any loop to preview it.</li>
         <li><strong>Build your mix.</strong> Drag a loop onto its starting bar in the matching track, or choose a sound and then choose a bar. Phrases can span two or four bars. Select an empty bar and choose <strong>New pattern</strong> to write notes or drum hits with a built-in instrument.</li>
-        <li><strong>Play and tweak.</strong> Grab any part of a clip to move the whole phrase, or select it and choose Move clip. Hold Ctrl or ⌘ while dragging to copy. Press Delete to remove a selected clip.</li>
+        <li><strong>Play and tweak.</strong> Double-click a clip or select it and press E to edit its notes. Compare with the original, then choose which repeats should change. Drag to move a phrase. Hold Ctrl or ⌘ while dragging to copy. Press Delete to remove a selected clip.</li>
         <li><strong>Make it a set.</strong> Set the number of bars for each section. Pick a scene while playing to queue it on the beat. Turn on <strong>Chain scenes</strong> to play and export filled scenes in A–D order. Use <strong>Repeat</strong> to loop the scene or whole song.</li>
       </ol>
       <p><strong>Remix</strong> swaps sounds while keeping your clip placement. <strong>Project</strong> saves or opens an editable file.</p>
-      <p>Built-in instruments and generic loops are available under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>.</p>
+      <p>Axiomixer’s original instruments and generic loops are available under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>.</p>
       <button type="submit" class="button primary">Back to the mix</button>
     </form>
   </dialog>
@@ -149,11 +212,25 @@
         <label>Instrument<select id="pattern-sound"></select></label>
         <label>Bars<select id="pattern-bars"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       </div>
-      <label class="pattern-score">Notes and hits
-        <textarea id="pattern-events" rows="7" required spellcheck="false" aria-describedby="pattern-guide"></textarea>
-      </label>
-      <p id="pattern-guide">Enter step, length, pitch, and strength on each line. Steps start at 0. There are 16 per bar. Use C4 for middle C or – for a drum hit. Notes on the same step form a chord.</p>
+      <div class="roll-tools">
+        <div id="roll-bars" role="group" aria-label="Phrase bars"></div>
+        <button type="button" class="button" id="roll-lower" aria-label="Lower octave">− Oct</button>
+        <button type="button" class="button" id="roll-higher" aria-label="Higher octave">+ Oct</button>
+        <label id="roll-stack"><input type="checkbox" id="roll-chords"> Chords</label>
+        <button type="button" class="button" id="roll-undo">Undo note</button>
+      </div>
+      <div class="roll-scroll"><div id="roll" role="group" aria-label="Note grid"></div></div>
+      <p id="roll-guide"></p>
+      <details id="roll-details">
+        <summary>Fine timing, length &amp; strength</summary>
+        <label class="pattern-score">Notes and hits
+          <textarea id="pattern-events" rows="5" spellcheck="false" aria-describedby="pattern-guide"></textarea>
+        </label>
+        <p id="pattern-guide">Enter step, length, pitch, strength and optional instrument on each line. Steps start at 0. There are 16 per bar. Use C4 for middle C or – for a drum hit. Notes on the same step form a chord.</p>
+      </details>
+      <label id="roll-apply">Apply to <select id="roll-scope"></select></label>
       <div class="project-actions">
+        <button type="button" class="button" id="pattern-original">Hear original</button>
         <button type="button" class="button" id="pattern-preview">Preview pattern</button>
         <button type="submit" class="button primary">Save pattern</button>
       </div>

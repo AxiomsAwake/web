@@ -158,6 +158,46 @@ window.AxiomProject = (() => {
     };
   }
 
+  function nextPatternId(project) {
+    let serial = Object.keys(project.patterns).length + 1;
+    while (Object.hasOwn(project.patterns, "pattern-" + serial)) serial++;
+    return "pattern-" + serial;
+  }
+
+  function patternTarget(project, scene, row, bar) {
+    const placement = clipAt(project.scenes[scene][row], bar, project.patterns);
+    const source = placement?.clip;
+    const col = placement?.start ?? bar;
+    const uses = [];
+    if (source) project.scenes.forEach((grid, index) => {
+      grid[row].forEach((id, start) => {
+        if (id === source.id) uses.push({ scene: index, col: start });
+      });
+    });
+    return { scene, row, col, source, uses };
+  }
+
+  function editPattern(project, target, draft, scope) {
+    const { scene, row, col, source, uses } = target;
+    const changes = scope === "project" ? uses : scope === "scene"
+      ? uses.filter(use => use.scene === scene) : [{ scene, col }];
+    if (source && (source.bars !== draft.bars || !changes.length)) throw new Error("The original phrase must keep its length.");
+    const linked = source && Object.hasOwn(project.patterns, source.id) && changes.length === uses.length;
+    const id = linked ? source.id : nextPatternId(project);
+    const clip = normalizePattern(id, { ...draft, track: tracks[row].id });
+    const next = readProject(project);
+    next.patterns[id] = clip;
+    if (!source) {
+      const result = placeClip(next.scenes[scene][row], col, clip, null, next.patterns);
+      if (result.error) throw new Error(result.error);
+      next.scenes[scene][row] = result.lane;
+    } else {
+      for (const use of changes) next.scenes[use.scene][row][use.col] = id;
+    }
+    next.selectedScene = scene;
+    return readProject(next);
+  }
+
   function createProject() {
     return { version: 4, ...mixSettings(), selectedScene: 0, chain: false,
       repeat: false, expanded: false, patterns: {}, sectionNames: [...sceneNames],
@@ -239,6 +279,7 @@ window.AxiomProject = (() => {
 
   return {
     sceneNames, MAX_SECTION_BARS, copyGrid, starterScene, countClips, hasClips, asNumber, createProject,
+    nextPatternId, patternTarget, editPattern,
     readProject, nextScene, exportOrder, exportBars, remixGrid, resolveClip, normalizePattern, clipAt, placeClip, resizeGrid,
   };
 })();
