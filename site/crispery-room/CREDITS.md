@@ -12,10 +12,17 @@ Research consulted 5 September 2026:
 - [Crimson Room — MobyGames record](https://www.mobygames.com/game/84539/crimson-room/): reference-game context.
 - [Create browser-based games — OpenAI](https://learn.chatgpt.com/use-cases/browser-games): the owner's requested workflow reference, emphasizing a defined plan, browser interaction tests and visual iteration.
 
-**Dependencies and assets:** the release has no third-party runtime or build dependency, remote font, stock art, external audio, tracking pixel or API service. System fonts are selected by the browser; no font file is bundled. Web Audio effects and all visible art are generated locally. Playwright and Chromium are development/test tools only and are not distributed in the game.
+## The Last Sunday and local assets
+
+The family, story and rooms surrounding the fitted kitchen are fictional. The original cut-paper landscape, orange trees, swallows, postcard album, surface prints, interface and keepsake are drawn locally from project source. Short effects such as paper, running water and the oven bell use Web Audio. The player bundles no music, recorded voices, stock art, downloaded fonts or remote textures.
+
+Three.js 0.180.0, copyright 2010–2025 three.js authors, is distributed under the MIT licence. Both HTML entry points include the full upstream notice. AxiomsAwake/GameDev supplies the selected rendering, input, geometry, save, assembly, room-rule and build components. The game runs without a CDN, account, backend or analytics. Playwright and its engines are used only during verification.
 
 The original photographs are not embedded in the deliverable or publicly uploaded. New architectural dimensions and unseen surfaces are explicitly marked as assumptions in `docs/RECONSTRUCTION.md`.
 
 
 ## Kitchen chapter correction (version 2)
 The owner clarified that only detachable clutter should be removed. The kitchen chapter restores cabinetry, countertops, appliances and attached lighting and replaces the previous abstract puzzle chain with original food-preparation, cooking, baking and serving puzzles. Cabinet/appliance interiors are invented. No photographed person or household clutter is reproduced.
+
+## Modular delivery and Hearth House (3.1)
+The six-room Hearth House and procedural wood/tile/stone/metal treatments are original synthetic project content, not unseen household reconstruction or stock assets. Shared geometry and packaging are maintained in AxiomsAwake/GameDev under the same source-specific private terms and selected by game-libs.lock.json. No new runtime CDN, telemetry or remote content service was added. Geometry export carries vertex colours, not a copy of game shaders or reference photographs.

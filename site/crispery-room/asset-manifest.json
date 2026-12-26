@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "entry": "src/main.js",
+  "modules": {
+    "packs/hearth-house.json": {
+      "url": "./modules/packs/hearth-house.40795203eaa2f53c27b0.js",
+      "sha256": "40795203eaa2f53c27b08afd945fda09f8cb0c9faaeb5992e397049172a7e63b",
+      "bytes": 33379
+    },
+    "packs/lantern-annex.json": {
+      "url": "./modules/packs/lantern-annex.9ea1dd1cb59d804d77f1.js",
+      "sha256": "9ea1dd1cb59d804d77f11244ae90fd349bd9d052cc33e0e73e7a513463aa53db",
+      "bytes": 13613
+    },
+    "packs/last-sunday.json": {
+      "url": "./modules/packs/last-sunday.4b9c32f01d85740bbcbc.js",
+      "sha256": "4b9c32f01d85740bbcbcd72ea79e7a85659fc46221edad4350ef2ed440828353",
+      "bytes": 433481
+    },
+    "src/core/interactions.js": {
+      "url": "./modules/src/core/interactions.7bd2822e2e05b5bbecf3.js",
+      "sha256": "7bd2822e2e05b5bbecf3143e8288b0c387e57a3cfdcde4ac680169e0afd4cfe4",
+      "bytes": 3632
+    },
+    "src/core/print-catalog.js": {
+      "url": "./modules/src/core/print-catalog.fbc0f9a64dde1d95fd00.js",
+      "sha256": "fbc0f9a64dde1d95fd0026fc90cade8b851eafb9476e0f7e9ae5de103cda4533",
+      "bytes": 838
+    },
+    "src/core/room-pack.js": {
+      "url": "./modules/src/core/room-pack.33420cf8445f282a1471.js",
+      "sha256": "33420cf8445f282a14717a5df57d636ac37701763ff08a05e593af531be5e41d",
+      "bytes": 4170
+    },
+    "src/core/rules.js": {
+      "url": "./modules/src/core/rules.fbb97f5d1f10c0179008.js",
+      "sha256": "fbb97f5d1f10c0179008285c7a3fe8790cb85dde868c8b73e65b51c87b885cb4",
+      "bytes": 2124
+    },
+    "src/core/save-store.js": {
+      "url": "./modules/src/core/save-store.7d1759a74bc874b9713d.js",
+      "sha256": "7d1759a74bc874b9713da2f7848e4c0fdd2d6a9989409478561abb454c1a8608",
+      "bytes": 799
+    },
+    "src/core/scene.js": {
+      "url": "./modules/src/core/scene.40e7b630a4b715658889.js",
+      "sha256": "40e7b630a4b71565888919272eb9b50c8ad0d7a09e3403e1eecdb0288e6008b0",
+      "bytes": 1856
+    },
+    "src/core/testing.js": {
+      "url": "./modules/src/core/testing.291dff3bce4a9e5c692b.js",
+      "sha256": "291dff3bce4a9e5c692bd60f2d4ea569ab61c0cefd369fbf634e4bf160467cca",
+      "bytes": 1138
+    },
+    "src/engine.js": {
+      "url": "./modules/src/engine.319ec4142a70a414f103.js",
+      "sha256": "319ec4142a70a414f10341dc977dc2b4a574264bc49769f2a5512f9da77a0469",
+      "bytes": 956
+    },
+    "src/main.js": {
+      "url": "./modules/src/main.f6557c0f26944beff69d.js",
+      "sha256": "f6557c0f26944beff69d2de66f616e99f469dca2e8325bfbd2b05dba5288ed47",
+      "bytes": 5205
+    },
+    "src/packs/kitchen/app.js": {
+      "url": "./modules/src/packs/kitchen/app.8c7f9676e0cd2c8ec52e.js",
+      "sha256": "8c7f9676e0cd2c8ec52e2cec3506f2689d7a8a6e10111e050893b18c4cb86ac1",
+      "bytes": 39100
+    },
+    "src/packs/kitchen/controls.js": {
+      "url": "./modules/src/packs/kitchen/controls.7cea4be9fb027044a780.js",
+      "sha256": "7cea4be9fb027044a7809be5d9ae25b84eebcc16391ce59bf91aaca5472efef2",
+      "bytes": 4554
+    },
+    "src/packs/kitchen/state.js": {
+      "url": "./modules/src/packs/kitchen/state.9fa9291028c2b8c38ade.js",
+      "sha256": "9fa9291028c2b8c38ade4d76623650a7b995b3db7884f78e793644ab76067511",
+      "bytes": 14607
+    },
+    "src/packs/kitchen/testing.js": {
+      "url": "./modules/src/packs/kitchen/testing.1f43edc2d04576bda320.js",
+      "sha256": "1f43edc2d04576bda320149453978cb14336c9e38df0679bedec4c6c91473bd8",
+      "bytes": 1335
+    },
+    "src/packs/kitchen/world.js": {
+      "url": "./modules/src/packs/kitchen/world.e0ff831aaca64697001e.js",
+      "sha256": "e0ff831aaca64697001ea0e165027d6bb4b8073d3fb4b001b53b1bcc75bae61d",
+      "bytes": 23222
+    },
+    "src/packs/sunday/checkpoint.js": {
+      "url": "./modules/src/packs/sunday/checkpoint.9e9fbbb606af804f7a4a.js",
+      "sha256": "9e9fbbb606af804f7a4aa4f361c970b5a5204160abba5ddc6eca94280a931dc0",
+      "bytes": 2503
+    },
+    "src/player/bag.js": {
+      "url": "./modules/src/player/bag.86d23d6cc089ccd00466.js",
+      "sha256": "86d23d6cc089ccd00466842672c877b8488383d34deb41b6821f9e7e51940e62",
+      "bytes": 2594
+    },
+    "src/player/cover.js": {
+      "url": "./modules/src/player/cover.02b3fbe47914fa2c30ba.js",
+      "sha256": "02b3fbe47914fa2c30ba785eab1739cb73c9667fb2db970d0026146fb28756de",
+      "bytes": 1786
+    },
+    "src/player/foley.js": {
+      "url": "./modules/src/player/foley.fba226397b75f94fe2f7.js",
+      "sha256": "fba226397b75f94fe2f705969a156a2cffbb782ed0f9bf17e193107edc8a1e3f",
+      "bytes": 2910
+    },
+    "src/player/graphics-settings.js": {
+      "url": "./modules/src/player/graphics-settings.3bbd3dcedc561cba3b05.js",
+      "sha256": "3bbd3dcedc561cba3b05e9951e8609aaa4cd763b14b4a1bb82f2d108df10d7a8",
+      "bytes": 4701
+    },
+    "src/player/keyboard.js": {
+      "url": "./modules/src/player/keyboard.9416b9c22750cda90d32.js",
+      "sha256": "9416b9c22750cda90d3214eabfb1f7829826944fcebd3b4c79116b3b8a9c5e83",
+      "bytes": 1007
+    },
+    "src/player/pack-player.js": {
+      "url": "./modules/src/player/pack-player.1d53809c670c7900c4f1.js",
+      "sha256": "1d53809c670c7900c4f18aa2c36d993e9765500eef950c847ef1cdb61ec0ba3c",
+      "bytes": 23025
+    },
+    "src/player/pack-shell.js": {
+      "url": "./modules/src/player/pack-shell.f812f03319406fe6e806.js",
+      "sha256": "f812f03319406fe6e8064ae70d46bf87fb7d77b8cb25dc91626ec963d9a05281",
+      "bytes": 2930
+    },
+    "src/player/panels.js": {
+      "url": "./modules/src/player/panels.5257738c5b9d11f4b4ac.js",
+      "sha256": "5257738c5b9d11f4b4ac55a77ec5605f3512c50c385eafee14d68dfb4b6f58f2",
+      "bytes": 8691
+    },
+    "src/player/viewpoints.js": {
+      "url": "./modules/src/player/viewpoints.6d1b1bd3cdad94163cdd.js",
+      "sha256": "6d1b1bd3cdad94163cdd2c2ccde6b9c44e4a394e4f9e28344ea1f341b30124b9",
+      "bytes": 4612
+    },
+    "src/rendering/illustrations.js": {
+      "url": "./modules/src/rendering/illustrations.a51ca70c952f187d2ccf.js",
+      "sha256": "a51ca70c952f187d2ccf8922e327a0de8b8e652fba7c47a12daaf7af2fd574ee",
+      "bytes": 12800
+    },
+    "src/rendering/legacy-renderer.js": {
+      "url": "./modules/src/rendering/legacy-renderer.ebd4b50937116514745e.js",
+      "sha256": "ebd4b50937116514745e0fda48f123904b0ed145639d57a88993c8c430895f29",
+      "bytes": 6840
+    },
+    "src/rendering/printed-room.js": {
+      "url": "./modules/src/rendering/printed-room.43e3ef40124f8b432979.js",
+      "sha256": "43e3ef40124f8b4329791e38b9e262689b7f276b6b9bc69fd370e0411ad0c8f5",
+      "bytes": 6052
+    },
+    "src/rendering/prints.js": {
+      "url": "./modules/src/rendering/prints.56762b0acfaf7353b6eb.js",
+      "sha256": "56762b0acfaf7353b6eba9b880ccc756b01fad71898343a2122ca610c613a802",
+      "bytes": 7414
+    },
+    "src/rendering/renderer.js": {
+      "url": "./modules/src/rendering/renderer.872b5d198252dd4c1b22.js",
+      "sha256": "872b5d198252dd4c1b22b184727f9d97a25c992a33b599b2e44663785dbe8437",
+      "bytes": 2955
+    },
+    "src/rendering/room-profile.js": {
+      "url": "./modules/src/rendering/room-profile.892b50c6b959032f4abf.js",
+      "sha256": "892b50c6b959032f4abf0f598aade3b0b085049adac3e0338601d18d161c90bf",
+      "bytes": 1234
+    },
+    "src/rendering/souvenir.js": {
+      "url": "./modules/src/rendering/souvenir.afe3b4bee56a272c4be3.js",
+      "sha256": "afe3b4bee56a272c4be39e4cc720485b012227b9c115d36b295ac4e34be79e26",
+      "bytes": 1739
+    },
+    "src/rendering/surface-profile.js": {
+      "url": "./modules/src/rendering/surface-profile.e4881a8aa7ae96bb6905.js",
+      "sha256": "e4881a8aa7ae96bb6905cb32868088f66b9a5a0b517466b2d374d0b41d7cd98d",
+      "bytes": 2251
+    },
+    "src/vendor/axioms/checkpoints/save-store.js": {
+      "url": "./modules/src/vendor/axioms/checkpoints/save-store.1bfab0d31e53edbe31b1.js",
+      "sha256": "1bfab0d31e53edbe31b191eff64fc0af9288e0c775ac143432b1a04210c2bde8",
+      "bytes": 4768
+    },
+    "src/vendor/axioms/input/key-state.js": {
+      "url": "./modules/src/vendor/axioms/input/key-state.bb0d847be88dfdeaf487.js",
+      "sha256": "bb0d847be88dfdeaf4874b07fdd9fa2ed537965fedf81c96d00cc3e1719335bc",
+      "bytes": 1564
+    },
+    "src/vendor/axioms/input/pointer-gestures.js": {
+      "url": "./modules/src/vendor/axioms/input/pointer-gestures.777b662fb150c9dd8d20.js",
+      "sha256": "777b662fb150c9dd8d20823bb0224a7db29a459791b071eea5a7439b45c9dcae",
+      "bytes": 2592
+    },
+    "src/vendor/axioms/room-geometry/glb.js": {
+      "url": "./modules/src/vendor/axioms/room-geometry/glb.4b4370cdb35124951a34.js",
+      "sha256": "4b4370cdb35124951a348aefcc46a0b52a394ce10bfbf614f6105cc08c9bcf68",
+      "bytes": 2805
+    },
+    "src/vendor/axioms/room-geometry/math.js": {
+      "url": "./modules/src/vendor/axioms/room-geometry/math.ff102e6c1375cb0d0c99.js",
+      "sha256": "ff102e6c1375cb0d0c993c1c6297cf75cfcb162f4081a974ddf207d93e2ffe82",
+      "bytes": 1694
+    },
+    "src/vendor/axioms/room-geometry/mesh.js": {
+      "url": "./modules/src/vendor/axioms/room-geometry/mesh.9218383f5cce3af20aad.js",
+      "sha256": "9218383f5cce3af20aad899c17aa97a0ab3a976edb04733183725217e8a46c28",
+      "bytes": 2995
+    },
+    "src/vendor/axioms/room-geometry/quality.js": {
+      "url": "./modules/src/vendor/axioms/room-geometry/quality.af8071785a95a6cc6ab2.js",
+      "sha256": "af8071785a95a6cc6ab27dd563335a5691a28f35c1b182067c4e0d2655c14c07",
+      "bytes": 884
+    },
+    "src/vendor/axioms/room-geometry/scene-cache.js": {
+      "url": "./modules/src/vendor/axioms/room-geometry/scene-cache.33c71037738f2bc445cc.js",
+      "sha256": "33c71037738f2bc445cc4e90b516daeb7f597af9430d409cdbd73fd3d2f3276a",
+      "bytes": 1148
+    },
+    "src/vendor/axioms/room-kit/room-pack.js": {
+      "url": "./modules/src/vendor/axioms/room-kit/room-pack.711a933badcaf18c9aba.js",
+      "sha256": "711a933badcaf18c9abac4788e5a5c6e666c043bc5294676d282ac9c3ae97da3",
+      "bytes": 8016
+    },
+    "src/vendor/axioms/room-kit/rules.js": {
+      "url": "./modules/src/vendor/axioms/room-kit/rules.8b8dc109758a2b2d7f54.js",
+      "sha256": "8b8dc109758a2b2d7f54b6ef366e0bc0646dda2827b80f3f0c9d49574d95721b",
+      "bytes": 5251
+    },
+    "src/vendor/axioms/room-kit/testing.js": {
+      "url": "./modules/src/vendor/axioms/room-kit/testing.89847bc3450c23904ba5.js",
+      "sha256": "89847bc3450c23904ba502437955bc25ed9c3fdfb7ea3abc231d6f74938a5910",
+      "bytes": 1592
+    },
+    "src/vendor/axioms/webgl/room-view.js": {
+      "url": "./modules/src/vendor/axioms/webgl/room-view.194e34c0b58fd763b2de.js",
+      "sha256": "194e34c0b58fd763b2dea0c303c46bdb56d3c36bc0249e0416b107a79786bb9f",
+      "bytes": 12663
+    },
+    "src/vendor/three/three.js": {
+      "url": "./modules/src/vendor/three/three.02aa7c49c9014688f4bf.js",
+      "sha256": "02aa7c49c9014688f4bf2c2b44d4c735746f1e1a0582d293c0fde5e7a55be571",
+      "bytes": 2007017
+    }
+  },
+  "css": {
+    "url": "./assets/style.918b3d36f62791b89571.css",
+    "sha256": "918b3d36f62791b895719a9773b0a44712602f2271614ac16a6d9bf380f2d1c7",
+    "bytes": 38981
+  },
+  "appearance": {
+    "url": "./assets/appearance-profile.525b77fd8154a22ab102.js",
+    "sha256": "525b77fd8154a22ab10228c2bb8116891a93ffc98557908d0784e962f7937ade",
+    "bytes": 5679
+  },
+  "playerFeedback": {
+    "url": "./assets/player-feedback.240dc473f87f71109da1.js",
+    "sha256": "240dc473f87f71109da157eb6e93a83e20fe5d387eeadfb11460132f2f0db752",
+    "bytes": 9956
+  }
+}

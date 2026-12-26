@@ -1,0 +1,4264 @@
+{
+  "schemaVersion": 1,
+  "id": "hearth-house",
+  "title": "The Hearth House",
+  "version": "1.0.1",
+  "saveVersion": 1,
+  "startRoom": "foyer",
+  "description": "An original six-room house: find the keys, restore the lantern, and reach the garden. Use Paths to face a door, or Guides to see reachable objects.",
+  "variables": {
+    "drawer": {
+      "type": "boolean",
+      "initial": false
+    },
+    "dial": {
+      "type": "number",
+      "initial": 0,
+      "min": 0,
+      "max": 4
+    },
+    "powered": {
+      "type": "boolean",
+      "initial": false
+    },
+    "ready": {
+      "type": "boolean",
+      "initial": false
+    }
+  },
+  "items": {
+    "study-key": {
+      "name": "Study key"
+    },
+    "garden-key": {
+      "name": "Garden key"
+    },
+    "lens": {
+      "name": "Lantern lens"
+    }
+  },
+  "rooms": [
+    {
+      "id": "foyer",
+      "title": "Entrance Hall",
+      "bounds": [
+        -2.8,
+        2.8,
+        -2.8,
+        2.8
+      ],
+      "spawn": [
+        0,
+        1.63,
+        1.43
+      ],
+      "target": [
+        0,
+        1.1,
+        -1.8
+      ],
+      "controls": [
+        {
+          "id": "to-pantry",
+          "label": "Go to Pantry",
+          "mesh": "to-pantry-target",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "foyer-to-pantry"
+        },
+        {
+          "id": "to-lounge",
+          "label": "Go to Sitting Room",
+          "mesh": "to-lounge-target",
+          "position": [
+            1.7,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "foyer-to-lounge"
+        },
+        {
+          "id": "to-conservatory",
+          "label": "Go to Conservatory",
+          "mesh": "to-conservatory-target",
+          "position": [
+            0.5,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "foyer-to-conservatory"
+        },
+        {
+          "id": "note",
+          "label": "Read the housekeeper’s note",
+          "mesh": "note-target",
+          "position": [
+            -0.7,
+            0.86,
+            -1.6
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "surface",
+          "action": "read-note"
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            -0.7,
+            0.41500000000000004,
+            -1.7
+          ],
+          "size": [
+            1.3,
+            0.8300000000000001,
+            0.6
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "floor",
+          "type": "box",
+          "position": [
+            0,
+            -0.06,
+            0
+          ],
+          "size": [
+            5.6,
+            0.12,
+            5.6
+          ],
+          "color": 10849124,
+          "material": "tile"
+        },
+        {
+          "id": "north",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            -2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 13156519
+        },
+        {
+          "id": "south",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 13156519
+        },
+        {
+          "id": "west",
+          "type": "box",
+          "position": [
+            -2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 13156519
+        },
+        {
+          "id": "east",
+          "type": "box",
+          "position": [
+            2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 13156519
+        },
+        {
+          "id": "ceiling",
+          "type": "box",
+          "position": [
+            0,
+            3.05,
+            0
+          ],
+          "size": [
+            5.6,
+            0.1,
+            5.8
+          ],
+          "color": 15064784
+        },
+        {
+          "id": "skirting-north",
+          "type": "box",
+          "position": [
+            0,
+            0.12,
+            -2.77
+          ],
+          "size": [
+            5.6,
+            0.24,
+            0.06
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-west",
+          "type": "box",
+          "position": [
+            -2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-east",
+          "type": "box",
+          "position": [
+            2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "window",
+          "type": "box",
+          "position": [
+            -2.76,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.035,
+            1.45,
+            1.9
+          ],
+          "color": 7442075
+        },
+        {
+          "id": "sill",
+          "type": "box",
+          "position": [
+            -2.63,
+            1.13,
+            0.1
+          ],
+          "size": [
+            0.32,
+            0.07,
+            2.05
+          ],
+          "color": 15327179
+        },
+        {
+          "id": "window-mullion",
+          "type": "box",
+          "position": [
+            -2.7249999999999996,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            1.55,
+            0.04
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "window-crossbar",
+          "type": "box",
+          "position": [
+            -2.7199999999999998,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            0.045,
+            1.9
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "lamp-shade",
+          "type": "cylinder",
+          "position": [
+            0,
+            2.63,
+            0
+          ],
+          "size": [
+            0.65,
+            0.3,
+            0.8
+          ],
+          "color": 15060384
+        },
+        {
+          "id": "lamp-stem",
+          "type": "box",
+          "position": [
+            0,
+            2.92,
+            0
+          ],
+          "size": [
+            0.03,
+            0.25,
+            0.03
+          ],
+          "color": 5198152
+        },
+        {
+          "id": "to-pantry-door",
+          "type": "box",
+          "position": [
+            -2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-pantry-lintel",
+          "type": "box",
+          "position": [
+            -2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-pantry-target",
+          "type": "box",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "to-lounge-door",
+          "type": "box",
+          "position": [
+            2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-lounge-lintel",
+          "type": "box",
+          "position": [
+            2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-lounge-target",
+          "type": "box",
+          "position": [
+            1.7,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "to-conservatory-door",
+          "type": "box",
+          "position": [
+            0.8,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-conservatory-lintel",
+          "type": "box",
+          "position": [
+            0.8,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-conservatory-target",
+          "type": "box",
+          "position": [
+            0.5,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "console",
+          "type": "box",
+          "position": [
+            -0.7,
+            0.78,
+            -1.7
+          ],
+          "size": [
+            1.3,
+            0.1,
+            0.6
+          ],
+          "color": 10057293,
+          "material": "wood"
+        },
+        {
+          "id": "console-leg0",
+          "type": "box",
+          "position": [
+            -1.23,
+            0.365,
+            -1.7
+          ],
+          "size": [
+            0.09,
+            0.73,
+            0.5
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "console-leg2",
+          "type": "box",
+          "position": [
+            -0.16999999999999993,
+            0.365,
+            -1.7
+          ],
+          "size": [
+            0.09,
+            0.73,
+            0.5
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "note-target",
+          "type": "box",
+          "position": [
+            -0.7,
+            0.86,
+            -1.6
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "title": "Pantry",
+      "bounds": [
+        -2.8,
+        2.8,
+        -2.8,
+        2.8
+      ],
+      "spawn": [
+        0,
+        1.63,
+        1.43
+      ],
+      "target": [
+        0,
+        1.1,
+        -1.8
+      ],
+      "controls": [
+        {
+          "id": "to-foyer",
+          "label": "Go to Entrance Hall",
+          "mesh": "to-foyer-target",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "pantry-to-foyer"
+        },
+        {
+          "id": "drawer",
+          "label": "Pull the pantry drawer",
+          "mesh": "drawer-target",
+          "position": [
+            0,
+            0.64,
+            -1.33
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "handle",
+          "action": "drawer"
+        },
+        {
+          "id": "study-key",
+          "label": "Take the study key",
+          "mesh": "study-key-target",
+          "position": [
+            0.29,
+            0.674,
+            -1.6
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "item",
+          "action": "take-study-key",
+          "enabled": {
+            "all": [
+              {
+                "fact": [
+                  "drawer",
+                  true
+                ]
+              },
+              {
+                "not": {
+                  "done": "take-study-key"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            0,
+            0.41500000000000004,
+            -1.8
+          ],
+          "size": [
+            1.5,
+            0.8300000000000001,
+            0.7
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "floor",
+          "type": "box",
+          "position": [
+            0,
+            -0.06,
+            0
+          ],
+          "size": [
+            5.6,
+            0.12,
+            5.6
+          ],
+          "color": 10849124,
+          "material": "tile"
+        },
+        {
+          "id": "north",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            -2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 11911590
+        },
+        {
+          "id": "south",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 11911590
+        },
+        {
+          "id": "west",
+          "type": "box",
+          "position": [
+            -2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 11911590
+        },
+        {
+          "id": "east",
+          "type": "box",
+          "position": [
+            2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 11911590
+        },
+        {
+          "id": "ceiling",
+          "type": "box",
+          "position": [
+            0,
+            3.05,
+            0
+          ],
+          "size": [
+            5.6,
+            0.1,
+            5.8
+          ],
+          "color": 15064784
+        },
+        {
+          "id": "skirting-north",
+          "type": "box",
+          "position": [
+            0,
+            0.12,
+            -2.77
+          ],
+          "size": [
+            5.6,
+            0.24,
+            0.06
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-west",
+          "type": "box",
+          "position": [
+            -2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-east",
+          "type": "box",
+          "position": [
+            2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "window",
+          "type": "box",
+          "position": [
+            -2.76,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.035,
+            1.45,
+            1.9
+          ],
+          "color": 7442075
+        },
+        {
+          "id": "sill",
+          "type": "box",
+          "position": [
+            -2.63,
+            1.13,
+            0.1
+          ],
+          "size": [
+            0.32,
+            0.07,
+            2.05
+          ],
+          "color": 15327179
+        },
+        {
+          "id": "window-mullion",
+          "type": "box",
+          "position": [
+            -2.7249999999999996,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            1.55,
+            0.04
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "window-crossbar",
+          "type": "box",
+          "position": [
+            -2.7199999999999998,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            0.045,
+            1.9
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "lamp-shade",
+          "type": "cylinder",
+          "position": [
+            0,
+            2.63,
+            0
+          ],
+          "size": [
+            0.65,
+            0.3,
+            0.8
+          ],
+          "color": 15060384
+        },
+        {
+          "id": "lamp-stem",
+          "type": "box",
+          "position": [
+            0,
+            2.92,
+            0
+          ],
+          "size": [
+            0.03,
+            0.25,
+            0.03
+          ],
+          "color": 5198152
+        },
+        {
+          "id": "to-foyer-door",
+          "type": "box",
+          "position": [
+            -2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-foyer-lintel",
+          "type": "box",
+          "position": [
+            -2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-foyer-target",
+          "type": "box",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "shelf0",
+          "type": "box",
+          "position": [
+            2.5,
+            0.7,
+            -0.5
+          ],
+          "size": [
+            0.45,
+            0.06,
+            2
+          ],
+          "color": 11637605,
+          "material": "wood"
+        },
+        {
+          "id": "jar00",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            0.88,
+            -1.2
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 9991510
+        },
+        {
+          "id": "jar01",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            0.88,
+            -0.8799999999999999
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 9991510
+        },
+        {
+          "id": "jar02",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            0.88,
+            -0.5599999999999999
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 9991510
+        },
+        {
+          "id": "jar03",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            0.88,
+            -0.24
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 9991510
+        },
+        {
+          "id": "jar04",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            0.88,
+            0.08000000000000007
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 9991510
+        },
+        {
+          "id": "shelf1",
+          "type": "box",
+          "position": [
+            2.5,
+            1.25,
+            -0.5
+          ],
+          "size": [
+            0.45,
+            0.06,
+            2
+          ],
+          "color": 11637605,
+          "material": "wood"
+        },
+        {
+          "id": "jar10",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.4300000000000002,
+            -1.2
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 10980436
+        },
+        {
+          "id": "jar11",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.4300000000000002,
+            -0.8799999999999999
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 10980436
+        },
+        {
+          "id": "jar12",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.4300000000000002,
+            -0.5599999999999999
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 10980436
+        },
+        {
+          "id": "jar13",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.4300000000000002,
+            -0.24
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 10980436
+        },
+        {
+          "id": "jar14",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.4300000000000002,
+            0.08000000000000007
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 10980436
+        },
+        {
+          "id": "shelf2",
+          "type": "box",
+          "position": [
+            2.5,
+            1.8,
+            -0.5
+          ],
+          "size": [
+            0.45,
+            0.06,
+            2
+          ],
+          "color": 11637605,
+          "material": "wood"
+        },
+        {
+          "id": "jar20",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.98,
+            -1.2
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 7373930
+        },
+        {
+          "id": "jar21",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.98,
+            -0.8799999999999999
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 7373930
+        },
+        {
+          "id": "jar22",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.98,
+            -0.5599999999999999
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 7373930
+        },
+        {
+          "id": "jar23",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.98,
+            -0.24
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 7373930
+        },
+        {
+          "id": "jar24",
+          "type": "cylinder",
+          "position": [
+            2.5,
+            1.98,
+            0.08000000000000007
+          ],
+          "size": [
+            0.16,
+            0.28,
+            0.16
+          ],
+          "color": 7373930
+        },
+        {
+          "id": "worktop",
+          "type": "box",
+          "position": [
+            0,
+            0.78,
+            -1.8
+          ],
+          "size": [
+            1.5,
+            0.1,
+            0.7
+          ],
+          "color": 10057293,
+          "material": "wood"
+        },
+        {
+          "id": "worktop-leg0",
+          "type": "box",
+          "position": [
+            -0.63,
+            0.365,
+            -1.8
+          ],
+          "size": [
+            0.09,
+            0.73,
+            0.6
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "worktop-leg2",
+          "type": "box",
+          "position": [
+            0.63,
+            0.365,
+            -1.8
+          ],
+          "size": [
+            0.09,
+            0.73,
+            0.6
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "drawer",
+          "type": "box",
+          "position": [
+            0,
+            0.61,
+            -1.39
+          ],
+          "size": [
+            1.1,
+            0.22,
+            0.06
+          ],
+          "color": 10190933,
+          "motion": {
+            "fact": "drawer",
+            "translation": [
+              0,
+              0,
+              0.48
+            ]
+          },
+          "material": "wood"
+        },
+        {
+          "id": "drawer-target",
+          "type": "box",
+          "position": [
+            0,
+            0.64,
+            -1.33
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal",
+          "motion": {
+            "fact": "drawer",
+            "translation": [
+              0,
+              0,
+              0.48
+            ]
+          }
+        },
+        {
+          "id": "study-key-target",
+          "type": "box",
+          "position": [
+            0.29,
+            0.674,
+            -1.6
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal",
+          "motion": {
+            "fact": "drawer",
+            "translation": [
+              0,
+              0,
+              0.48
+            ]
+          },
+          "visible": {
+            "not": {
+              "done": "take-study-key"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lounge",
+      "title": "Sitting Room",
+      "bounds": [
+        -3.6,
+        3.6,
+        -2.8,
+        2.8
+      ],
+      "spawn": [
+        -0.3,
+        1.63,
+        1.03
+      ],
+      "target": [
+        -0.3,
+        1.01,
+        -1.3
+      ],
+      "controls": [
+        {
+          "id": "to-foyer",
+          "label": "Go to Entrance Hall",
+          "mesh": "to-foyer-target",
+          "position": [
+            -2.2399999999999998,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "lounge-to-foyer"
+        },
+        {
+          "id": "to-study",
+          "label": "Go to Study",
+          "mesh": "to-study-target",
+          "position": [
+            1.64,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "lounge-to-study"
+        },
+        {
+          "id": "plaque",
+          "label": "Read the numbered plaque",
+          "mesh": "plaque-target",
+          "position": [
+            0.3,
+            0.49,
+            -1.2
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "surface",
+          "action": "read-code"
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            1.1,
+            0.5,
+            0.1
+          ],
+          "size": [
+            2,
+            0.9,
+            0.85
+          ]
+        },
+        {
+          "position": [
+            0.3,
+            0.22,
+            -1.2
+          ],
+          "size": [
+            1.5,
+            0.44,
+            0.6
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "floor",
+          "type": "box",
+          "position": [
+            0,
+            -0.06,
+            0
+          ],
+          "size": [
+            7.2,
+            0.12,
+            5.6
+          ],
+          "color": 10849124,
+          "material": "wood"
+        },
+        {
+          "id": "north",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            -2.85
+          ],
+          "size": [
+            7.2,
+            3,
+            0.1
+          ],
+          "color": 11778986
+        },
+        {
+          "id": "south",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            2.85
+          ],
+          "size": [
+            7.2,
+            3,
+            0.1
+          ],
+          "color": 11778986
+        },
+        {
+          "id": "west",
+          "type": "box",
+          "position": [
+            -3.65,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 11778986
+        },
+        {
+          "id": "east",
+          "type": "box",
+          "position": [
+            3.65,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 11778986
+        },
+        {
+          "id": "ceiling",
+          "type": "box",
+          "position": [
+            0,
+            3.05,
+            0
+          ],
+          "size": [
+            7.2,
+            0.1,
+            5.8
+          ],
+          "color": 15064784
+        },
+        {
+          "id": "skirting-north",
+          "type": "box",
+          "position": [
+            0,
+            0.12,
+            -2.77
+          ],
+          "size": [
+            7.2,
+            0.24,
+            0.06
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-west",
+          "type": "box",
+          "position": [
+            -3.5700000000000003,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-east",
+          "type": "box",
+          "position": [
+            3.5700000000000003,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "window",
+          "type": "box",
+          "position": [
+            -3.56,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.035,
+            1.45,
+            1.9
+          ],
+          "color": 7442075
+        },
+        {
+          "id": "sill",
+          "type": "box",
+          "position": [
+            -3.43,
+            1.13,
+            0.1
+          ],
+          "size": [
+            0.32,
+            0.07,
+            2.05
+          ],
+          "color": 15327179
+        },
+        {
+          "id": "window-mullion",
+          "type": "box",
+          "position": [
+            -3.525,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            1.55,
+            0.04
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "window-crossbar",
+          "type": "box",
+          "position": [
+            -3.52,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            0.045,
+            1.9
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "lamp-shade",
+          "type": "cylinder",
+          "position": [
+            0,
+            2.63,
+            0
+          ],
+          "size": [
+            0.65,
+            0.3,
+            0.8
+          ],
+          "color": 15060384
+        },
+        {
+          "id": "lamp-stem",
+          "type": "box",
+          "position": [
+            0,
+            2.92,
+            0
+          ],
+          "size": [
+            0.03,
+            0.25,
+            0.03
+          ],
+          "color": 5198152
+        },
+        {
+          "id": "to-foyer-door",
+          "type": "box",
+          "position": [
+            -1.94,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-foyer-lintel",
+          "type": "box",
+          "position": [
+            -1.94,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-foyer-target",
+          "type": "box",
+          "position": [
+            -2.2399999999999998,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "to-study-door",
+          "type": "box",
+          "position": [
+            1.94,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-study-lintel",
+          "type": "box",
+          "position": [
+            1.94,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-study-target",
+          "type": "box",
+          "position": [
+            1.64,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "sofa-base",
+          "type": "box",
+          "position": [
+            1.1,
+            0.32,
+            0.1
+          ],
+          "size": [
+            2,
+            0.55,
+            0.85
+          ],
+          "color": 5402472
+        },
+        {
+          "id": "sofa-back",
+          "type": "box",
+          "position": [
+            1.1,
+            0.8,
+            -0.3
+          ],
+          "size": [
+            2,
+            0.65,
+            0.16
+          ],
+          "color": 5403499
+        },
+        {
+          "id": "cushion0",
+          "type": "sphere",
+          "position": [
+            0.45,
+            0.66,
+            0.1
+          ],
+          "size": [
+            0.62,
+            0.24,
+            0.7
+          ],
+          "color": 9218721
+        },
+        {
+          "id": "cushion1",
+          "type": "sphere",
+          "position": [
+            1.1,
+            0.66,
+            0.1
+          ],
+          "size": [
+            0.62,
+            0.24,
+            0.7
+          ],
+          "color": 9218721
+        },
+        {
+          "id": "cushion2",
+          "type": "sphere",
+          "position": [
+            1.75,
+            0.66,
+            0.1
+          ],
+          "size": [
+            0.62,
+            0.24,
+            0.7
+          ],
+          "color": 9218721
+        },
+        {
+          "id": "low-table",
+          "type": "box",
+          "position": [
+            0.3,
+            0.4,
+            -1.2
+          ],
+          "size": [
+            1.5,
+            0.08,
+            0.6
+          ],
+          "color": 10057293,
+          "material": "wood"
+        },
+        {
+          "id": "low-table-leg0",
+          "type": "box",
+          "position": [
+            -0.33,
+            0.18000000000000002,
+            -1.2
+          ],
+          "size": [
+            0.09,
+            0.36000000000000004,
+            0.5
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "low-table-leg2",
+          "type": "box",
+          "position": [
+            0.9299999999999999,
+            0.18000000000000002,
+            -1.2
+          ],
+          "size": [
+            0.09,
+            0.36000000000000004,
+            0.5
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "plaque-target",
+          "type": "box",
+          "position": [
+            0.3,
+            0.49,
+            -1.2
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "title": "Study",
+      "bounds": [
+        -2.8,
+        2.8,
+        -2.8,
+        2.8
+      ],
+      "spawn": [
+        0,
+        1.63,
+        1.43
+      ],
+      "target": [
+        0,
+        1.1,
+        -1.8
+      ],
+      "controls": [
+        {
+          "id": "to-lounge",
+          "label": "Go to Sitting Room",
+          "mesh": "to-lounge-target",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "study-to-lounge"
+        },
+        {
+          "id": "to-bedroom",
+          "label": "Go to Bedroom",
+          "mesh": "to-bedroom-target",
+          "position": [
+            1.7,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "study-to-bedroom"
+        },
+        {
+          "id": "safe",
+          "label": "Enter the desk lock code",
+          "mesh": "safe-target",
+          "position": [
+            -0.45,
+            0.87,
+            -1.7
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "button",
+          "action": "unlock-safe",
+          "input": {
+            "label": "Three-digit code",
+            "maxLength": 3
+          }
+        },
+        {
+          "id": "dial",
+          "label": "Turn the power dial",
+          "mesh": "dial-target",
+          "position": [
+            0.15,
+            0.87,
+            -1.7
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "dial",
+          "action": "set-dial",
+          "variable": "dial"
+        },
+        {
+          "id": "power",
+          "label": "Press the power switch",
+          "mesh": "power-target",
+          "position": [
+            0.55,
+            0.87,
+            -1.7
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "button",
+          "action": "power"
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            0,
+            0.41500000000000004,
+            -1.8
+          ],
+          "size": [
+            1.5,
+            0.8300000000000001,
+            0.7
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "floor",
+          "type": "box",
+          "position": [
+            0,
+            -0.06,
+            0
+          ],
+          "size": [
+            5.6,
+            0.12,
+            5.6
+          ],
+          "color": 10849124,
+          "material": "wood"
+        },
+        {
+          "id": "north",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            -2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 9939880
+        },
+        {
+          "id": "south",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 9939880
+        },
+        {
+          "id": "west",
+          "type": "box",
+          "position": [
+            -2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 9939880
+        },
+        {
+          "id": "east",
+          "type": "box",
+          "position": [
+            2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 9939880
+        },
+        {
+          "id": "ceiling",
+          "type": "box",
+          "position": [
+            0,
+            3.05,
+            0
+          ],
+          "size": [
+            5.6,
+            0.1,
+            5.8
+          ],
+          "color": 15064784
+        },
+        {
+          "id": "skirting-north",
+          "type": "box",
+          "position": [
+            0,
+            0.12,
+            -2.77
+          ],
+          "size": [
+            5.6,
+            0.24,
+            0.06
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-west",
+          "type": "box",
+          "position": [
+            -2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-east",
+          "type": "box",
+          "position": [
+            2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "window",
+          "type": "box",
+          "position": [
+            -2.76,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.035,
+            1.45,
+            1.9
+          ],
+          "color": 7442075
+        },
+        {
+          "id": "sill",
+          "type": "box",
+          "position": [
+            -2.63,
+            1.13,
+            0.1
+          ],
+          "size": [
+            0.32,
+            0.07,
+            2.05
+          ],
+          "color": 15327179
+        },
+        {
+          "id": "window-mullion",
+          "type": "box",
+          "position": [
+            -2.7249999999999996,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            1.55,
+            0.04
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "window-crossbar",
+          "type": "box",
+          "position": [
+            -2.7199999999999998,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            0.045,
+            1.9
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "lamp-shade",
+          "type": "cylinder",
+          "position": [
+            0,
+            2.63,
+            0
+          ],
+          "size": [
+            0.65,
+            0.3,
+            0.8
+          ],
+          "color": 15060384
+        },
+        {
+          "id": "lamp-stem",
+          "type": "box",
+          "position": [
+            0,
+            2.92,
+            0
+          ],
+          "size": [
+            0.03,
+            0.25,
+            0.03
+          ],
+          "color": 5198152
+        },
+        {
+          "id": "to-lounge-door",
+          "type": "box",
+          "position": [
+            -2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-lounge-lintel",
+          "type": "box",
+          "position": [
+            -2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-lounge-target",
+          "type": "box",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "to-bedroom-door",
+          "type": "box",
+          "position": [
+            2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-bedroom-lintel",
+          "type": "box",
+          "position": [
+            2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-bedroom-target",
+          "type": "box",
+          "position": [
+            1.7,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "book-shelf0",
+          "type": "box",
+          "position": [
+            2.55,
+            0.65,
+            0.3
+          ],
+          "size": [
+            0.4,
+            0.05,
+            1.9
+          ],
+          "color": 9730128,
+          "material": "wood"
+        },
+        {
+          "id": "book00",
+          "type": "box",
+          "position": [
+            2.53,
+            0.83,
+            -0.4
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 7429189
+        },
+        {
+          "id": "book01",
+          "type": "box",
+          "position": [
+            2.53,
+            0.83,
+            -0.15000000000000002
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 8227955
+        },
+        {
+          "id": "book02",
+          "type": "box",
+          "position": [
+            2.53,
+            0.83,
+            0.09999999999999998
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 9065552
+        },
+        {
+          "id": "book03",
+          "type": "box",
+          "position": [
+            2.53,
+            0.83,
+            0.35
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 7429189
+        },
+        {
+          "id": "book04",
+          "type": "box",
+          "position": [
+            2.53,
+            0.83,
+            0.6
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 8227955
+        },
+        {
+          "id": "book05",
+          "type": "box",
+          "position": [
+            2.53,
+            0.83,
+            0.85
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 9065552
+        },
+        {
+          "id": "book-shelf1",
+          "type": "box",
+          "position": [
+            2.55,
+            1.2000000000000002,
+            0.3
+          ],
+          "size": [
+            0.4,
+            0.05,
+            1.9
+          ],
+          "color": 9730128,
+          "material": "wood"
+        },
+        {
+          "id": "book10",
+          "type": "box",
+          "position": [
+            2.53,
+            1.38,
+            -0.4
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 7429189
+        },
+        {
+          "id": "book11",
+          "type": "box",
+          "position": [
+            2.53,
+            1.38,
+            -0.15000000000000002
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 8227955
+        },
+        {
+          "id": "book12",
+          "type": "box",
+          "position": [
+            2.53,
+            1.38,
+            0.09999999999999998
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 9065552
+        },
+        {
+          "id": "book13",
+          "type": "box",
+          "position": [
+            2.53,
+            1.38,
+            0.35
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 7429189
+        },
+        {
+          "id": "book14",
+          "type": "box",
+          "position": [
+            2.53,
+            1.38,
+            0.6
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 8227955
+        },
+        {
+          "id": "book15",
+          "type": "box",
+          "position": [
+            2.53,
+            1.38,
+            0.85
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 9065552
+        },
+        {
+          "id": "book-shelf2",
+          "type": "box",
+          "position": [
+            2.55,
+            1.75,
+            0.3
+          ],
+          "size": [
+            0.4,
+            0.05,
+            1.9
+          ],
+          "color": 9730128,
+          "material": "wood"
+        },
+        {
+          "id": "book20",
+          "type": "box",
+          "position": [
+            2.53,
+            1.9300000000000002,
+            -0.4
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 7429189
+        },
+        {
+          "id": "book21",
+          "type": "box",
+          "position": [
+            2.53,
+            1.9300000000000002,
+            -0.15000000000000002
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 8227955
+        },
+        {
+          "id": "book22",
+          "type": "box",
+          "position": [
+            2.53,
+            1.9300000000000002,
+            0.09999999999999998
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 9065552
+        },
+        {
+          "id": "book23",
+          "type": "box",
+          "position": [
+            2.53,
+            1.9300000000000002,
+            0.35
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 7429189
+        },
+        {
+          "id": "book24",
+          "type": "box",
+          "position": [
+            2.53,
+            1.9300000000000002,
+            0.6
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 8227955
+        },
+        {
+          "id": "book25",
+          "type": "box",
+          "position": [
+            2.53,
+            1.9300000000000002,
+            0.85
+          ],
+          "size": [
+            0.29,
+            0.3,
+            0.12
+          ],
+          "color": 9065552
+        },
+        {
+          "id": "desk",
+          "type": "box",
+          "position": [
+            0,
+            0.78,
+            -1.8
+          ],
+          "size": [
+            1.5,
+            0.1,
+            0.7
+          ],
+          "color": 10057293,
+          "material": "wood"
+        },
+        {
+          "id": "desk-leg0",
+          "type": "box",
+          "position": [
+            -0.63,
+            0.365,
+            -1.8
+          ],
+          "size": [
+            0.09,
+            0.73,
+            0.6
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "desk-leg2",
+          "type": "box",
+          "position": [
+            0.63,
+            0.365,
+            -1.8
+          ],
+          "size": [
+            0.09,
+            0.73,
+            0.6
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "safe-target",
+          "type": "box",
+          "position": [
+            -0.45,
+            0.87,
+            -1.7
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "dial-target",
+          "type": "box",
+          "position": [
+            0.15,
+            0.87,
+            -1.7
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "power-target",
+          "type": "box",
+          "position": [
+            0.55,
+            0.87,
+            -1.7
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "title": "Bedroom",
+      "bounds": [
+        -2.8,
+        2.8,
+        -2.8,
+        2.8
+      ],
+      "spawn": [
+        0,
+        1.63,
+        1.43
+      ],
+      "target": [
+        0,
+        1.1,
+        -1.8
+      ],
+      "controls": [
+        {
+          "id": "to-study",
+          "label": "Go to Study",
+          "mesh": "to-study-target",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "bedroom-to-study"
+        },
+        {
+          "id": "wardrobe",
+          "label": "Open the wardrobe and take the lens",
+          "mesh": "wardrobe-target",
+          "position": [
+            0.4,
+            1.12,
+            -2.01
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "handle",
+          "action": "take-lens"
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            1.25,
+            0.4,
+            0.4
+          ],
+          "size": [
+            1.6,
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "floor",
+          "type": "box",
+          "position": [
+            0,
+            -0.06,
+            0
+          ],
+          "size": [
+            5.6,
+            0.12,
+            5.6
+          ],
+          "color": 10849124,
+          "material": "wood"
+        },
+        {
+          "id": "north",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            -2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 13088179
+        },
+        {
+          "id": "south",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 13088179
+        },
+        {
+          "id": "west",
+          "type": "box",
+          "position": [
+            -2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 13088179
+        },
+        {
+          "id": "east",
+          "type": "box",
+          "position": [
+            2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 13088179
+        },
+        {
+          "id": "ceiling",
+          "type": "box",
+          "position": [
+            0,
+            3.05,
+            0
+          ],
+          "size": [
+            5.6,
+            0.1,
+            5.8
+          ],
+          "color": 15064784
+        },
+        {
+          "id": "skirting-north",
+          "type": "box",
+          "position": [
+            0,
+            0.12,
+            -2.77
+          ],
+          "size": [
+            5.6,
+            0.24,
+            0.06
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-west",
+          "type": "box",
+          "position": [
+            -2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-east",
+          "type": "box",
+          "position": [
+            2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "window",
+          "type": "box",
+          "position": [
+            -2.76,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.035,
+            1.45,
+            1.9
+          ],
+          "color": 7442075
+        },
+        {
+          "id": "sill",
+          "type": "box",
+          "position": [
+            -2.63,
+            1.13,
+            0.1
+          ],
+          "size": [
+            0.32,
+            0.07,
+            2.05
+          ],
+          "color": 15327179
+        },
+        {
+          "id": "window-mullion",
+          "type": "box",
+          "position": [
+            -2.7249999999999996,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            1.55,
+            0.04
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "window-crossbar",
+          "type": "box",
+          "position": [
+            -2.7199999999999998,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            0.045,
+            1.9
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "lamp-shade",
+          "type": "cylinder",
+          "position": [
+            0,
+            2.63,
+            0
+          ],
+          "size": [
+            0.65,
+            0.3,
+            0.8
+          ],
+          "color": 15060384
+        },
+        {
+          "id": "lamp-stem",
+          "type": "box",
+          "position": [
+            0,
+            2.92,
+            0
+          ],
+          "size": [
+            0.03,
+            0.25,
+            0.03
+          ],
+          "color": 5198152
+        },
+        {
+          "id": "to-study-door",
+          "type": "box",
+          "position": [
+            -2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-study-lintel",
+          "type": "box",
+          "position": [
+            -2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-study-target",
+          "type": "box",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "bed-frame",
+          "type": "box",
+          "position": [
+            1.25,
+            0.3,
+            0.4
+          ],
+          "size": [
+            1.6,
+            0.55,
+            2.1
+          ],
+          "color": 7823181,
+          "material": "wood"
+        },
+        {
+          "id": "mattress",
+          "type": "box",
+          "position": [
+            1.25,
+            0.62,
+            0.4
+          ],
+          "size": [
+            1.58,
+            0.22,
+            2.08
+          ],
+          "color": 14800056
+        },
+        {
+          "id": "blanket",
+          "type": "box",
+          "position": [
+            1.25,
+            0.76,
+            0.7
+          ],
+          "size": [
+            1.6,
+            0.08,
+            1.5
+          ],
+          "color": 8756400
+        },
+        {
+          "id": "pillow",
+          "type": "sphere",
+          "position": [
+            1.25,
+            0.83,
+            -0.35
+          ],
+          "size": [
+            1.05,
+            0.19,
+            0.45
+          ],
+          "color": 15261383
+        },
+        {
+          "id": "wardrobe",
+          "type": "box",
+          "position": [
+            0.4,
+            1.13,
+            -2.35
+          ],
+          "size": [
+            1.2,
+            2.26,
+            0.55
+          ],
+          "color": 9270102,
+          "material": "wood"
+        },
+        {
+          "id": "wardrobe-target",
+          "type": "box",
+          "position": [
+            0.4,
+            1.12,
+            -2.01
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        }
+      ]
+    },
+    {
+      "id": "conservatory",
+      "title": "Conservatory",
+      "bounds": [
+        -2.8,
+        2.8,
+        -2.8,
+        2.8
+      ],
+      "spawn": [
+        0,
+        1.63,
+        1.43
+      ],
+      "target": [
+        0,
+        1.1,
+        -1.8
+      ],
+      "controls": [
+        {
+          "id": "to-foyer",
+          "label": "Go to Entrance Hall",
+          "mesh": "to-foyer-target",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "conservatory-to-foyer"
+        },
+        {
+          "id": "lantern",
+          "label": "Fit the selected lens into the lantern",
+          "mesh": "lantern-target",
+          "position": [
+            0,
+            1.23,
+            -1.56
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "button",
+          "action": "light-lantern"
+        },
+        {
+          "id": "exit",
+          "label": "Unlock the garden gate with the selected garden key",
+          "mesh": "exit-target",
+          "position": [
+            1.3,
+            1.06,
+            -2.5
+          ],
+          "size": [
+            0.32,
+            0.16,
+            0.24
+          ],
+          "kind": "portal",
+          "action": "finish"
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            0,
+            0.48,
+            -1.8
+          ],
+          "size": [
+            0.8,
+            0.96,
+            0.8
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "floor",
+          "type": "box",
+          "position": [
+            0,
+            -0.06,
+            0
+          ],
+          "size": [
+            5.6,
+            0.12,
+            5.6
+          ],
+          "color": 10849124,
+          "material": "stone"
+        },
+        {
+          "id": "north",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            -2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 10862513
+        },
+        {
+          "id": "south",
+          "type": "box",
+          "position": [
+            0,
+            1.5,
+            2.85
+          ],
+          "size": [
+            5.6,
+            3,
+            0.1
+          ],
+          "color": 10862513
+        },
+        {
+          "id": "west",
+          "type": "box",
+          "position": [
+            -2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 10862513
+        },
+        {
+          "id": "east",
+          "type": "box",
+          "position": [
+            2.8499999999999996,
+            1.5,
+            0
+          ],
+          "size": [
+            0.1,
+            3,
+            5.8
+          ],
+          "color": 10862513
+        },
+        {
+          "id": "ceiling",
+          "type": "box",
+          "position": [
+            0,
+            3.05,
+            0
+          ],
+          "size": [
+            5.6,
+            0.1,
+            5.8
+          ],
+          "color": 15064784
+        },
+        {
+          "id": "skirting-north",
+          "type": "box",
+          "position": [
+            0,
+            0.12,
+            -2.77
+          ],
+          "size": [
+            5.6,
+            0.24,
+            0.06
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-west",
+          "type": "box",
+          "position": [
+            -2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "skirting-east",
+          "type": "box",
+          "position": [
+            2.77,
+            0.12,
+            0
+          ],
+          "size": [
+            0.06,
+            0.24,
+            5.6
+          ],
+          "color": 15195329
+        },
+        {
+          "id": "window",
+          "type": "box",
+          "position": [
+            -2.76,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.035,
+            1.45,
+            1.9
+          ],
+          "color": 7442075
+        },
+        {
+          "id": "sill",
+          "type": "box",
+          "position": [
+            -2.63,
+            1.13,
+            0.1
+          ],
+          "size": [
+            0.32,
+            0.07,
+            2.05
+          ],
+          "color": 15327179
+        },
+        {
+          "id": "window-mullion",
+          "type": "box",
+          "position": [
+            -2.7249999999999996,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            1.55,
+            0.04
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "window-crossbar",
+          "type": "box",
+          "position": [
+            -2.7199999999999998,
+            1.9,
+            0.1
+          ],
+          "size": [
+            0.07,
+            0.045,
+            1.9
+          ],
+          "color": 14142375
+        },
+        {
+          "id": "lamp-shade",
+          "type": "cylinder",
+          "position": [
+            0,
+            2.63,
+            0
+          ],
+          "size": [
+            0.65,
+            0.3,
+            0.8
+          ],
+          "color": 15060384
+        },
+        {
+          "id": "lamp-stem",
+          "type": "box",
+          "position": [
+            0,
+            2.92,
+            0
+          ],
+          "size": [
+            0.03,
+            0.25,
+            0.03
+          ],
+          "color": 5198152
+        },
+        {
+          "id": "to-foyer-door",
+          "type": "box",
+          "position": [
+            -2,
+            1.16,
+            -2.64
+          ],
+          "size": [
+            0.95,
+            2.32,
+            0.12
+          ],
+          "color": 7564887,
+          "material": "wood"
+        },
+        {
+          "id": "to-foyer-lintel",
+          "type": "box",
+          "position": [
+            -2,
+            2.35,
+            -2.605
+          ],
+          "size": [
+            1.09,
+            0.12,
+            0.18
+          ],
+          "color": 14207403
+        },
+        {
+          "id": "to-foyer-target",
+          "type": "box",
+          "position": [
+            -2.3,
+            1.06,
+            -2.52
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "pot0",
+          "type": "cylinder",
+          "position": [
+            -2.25,
+            0.32,
+            -0.9
+          ],
+          "size": [
+            0.47,
+            0.62,
+            0.35
+          ],
+          "color": 10646352
+        },
+        {
+          "id": "leaf00",
+          "type": "sphere",
+          "position": [
+            -2.42,
+            0.9,
+            -0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 6718826
+        },
+        {
+          "id": "leaf01",
+          "type": "sphere",
+          "position": [
+            -2.25,
+            1,
+            -0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 7247480
+        },
+        {
+          "id": "leaf02",
+          "type": "sphere",
+          "position": [
+            -2.08,
+            1.1,
+            -0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 5010012
+        },
+        {
+          "id": "pot1",
+          "type": "cylinder",
+          "position": [
+            -2.25,
+            0.32,
+            0.9
+          ],
+          "size": [
+            0.47,
+            0.62,
+            0.35
+          ],
+          "color": 10646352
+        },
+        {
+          "id": "leaf10",
+          "type": "sphere",
+          "position": [
+            -2.42,
+            0.9,
+            0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 6718826
+        },
+        {
+          "id": "leaf11",
+          "type": "sphere",
+          "position": [
+            -2.25,
+            1,
+            0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 7247480
+        },
+        {
+          "id": "leaf12",
+          "type": "sphere",
+          "position": [
+            -2.08,
+            1.1,
+            0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 5010012
+        },
+        {
+          "id": "pot2",
+          "type": "cylinder",
+          "position": [
+            2.25,
+            0.32,
+            -0.9
+          ],
+          "size": [
+            0.47,
+            0.62,
+            0.35
+          ],
+          "color": 10646352
+        },
+        {
+          "id": "leaf20",
+          "type": "sphere",
+          "position": [
+            2.08,
+            0.9,
+            -0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 6718826
+        },
+        {
+          "id": "leaf21",
+          "type": "sphere",
+          "position": [
+            2.25,
+            1,
+            -0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 7247480
+        },
+        {
+          "id": "leaf22",
+          "type": "sphere",
+          "position": [
+            2.42,
+            1.1,
+            -0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 5010012
+        },
+        {
+          "id": "pot3",
+          "type": "cylinder",
+          "position": [
+            2.25,
+            0.32,
+            0.9
+          ],
+          "size": [
+            0.47,
+            0.62,
+            0.35
+          ],
+          "color": 10646352
+        },
+        {
+          "id": "leaf30",
+          "type": "sphere",
+          "position": [
+            2.08,
+            0.9,
+            0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 6718826
+        },
+        {
+          "id": "leaf31",
+          "type": "sphere",
+          "position": [
+            2.25,
+            1,
+            0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 7247480
+        },
+        {
+          "id": "leaf32",
+          "type": "sphere",
+          "position": [
+            2.42,
+            1.1,
+            0.9
+          ],
+          "size": [
+            0.46,
+            0.72,
+            0.25
+          ],
+          "color": 5010012
+        },
+        {
+          "id": "lantern-plinth",
+          "type": "box",
+          "position": [
+            0,
+            0.9,
+            -1.8
+          ],
+          "size": [
+            0.8,
+            0.12,
+            0.8
+          ],
+          "color": 10057293,
+          "material": "wood"
+        },
+        {
+          "id": "lantern-plinth-leg0",
+          "type": "box",
+          "position": [
+            -0.28,
+            0.42000000000000004,
+            -1.8
+          ],
+          "size": [
+            0.09,
+            0.8400000000000001,
+            0.7000000000000001
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "lantern-plinth-leg2",
+          "type": "box",
+          "position": [
+            0.28,
+            0.42000000000000004,
+            -1.8
+          ],
+          "size": [
+            0.09,
+            0.8400000000000001,
+            0.7000000000000001
+          ],
+          "color": 6639928
+        },
+        {
+          "id": "lantern",
+          "type": "cylinder",
+          "position": [
+            0,
+            1.25,
+            -1.8
+          ],
+          "size": [
+            0.36,
+            0.55,
+            0.36
+          ],
+          "color": 14204274
+        },
+        {
+          "id": "lantern-target",
+          "type": "box",
+          "position": [
+            0,
+            1.23,
+            -1.56
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        },
+        {
+          "id": "garden-gate",
+          "type": "box",
+          "position": [
+            1.6,
+            1.14,
+            -2.63
+          ],
+          "size": [
+            0.9,
+            2.28,
+            0.1
+          ],
+          "color": 5663831,
+          "material": "wood"
+        },
+        {
+          "id": "exit-target",
+          "type": "box",
+          "position": [
+            1.3,
+            1.06,
+            -2.5
+          ],
+          "size": [
+            0.24,
+            0.1,
+            0.16
+          ],
+          "color": 14267245,
+          "material": "metal"
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "foyer-to-pantry": {
+      "room": "foyer",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "pantry"
+        }
+      ],
+      "message": "You enter Pantry.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "pantry-to-foyer": {
+      "room": "pantry",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "foyer"
+        }
+      ],
+      "message": "You enter Entrance Hall.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "foyer-to-lounge": {
+      "room": "foyer",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "lounge"
+        }
+      ],
+      "message": "You enter Sitting Room.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "lounge-to-foyer": {
+      "room": "lounge",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "foyer"
+        }
+      ],
+      "message": "You enter Entrance Hall.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "lounge-to-study": {
+      "room": "lounge",
+      "when": {
+        "has": "study-key"
+      },
+      "effects": [
+        {
+          "op": "goto",
+          "room": "study"
+        }
+      ],
+      "message": "You enter Study.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "study-to-lounge": {
+      "room": "study",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "lounge"
+        }
+      ],
+      "message": "You enter Sitting Room.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "study-to-bedroom": {
+      "room": "study",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "bedroom"
+        }
+      ],
+      "message": "You enter Bedroom.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "bedroom-to-study": {
+      "room": "bedroom",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "study"
+        }
+      ],
+      "message": "You enter Study.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "foyer-to-conservatory": {
+      "room": "foyer",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "conservatory"
+        }
+      ],
+      "message": "You enter Conservatory.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "conservatory-to-foyer": {
+      "room": "conservatory",
+      "effects": [
+        {
+          "op": "goto",
+          "room": "foyer"
+        }
+      ],
+      "message": "You enter Entrance Hall.",
+      "blocked": "The study needs the brass study key from the pantry."
+    },
+    "read-note": {
+      "room": "foyer",
+      "once": true,
+      "effects": [
+        {
+          "op": "note",
+          "text": "Restore the conservatory lantern, then open the garden gate. The pantry holds a study key. The sitting-room plaque holds a three-digit code. A lens rests in the bedroom wardrobe."
+        }
+      ],
+      "message": "The housekeeper’s note is in your notebook."
+    },
+    "drawer": {
+      "room": "pantry",
+      "effects": [
+        {
+          "op": "toggle",
+          "fact": "drawer"
+        }
+      ],
+      "message": "The pantry drawer slides."
+    },
+    "take-study-key": {
+      "room": "pantry",
+      "once": true,
+      "when": {
+        "fact": [
+          "drawer",
+          true
+        ]
+      },
+      "effects": [
+        {
+          "op": "give",
+          "item": "study-key"
+        }
+      ],
+      "message": "You found the study key."
+    },
+    "read-code": {
+      "room": "lounge",
+      "once": true,
+      "effects": [
+        {
+          "op": "note",
+          "text": "Study lock: 314. Set the study power dial to 3, then press its switch."
+        }
+      ],
+      "message": "314 · dial 3 · power switch. Written in your notebook."
+    },
+    "unlock-safe": {
+      "room": "study",
+      "once": true,
+      "when": {
+        "input": "314"
+      },
+      "effects": [
+        {
+          "op": "give",
+          "item": "garden-key"
+        }
+      ],
+      "blocked": "The lock stays closed. Nothing was consumed.",
+      "message": "The desk lock opens: a garden key."
+    },
+    "set-dial": {
+      "room": "study",
+      "effects": [
+        {
+          "op": "set",
+          "fact": "dial",
+          "value": "$input"
+        }
+      ],
+      "message": "The dial clicks."
+    },
+    "power": {
+      "room": "study",
+      "once": true,
+      "when": {
+        "fact": [
+          "dial",
+          3
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "fact": "powered",
+          "value": true
+        }
+      ],
+      "blocked": "The dial is not at the marked setting.",
+      "message": "Power reaches the conservatory lantern."
+    },
+    "take-lens": {
+      "room": "bedroom",
+      "once": true,
+      "effects": [
+        {
+          "op": "give",
+          "item": "lens"
+        }
+      ],
+      "message": "A polished lantern lens is waiting on the wardrobe shelf."
+    },
+    "light-lantern": {
+      "room": "conservatory",
+      "once": true,
+      "when": {
+        "all": [
+          {
+            "fact": [
+              "powered",
+              true
+            ]
+          },
+          {
+            "selected": "lens"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "take",
+          "item": "lens"
+        },
+        {
+          "op": "schedule",
+          "id": "latch",
+          "seconds": 2,
+          "action": "latch-ready"
+        }
+      ],
+      "blocked": "The lantern needs power and a selected lens.",
+      "message": "The lantern warms. The garden latch will release in two active-play seconds."
+    },
+    "latch-ready": {
+      "once": true,
+      "effects": [
+        {
+          "op": "set",
+          "fact": "ready",
+          "value": true
+        }
+      ],
+      "message": "The garden latch releases."
+    },
+    "finish": {
+      "room": "conservatory",
+      "once": true,
+      "when": {
+        "all": [
+          {
+            "fact": [
+              "ready",
+              true
+            ]
+          },
+          {
+            "selected": "garden-key"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "end"
+        }
+      ],
+      "blocked": "The gate needs a lit lantern and the selected garden key.",
+      "message": "The garden opens. You have explored the whole house."
+    }
+  },
+  "hints": [
+    {
+      "when": {
+        "not": {
+          "has": "study-key"
+        }
+      },
+      "text": "The pantry drawer holds the study key."
+    },
+    {
+      "when": {
+        "not": {
+          "has": "garden-key"
+        }
+      },
+      "text": "Read the sitting-room plaque. The study lock wants 314."
+    },
+    {
+      "when": {
+        "not": {
+          "fact": [
+            "powered",
+            true
+          ]
+        }
+      },
+      "text": "Set the study dial to 3, then press the power switch."
+    },
+    {
+      "when": {
+        "not": {
+          "done": "take-lens"
+        }
+      },
+      "text": "Visit the bedroom through the study. The wardrobe holds a lens."
+    },
+    {
+      "when": {
+        "not": {
+          "fact": [
+            "ready",
+            true
+          ]
+        }
+      },
+      "text": "In the conservatory, select the lens and fit it into the lantern. Wait two seconds."
+    },
+    {
+      "when": {
+        "fact": [
+          "ready",
+          true
+        ]
+      },
+      "text": "Select the garden key and use the garden gate."
+    }
+  ],
+  "evidence": {
+    "source": "original synthetic house; no household captures",
+    "dimensions": "invented, not a measured reconstruction"
+  }
+}
