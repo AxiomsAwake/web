@@ -1,0 +1,25 @@
+{
+  "schema": "keepers-web-export-metrics/v1",
+  "files": {
+    "index.html": {
+      "raw_bytes": 5396,
+      "gzip_bytes": 2154
+    },
+    "index.js": {
+      "raw_bytes": 282807,
+      "gzip_bytes": 69929
+    },
+    "index.wasm": {
+      "raw_bytes": 32012415,
+      "gzip_bytes": 9519862
+    },
+    "index.pck": {
+      "raw_bytes": 17752356,
+      "gzip_bytes": 16264322
+    }
+  },
+  "totals": {
+    "raw_bytes": 50052974,
+    "gzip_bytes": 25856267
+  }
+}
