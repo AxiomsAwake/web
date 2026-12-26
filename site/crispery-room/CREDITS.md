@@ -14,7 +14,7 @@ Research consulted 5 September 2026:
 
 ## The Last Sunday and local assets
 
-The family, story and rooms surrounding the fitted kitchen are fictional. The original cut-paper landscape, orange trees, swallows, postcard album, surface prints, interface and keepsake are drawn locally from project source. Short effects such as paper, running water and the oven bell use Web Audio. The player bundles no music, recorded voices, stock art, downloaded fonts or remote textures.
+The family, story and rooms surrounding the fitted kitchen are fictional. The original cut-paper coast, orange trees, ceramics, family drawing, surface prints, interface and two souvenir postcards are drawn locally from project source. Web Audio produces the surf, swallows, footsteps, paper, pouring, kitchen sounds and oven bell. The game uses no music, recorded voices, stock art, downloaded fonts or remote textures.
 
 Three.js 0.180.0, copyright 2010–2025 three.js authors, is distributed under the MIT licence. Both HTML entry points include the full upstream notice. AxiomsAwake/GameDev supplies the selected rendering, input, geometry, save, assembly, room-rule and build components. The game runs without a CDN, account, backend or analytics. Playwright and its engines are used only during verification.
 

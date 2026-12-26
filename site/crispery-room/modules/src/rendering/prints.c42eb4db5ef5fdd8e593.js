@@ -1,3 +1,8 @@
+import {familyPrint} from './family-prints.js';
+import {cordialPrint} from "./cordial-print.js";
+import {tablePrint} from './table-prints.js';
+import {lockPrint} from './lock-prints.js';
+import {housePrint} from './house-prints.js';
 import {paper,landscape,postcard} from './illustrations.js';
 import {signs} from '../core/print-catalog.js';
 
@@ -148,9 +153,10 @@ export function paintPrint(kind,width=512,height=344) {
   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.scale(width/1000,height/680);
   const p=paper(ctx);
+  if(familyPrint(p,kind)||cordialPrint(p,kind)||housePrint(p,kind)||lockPrint(p,kind)||tablePrint(p,kind))return canvas;
   if(kind?.startsWith('sign-')&&signs.has(kind.slice(5))){
-    p.rect(0,0,1000,680,ink);
-    p.text(signs.get(kind.slice(5)),500,353,318,paperWhite,'Georgia,serif',892);
+    p.rect(0,0,1000,680,'#f8e9bf');
+    p.text(signs.get(kind.slice(5)),500,370,345,ink,'Georgia,serif',856);
   } else if(['villa','garden','orchard','coast'].includes(kind)) {
     landscape(p,kind);p.noise(41222,1000,680);
   } else if(['roofs','sails','oranges'].includes(kind))postcard(p,kind);

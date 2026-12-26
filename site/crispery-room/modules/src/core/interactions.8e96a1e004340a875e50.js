@@ -1,10 +1,15 @@
 import {bindPointerGestures} from '../vendor/axioms/input/pointer-gestures.js';
 import {V, M, IDENTITY} from '../engine.js';
 /** Transform-aware physical affordances shared by every room, independent of puzzles/UI. */
-export function worldPoint(p, matrix = IDENTITY) { return M.project(matrix,p).slice(0,3); }
-function inversePoint(p,m) {
-  const v=V.sub(p,[m[12],m[13],m[14]]);
-  return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[4]*v[0]+m[5]*v[1]+m[6]*v[2],m[8]*v[0]+m[9]*v[1]+m[10]*v[2]];
+export function worldPoint(p, matrix = IDENTITY) { return matrix===IDENTITY?p.slice(0,3):M.project(matrix,p).slice(0,3); }
+// Each control uses its mesh's rigid transform. Rotate the ray direction
+// directly so a drawer with dozens of parts needs just one local ray.
+function localRay(m,o,d) {
+  const x=o[0]-m[12],y=o[1]-m[13],z=o[2]-m[14];
+  return {
+    origin:[m[0]*x+m[1]*y+m[2]*z,m[4]*x+m[5]*y+m[6]*z,m[8]*x+m[9]*y+m[10]*z],
+    dir:[m[0]*d[0]+m[1]*d[1]+m[2]*d[2],m[4]*d[0]+m[5]*d[1]+m[6]*d[2],m[8]*d[0]+m[9]*d[1]+m[10]*d[2]]
+  };
 }
 export function cameraRay(x,y,width,height,forward,fov) {
   const right=V.unit(V.cross(forward,[0,1,0])), up=V.cross(right,forward), t=Math.tan(fov/2);
@@ -19,11 +24,23 @@ export function rayBox(origin,dir,center,size) {
     near=Math.max(near,a);far=Math.min(far,b);if(near>far)return null;
   } return near;
 }
-function rayTriangle(o,d,a,b,c) {
-  const e=V.sub(b,a),f=V.sub(c,a),p=V.cross(d,f),det=V.dot(e,p);if(Math.abs(det)<1e-8)return null;
-  const q=V.sub(o,a),u=V.dot(q,p)/det;if(u<0||u>1)return null;
-  const r=V.cross(q,e),v=V.dot(d,r)/det;if(v<0||u+v>1)return null;
-  const t=V.dot(f,r)/det;return t>0?t:null;
+// Möller–Trumbore over the shared interleaved geometry. Avoid making
+// three slices and a string of temporary vectors for every candidate face.
+function rayTriangle(o,d,vertices,i) {
+  const x=vertices[i],y=vertices[i+1],z=vertices[i+2];
+  const ex=vertices[i+10]-x,ey=vertices[i+11]-y,ez=vertices[i+12]-z;
+  const fx=vertices[i+20]-x,fy=vertices[i+21]-y,fz=vertices[i+22]-z;
+  const px=d[1]*fz-d[2]*fy,py=d[2]*fx-d[0]*fz,pz=d[0]*fy-d[1]*fx;
+  const det=ex*px+ey*py+ez*pz;
+  if(Math.abs(det)<1e-8)return null;
+  const qx=o[0]-x,qy=o[1]-y,qz=o[2]-z;
+  const u=(qx*px+qy*py+qz*pz)/det;
+  if(u<0||u>1)return null;
+  const rx=qy*ez-qz*ey,ry=qz*ex-qx*ez,rz=qx*ey-qy*ex;
+  const v=(d[0]*rx+d[1]*ry+d[2]*rz)/det;
+  if(v<0||u+v>1)return null;
+  const t=(fx*rx+fy*ry+fz*rz)/det;
+  return t>0?t:null;
 }
 export class PhysicalControls {
   constructor(controls, {reach = 4.6} = {}) {this.controls=controls;this.reach=reach;this.meshes=[];}
@@ -37,19 +54,29 @@ export class PhysicalControls {
   position(c,poses={}) {return worldPoint(c.position,poses[c.mesh]||IDENTITY);}
   pick(origin,dir,poses={},enabled=()=>true) {
     let best=null,nearest=this.reach;
+    const stationary={origin,dir},rays=new Map();
+    const ray=m=>{
+      if(!m||m===IDENTITY)return stationary;
+      if(!rays.has(m))rays.set(m,localRay(m,origin,dir));
+      return rays.get(m);
+    };
     for(const c of this.controls) {
       if(!enabled(c)||poses[c.mesh]===false)continue;
-      const m=poses[c.mesh]||IDENTITY,o=inversePoint(origin,m),end=inversePoint(V.add(origin,dir),m),d=V.sub(end,o);
+      const {origin:o,dir:d}=ray(poses[c.mesh]);
       const t=rayBox(o,d,c.position,c.size);
       if(t!==null&&t<nearest){nearest=t;best=c;}
     }
     if(!best)return null;
     // Mesh bounds broad phase, triangles narrow phase: a handle on a far wall cannot be clicked through a near door.
     for(const mesh of this.meshes) {
-      if((best.ignoreMeshes||[]).includes(mesh.name)||poses[mesh.name]===false)continue;
-      const m=poses[mesh.name]||IDENTITY,o=inversePoint(origin,m),d=V.sub(inversePoint(V.add(origin,dir),m),o),bound=rayBox(o,d,mesh.center,mesh.size);
+      if(best.ignoreMeshes?.includes(mesh.name)||poses[mesh.name]===false)continue;
+      const {origin:o,dir:d}=ray(poses[mesh.name]);
+      const bound=rayBox(o,d,mesh.center,mesh.size);
       if(bound===null||bound>nearest+.015)continue;
-      for(let i=0;i<mesh.data.length;i+=30){const a=mesh.data.slice(i,i+3),b=mesh.data.slice(i+10,i+13),c=mesh.data.slice(i+20,i+23),t=rayTriangle(o,d,a,b,c);if(t!==null&&t<nearest-.025)return null;}
+      for(let i=0;i<mesh.data.length;i+=30){
+        const t=rayTriangle(o,d,mesh.data,i);
+        if(t!==null&&t<nearest-.025)return null;
+      }
     }
     return best;
   }

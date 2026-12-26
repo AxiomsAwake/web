@@ -3,8 +3,7 @@ import {paintPrint} from './prints.js';
 
 // Local souvenir made from the authored drawing and the finished game's
 // visible score. Nothing here reads system time, player identity or storage.
-export function souvenir(pack,found,summary){
-  const card=pack.finale.postcard;
+export function souvenir(pack,found,summary,card=pack.finale.postcard){
   const sheet=document.createElement('canvas');
   sheet.width=1728;sheet.height=1152;
   sheet.setAttribute('role','img');

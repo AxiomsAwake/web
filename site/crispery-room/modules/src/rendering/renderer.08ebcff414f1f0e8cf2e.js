@@ -1,10 +1,12 @@
+import {SunlitRoom} from './sunlit-room.js';
+import {CompatibleRoom} from './compatible-room.js';
 import {THREE} from '../vendor/three/three.js';
 import {ThreeRoomView} from '../vendor/axioms/webgl/room-view.js';
 import {RoomRenderer as LegacyRoomRenderer} from './legacy-renderer.js';
 import {QUALITY_PROFILES,DEFAULT_QUALITY} from './room-profile.js';
 import {afternoon,relightAfternoon,mapFace,createPrint} from './printed-room.js';
 import {KITCHEN_LIGHTING,packLighting} from './surface-profile.js';
-// Explicit diagnostic control; the ordinary game always selects the shared PBR view.
+// The diagnostic flag follows the same path as a missing WebGL 2 context.
 const legacy = globalThis.CRISPERY_RENDERER_CONTROL === 'legacy' || globalThis.location?.search?.includes('renderer=legacy');
 class PhysicallyLitRoom extends ThreeRoomView {
  constructor(canvas,context,room){
@@ -61,10 +63,12 @@ class PhysicallyLitRoom extends ThreeRoomView {
 }
 export class RoomRenderer {
  constructor(canvas,room){
-  if(legacy){canvas.dataset.rendering='compatibility';return new LegacyRoomRenderer(canvas);}
-  const context=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
+  const context=!legacy&&canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
+  if(context&&room?.daylight)return new SunlitRoom(THREE,canvas,context);
   if(context)return new PhysicallyLitRoom(canvas,context,room);
-  const renderer=new LegacyRoomRenderer(canvas);
-  canvas.dataset.rendering='compatibility';return renderer;
+  canvas.dataset.rendering='compatibility';
+  if(room?.daylight)return new CompatibleRoom(THREE,canvas);
+  canvas.dataset.plain='true';
+  return new LegacyRoomRenderer(canvas);
  }
 }

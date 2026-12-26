@@ -122,12 +122,20 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 .illustrated #hud{top:max(21px,env(safe-area-inset-top));left:2.5%;right:2.5%;align-items:flex-start}
 .illustrated .brand{text-shadow:0 2px 9px #082824;flex-shrink:0;font-size:10px;font-weight:600;letter-spacing:.225em;text-transform:uppercase}
 .illustrated .brand-mark{display:none}
+.illustrated #reset-zoom:not([hidden]){display:block;pointer-events:auto;white-space:nowrap;min-height:32px;font:13px Arial,sans-serif;background:#153933f5;color:var(--cream);border:1px solid var(--edge);border-radius:6px;padding:5px 12px}
+.illustrated #reset-zoom:hover{border-color:var(--gold)}
 .illustrated #room-title{display:block;margin-top:5px;color:#fff3d6;font:400 clamp(21px,2.35vw,34px)/1.05 Georgia,serif;letter-spacing:-.02em;text-transform:none}
-.illustrated .tools{gap:5px;align-items:center}
-.illustrated .tools button,.illustrated .viewbar button,.illustrated #inventory .inventory-item{
-  min-height:42px;font:500 13px/1.2 Arial,sans-serif;padding:9px 16px;border-radius:6px;white-space:nowrap;
-  background:var(--dark);box-shadow:var(--lift);color:var(--cream);border:1px solid var(--edge);backdrop-filter:none;
+.illustrated .tools,.illustrated #view-points,.illustrated #steps{
+  gap:0;align-items:stretch;background:var(--dark);padding:3px;border:1px solid var(--edge);border-radius:9px;box-shadow:var(--lift)
 }
+.illustrated .tools svg{stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor;fill:none;color:#f6c884}
+.illustrated .tools :is([aria-pressed=true],#pack-settings) svg{color:inherit}
+.illustrated .tools button{display:flex;align-items:center;justify-content:center;gap:8px}
+.illustrated .tools button,.illustrated .viewbar button,.illustrated #inventory .inventory-item{
+  min-height:42px;font:500 14px/1.2 Arial,sans-serif;padding:8px 14px;border-radius:6px;white-space:nowrap;
+  background:transparent;box-shadow:none;color:var(--cream);border:1px solid transparent;backdrop-filter:none;
+}
+.illustrated :is(.tools,.viewbar) button:focus-visible{outline:2px solid #ffcd70;outline-offset:-3px;box-shadow:inset 0 0 0 3px #45240d}
 .illustrated .tools button:hover,.illustrated .viewbar button:hover,.illustrated #inventory .inventory-item:hover{border-color:var(--gold);background:#225448}
 .illustrated #playerFeedbackBtn,.illustrated #room-library{display:none}
 .illustrated.test-mode #room-library{display:block}
@@ -135,24 +143,31 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 .illustrated #pack-settings:hover{background:#ffefb0}
 .illustrated #bottom{left:2.5%;right:2.5%;bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px}
 .illustrated .viewbar{gap:9px;margin:0;justify-content:center;flex-wrap:nowrap}
-.illustrated #view-points{min-width:0;overflow-x:auto;scrollbar-width:thin;padding:4px 2px;scroll-snap-type:x proximity}
+.illustrated #view-points{min-width:0;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
 .illustrated #view-points button{scroll-snap-align:center}
-.illustrated #steps{gap:2px}
-.illustrated #steps button{padding:6px 11px;background:#082d28db;border-color:#fdd08c44}
+.illustrated #steps button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:6px 10px}
+.illustrated #steps button:active{color:#143630;background:var(--cream)}
+.illustrated .primary-actions{display:flex;gap:5px}
+.illustrated #walk-mode{display:none;background:var(--dark);border-color:var(--edge);box-shadow:var(--lift)}
+.illustrated #walk-mode[aria-expanded=true]{color:#fcd18f}
 .illustrated #turn-left,.illustrated #turn-right{font-size:19px}
-.illustrated #pack-use{background:var(--gold);color:#163831;border-color:transparent;font-weight:bold;padding-inline:23px}
+.illustrated #pack-use{box-shadow:var(--lift),inset 0 -3px #9b582b55;background:var(--gold);color:#163831;border-color:transparent;font-weight:bold;padding-inline:23px}
 .illustrated #pack-use:hover{background:#ffde9e}
 .illustrated .inventory-wrap{border-top:none;gap:15px;padding:0;align-self:center;max-width:100%}
 .illustrated .inventory-label{min-width:0;font:bold 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:#fff3d5;text-shadow:0 1px 3px #112722}
 .illustrated #pack-selected{font-weight:400;font-size:11px;color:#fff0d0;line-height:1.3;text-transform:none}
 .illustrated:not(.has-items) .inventory-wrap{display:none}
 .illustrated #inventory{flex:0 1 auto}
-.illustrated #inventory .inventory-item{width:auto;min-width:78px;height:auto;padding:9px 16px;background:#153933ed}
+.illustrated #inventory .inventory-item{width:auto;min-width:78px;height:auto;padding:9px 16px;background:#153933ed;border-color:var(--edge)}
 .illustrated #inventory .inventory-item.selected{background:var(--gold);border-color:#ffdf97;color:#14322d;box-shadow:inset 0 -3px #cb742e}
 .illustrated .footerline{font:600 10px/1.3 Arial,sans-serif;letter-spacing:.115em;text-transform:uppercase;color:#f4e2bf;margin-top:0;text-shadow:0 1px 3px #072622}
 .illustrated #save-label{max-width:64%;text-align:right}
-.illustrated #control-readout{top:88px;background:#12352fef;border:1px solid #ffd88a55;line-height:1.4;font-size:13px}
-.illustrated #control-readout:has(~ #instruments:not(:empty)){top:131px}
+.illustrated .readings{display:flex;align-items:center;flex-direction:column;gap:6px;position:fixed;top:84px;width:100%;pointer-events:none}
+.illustrated #control-readout,.illustrated #instruments{position:static;transform:none;box-shadow:var(--lift);background:#12352ff2;border:1px solid #ffd88a55;line-height:1.4;font-size:14px}
+.illustrated #instruments:not(:empty){display:flex;align-items:center;padding:7px 0;font-weight:600}
+.illustrated #instruments span{padding:0 18px}
+.illustrated #instruments span+span{border-left:1px solid #f1c58766}
+.illustrated #instruments small{color:var(--cream);font-size:13px;font-weight:400;padding-right:4px}
 .illustrated #toast{bottom:129px;color:#ffedcd;border:1px solid #ffd58d55;background:#123530f2;max-width:min(600px,92%);padding:12px 20px;box-shadow:var(--lift);border-radius:8px;font:16px/1.48 Georgia,serif}
 .illustrated.has-items #toast{bottom:181px}
 .illustrated #pack-dialog,.illustrated #library-dialog,.at-cover #library-dialog{
@@ -161,7 +176,7 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 }
 .illustrated #pack-dialog::backdrop,.illustrated #library-dialog::backdrop,.at-cover #library-dialog::backdrop{background:#041f1dc4}
 .illustrated #pack-dialog .panel-top{align-items:flex-start;position:sticky;top:-23px;background:#113730;z-index:1}
-.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page) .panel-top{background:#ffedc7;top:-27px}
+.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page,.notebook) .panel-top{background:#ffedc7;top:-27px}
 .illustrated h2,.at-cover #library-dialog h2{font:400 32px/1.12 Georgia,serif;letter-spacing:-.03em;margin:3px 0 16px}
 .illustrated h3{font:400 23px/1.3 Georgia,serif;margin-bottom:7px}
 .illustrated dialog p,.at-cover #library-dialog p{font:15px/1.55 Arial,sans-serif}
@@ -171,12 +186,12 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 .illustrated #pack-dialog .graphics-quality{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:15px;border-top:1px solid #ffda9838;padding-top:13px}
 .illustrated .graphics-quality [role=status]{flex-basis:100%;font-size:12px;color:#ffd18f}
 .illustrated #pack-dialog select{max-width:none;background:#214f45;padding:10px 13px;border-color:#ffe1a780}
-.illustrated #pack-dialog.paper-page,.illustrated #pack-dialog.ending-page,.illustrated #pack-dialog.hint-page{
+.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page,.notebook){
   background:linear-gradient(130deg,#fff2cf,#f9e1b4);border:6px double #bc8a48;color:#1c3d36;width:min(565px,94vw);padding:27px 34px;
 }
 .illustrated #pack-dialog.paper-page:has(.postcards){width:min(790px,94vw)}
-.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page) p{font:400 18px/1.59 Georgia,serif}
-.illustrated :is(.paper-page,.ending-page,.hint-page) #dialog-close{color:#19483f}
+.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page,.notebook) p{font:400 18px/1.59 Georgia,serif}
+.illustrated :is(.paper-page,.ending-page,.hint-page,.notebook) #dialog-close{color:#19483f}
 .illustrated #pack-dialog .page-mark{font:700 11px/1.5 Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.12em;color:#925025;border-top:1px solid #ab713666;padding-top:16px;margin-bottom:0}
 .illustrated #pack-dialog p.bonus{font-style:italic;color:#953e23}
 .clue-art{display:block;width:min(160px,48vw);max-width:100%;height:auto;margin:10px auto}
@@ -189,6 +204,7 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 .postcards .clue-art{width:31.5%;border:6px solid #fffcef;box-shadow:0 3px 7px #63391b46;transform:rotate(-3deg)}
 .postcards .clue-art:nth-child(2){transform:rotate(2deg)}
 #pack-dialog details{font-size:13px}
+#pack-dialog .note-copy~details{margin:13px 0;font-size:16px}
 #pack-dialog summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #pack-dialog.notebook .panel-action{display:flex;align-items:center;gap:15px;font:18px Georgia,serif}
 #pack-dialog.notebook .panel-action .clue-art{order:-1;margin:0;width:65px}
@@ -202,7 +218,9 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 #pack-dialog.lock-page button.panel-action{text-align:center}
 .illustrated #pack-dialog.lock-page button.panel-action{background:var(--gold);color:#103c34;font-weight:700}
 @media(max-width:1040px){
-  .illustrated #steps :is(#walk-forward,#walk-back){display:none}
+  .illustrated #steps,.illustrated.walking #view-points{display:none}
+  .illustrated #walk-mode{display:block}
+  .illustrated.walking #steps{display:flex}
   .illustrated .viewbar button{padding-inline:11px}
 }
 @media(max-width:780px){
@@ -212,48 +230,66 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
   .illustrated .brand>div{display:flex;gap:13px;align-items:center}
   .illustrated #room-title{font-size:22px;margin:0;order:-1}
   .illustrated #pack-title{font-size:8px;letter-spacing:1.7px}
-  .illustrated #hud .tools{flex-wrap:nowrap;justify-content:flex-start;gap:4px;max-width:100%;overflow-x:auto}
+  .illustrated .brand:has(#reset-zoom:not([hidden])) #pack-title{display:none}
+  .illustrated #hud .tools{flex-wrap:nowrap;justify-content:flex-start;gap:0;max-width:100%;overflow-x:auto}
+  .illustrated:not(.test-mode) #hud .tools{width:min(100%,490px)}
+  .illustrated #hud .tools button{flex:1;flex-direction:column;padding:3px;gap:2px}
+  .illustrated #hud .tools svg{width:17px;height:17px}
   .illustrated .tools button,.illustrated .viewbar button,.illustrated #inventory .inventory-item{font-size:12px;min-height:41px;padding-inline:clamp(7px,2.6vw,14px)}
   .illustrated #bottom{gap:7px;left:2%;right:2%;bottom:max(10px,env(safe-area-inset-bottom))}
   .illustrated .viewbar{gap:5px;flex-wrap:nowrap}
-  .illustrated #steps{display:none}
-  .illustrated #view-points{gap:4px}
   .illustrated #pack-use{min-width:56px;padding-inline:10px}
-  .illustrated #control-readout,.illustrated #instruments{top:101px;font-size:12px;max-width:94vw;padding:7px 13px;width:max-content}
-  .illustrated #control-readout:has(~ #instruments:not(:empty)){top:153px}
+  .illustrated .readings{top:calc(max(12px,env(safe-area-inset-top)) + 91px)}
+  .illustrated:has(#reset-zoom:not([hidden])) .readings{top:calc(max(12px,env(safe-area-inset-top)) + 100px)}
+  .illustrated #control-readout,.illustrated #instruments{font-size:13px;max-width:94vw}
+  .illustrated #instruments small{display:block;font-size:11px;padding:0}
+  .illustrated #instruments span{padding-inline:clamp(6px,2.8vw,15px)}
+  .illustrated #control-readout{padding:5px 12px}
   .illustrated #toast{bottom:100px;font-size:15px;padding:10px 16px}
   .illustrated.has-items #toast{bottom:150px}
   .illustrated .inventory-wrap{gap:4px}
   .illustrated .inventory-label{min-width:36px;font-size:10px}
   .illustrated #pack-selected{display:none}
   .illustrated .footerline{font-size:8px;letter-spacing:.09em}
-  .illustrated #pack-dialog,.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page),.illustrated #library-dialog,.at-cover #library-dialog{padding:19px 21px;max-width:95vw}
-  .illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page) p{font-size:17px}
+  .illustrated #pack-dialog,.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page,.notebook),.illustrated #library-dialog,.at-cover #library-dialog{padding:19px 21px;max-width:95vw}
+  .illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page,.notebook) p{font-size:17px}
   .illustrated h2{font-size:27px}
-  .illustrated #pack-dialog .panel-top,.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page) .panel-top{top:-19px}
+  .illustrated #pack-dialog .panel-top,.illustrated #pack-dialog:is(.paper-page,.ending-page,.hint-page,.notebook) .panel-top{top:-19px}
   .illustrated #dialog-close{font-size:28px}
   .postcards .clue-art{border-width:3px}
   #pack-dialog.notebook .panel-action{font-size:16px}
 }
 @media(max-height:565px) and (orientation:landscape){
   .illustrated #hud{left:2%;right:2%;top:8px;flex-direction:row;gap:8px}
-  .illustrated #pack-title,.illustrated .footerline:not(:has(.problem)),.illustrated #steps{display:none}
+  .illustrated #pack-title,.illustrated .footerline:not(:has(.problem)){display:none}
   .illustrated #room-title{font-size:20px}
   .illustrated #bottom{bottom:max(6px,env(safe-area-inset-bottom));gap:3px}
   .illustrated .viewbar button,.illustrated .tools button,.illustrated #inventory .inventory-item{min-height:34px;padding:6px 10px;font-size:12px}
-  .illustrated #toast,.illustrated.has-items #toast{bottom:auto;left:2%;top:57px;transform:none;padding:7px 12px;font-size:13px;max-width:33vw}
-  .illustrated #control-readout,.illustrated #instruments{top:56px;max-width:60vw;font-size:11px;padding:5px 8px}
-  .illustrated #control-readout:has(~ #instruments:not(:empty)){top:88px}
+  .illustrated #toast,.illustrated.has-items #toast{bottom:auto;left:2%;top:57px;transform:none;padding:7px 12px;font-size:13px;max-width:32vw}
+  .illustrated #hud .tools svg{display:none}
+  .illustrated #hud .tools button{min-height:34px;padding:4px 8px}
+  .illustrated .readings,.illustrated:has(#reset-zoom:not([hidden])) .readings{top:57px;gap:3px}
+  .illustrated:has(#toast.show) .readings{right:2%;width:62%}
+  .illustrated #control-readout,.illustrated #instruments{max-width:60vw;font-size:12px}
+  .illustrated #control-readout,.illustrated #instruments:not(:empty){padding:4px 7px}
+  .illustrated #instruments small{font-size:11px}
+  .illustrated #instruments span{padding-inline:7px}
   .illustrated #inventory{padding:0}
   .illustrated .inventory-label{display:none}
 }
 @media(prefers-reduced-motion:reduce){.illustrated *,.at-cover *{animation:none!important;transition:none!important}}
 /* A notebook grows with what the player has read, used, and visited. */
-.checklist{padding:0;margin:10px 0 24px;list-style:none;display:grid;gap:7px}
-.checklist li{font-size:14px;display:flex;align-items:center;gap:10px}
-.checklist li:before{content:"";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid var(--edge);color:#ffd787;border-radius:3px}
-.checklist .done{color:#bdd3bb;text-decoration:line-through}
-.checklist .done:before{content:"✓";color:#ffe9b7;background:#275f4d;text-decoration:none}
+.illustrated #pack-dialog.notebook{width:min(770px,94vw);scrollbar-gutter:stable}
+.illustrated #pack-dialog.notebook #dialog-body{display:grid;gap:14px 22px;grid-template-columns:repeat(auto-fit,minmax(min(284px,100%),1fr))}
+.illustrated #pack-dialog.notebook .panel-action{margin:0;background:#fff4d670;color:#123930;padding:9px 10px;border:1px solid #b2865563;border-radius:4px}
+.illustrated #pack-dialog.notebook .panel-action:is(:hover,:focus-visible){outline:2px solid #965127;outline-offset:0;background:#fff4d6}
+.illustrated #pack-dialog.notebook .panel-action span{color:#994627}
+.illustrated #pack-dialog.notebook .clue-art{box-shadow:0 2px 4px #44220845}
+.checklist{padding:0;margin:12px 9px 7px;list-style:none;display:grid;gap:8px}
+.checklist li{font:15px/1.3 Georgia,serif;display:flex;align-items:center;gap:10px}
+.checklist li:before{content:"";display:inline-grid;flex-shrink:0;place-items:center;width:16px;height:16px;border:1px solid #996a3b;color:#fff;border-radius:3px}
+.checklist .done{color:#416256;text-decoration:line-through}
+.checklist .done:before{content:"✓";font:bold 13px Arial,sans-serif;color:#fff6d4;background:#275f4d;border-color:#275f4d;text-decoration:none}
 .house-plan{display:grid;gap:15px;grid-auto-columns:1fr;max-width:100%;background:#fff1ce;padding:16px;border:4px double #ae773e;border-radius:3px}
 .house-plan span{position:relative;display:grid;place-items:center;padding:12px 3px;min-height:55px;font:15px Georgia,serif;text-align:center;background:#f1dab4;color:#694b34;border:1px solid #b17c45}
 .house-plan .here{background:#994627;color:#fff4cf;border-color:#783e24}
@@ -265,7 +301,6 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
 .illustrated #inventory button.inventory-item{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 13px}
 .illustrated #inventory canvas{width:30px;height:30px;flex-shrink:0}
 .illustrated #inventory button.selected canvas{background:#1e4541;border-radius:50%}
-.illustrated #pack-dialog.notebook{scrollbar-gutter:stable}
 @media(max-width:780px){
  .illustrated #inventory canvas{width:25px;height:25px}
  .illustrated #inventory button.inventory-item{padding:6px 9px;gap:4px}
@@ -275,19 +310,22 @@ body:not([data-ready])::after{content:"Opening the house…";position:fixed;top:
  .house-plan .south:after{height:11px}
  .pack-player .object-label{font-size:11px;max-width:88px;padding:4px 5px}
 }
-@media(max-width:620px) and (min-height:610px){
- .illustrated #view-points{flex-wrap:wrap;overflow:visible;justify-content:center;gap:3px}
- .illustrated .viewbar{gap:3px;align-items:stretch}
- .illustrated #view-points button{padding-inline:clamp(7px,2.4vw,13px);min-height:38px}
- .illustrated #view-points:has(> :nth-child(5)) button{flex:1 0 auto;min-width:21%}
- .illustrated #pack-use{margin:4px 0}
+@media(max-width:620px) and (min-height:560px) and (orientation:portrait){
+ .illustrated #view-points{flex-wrap:wrap;overflow:visible;justify-content:center}
+ .illustrated .viewbar{gap:6px;align-items:stretch}
+ .illustrated #view-points button{padding-inline:clamp(6px,2.1vw,13px);min-height:39px;flex:1 0 auto}
+ .illustrated #view-points:has(> :nth-child(5)) button{min-width:21%}
+ .illustrated .primary-actions{flex-direction:column;gap:4px}
+ .illustrated .primary-actions button{flex:1;min-height:40px}
+ .illustrated #steps{display:none;flex-wrap:wrap;flex:1;align-content:stretch}
+ .illustrated #steps button{flex:1;padding:5px;min-width:39px}
  .illustrated:has(#view-points>:nth-child(5)) #toast{bottom:140px}
  .illustrated.has-items:has(#view-points>:nth-child(5)) #toast{bottom:190px}
 }
-@media(max-width:375px) and (min-height:610px){
+@media(max-width:375px) and (min-height:560px) and (orientation:portrait){
  .illustrated #view-points button{padding-inline:6px}
  .illustrated #pack-title{font-size:7px}
- .illustrated #hud .tools button{padding-inline:7px}
+ .illustrated #hud .tools button{font-size:11px}
 }
 @media(max-height:565px) and (orientation:landscape){
  .illustrated #inventory button.inventory-item{padding:4px 9px}

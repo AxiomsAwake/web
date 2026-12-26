@@ -237,10 +237,18 @@ function borderBranch(p,x,y,size,rotate) {
   });
 }
 
+// Match object-fit:cover, including the shorter illustration on a phone.
+// Keep the original upper bound even on a very large or high-DPI display.
+export function coverSize(width,height,density){
+  const artHeight=height*(width<=height ? .56 : 1);
+  const pixels=Math.max(width,artHeight/.68)*Math.max(1.2,Math.min(2,density));
+  const w=Math.max(1024,Math.min(2048,Math.ceil(pixels)));
+  return [w,Math.floor(w*.68)];
+}
 export function drawCover(canvas) {
-  canvas.width=2048;canvas.height=1392;
+  [canvas.width,canvas.height]=coverSize(innerWidth,innerHeight,devicePixelRatio||1);
   const context=canvas.getContext('2d',{willReadFrequently:true});
-  context.scale(2.048,2.048);
+  context.scale(canvas.width/1000,canvas.height/680);
   const p=paper(context);
   landscape(p,'cover');
   p.path('M1000 0 H0 V680 H174 Q330 475 281 215 Q249 58 541 0Z','#0c3532');

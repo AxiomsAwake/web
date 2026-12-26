@@ -50,6 +50,50 @@ export function motionQuality(appearance, apply, initial = DEFAULT_QUALITY) {
   return {choose,frame};
 }
 
+// At a persistently low frame rate, cap the illustrated viewport while
+// moving. The HUD and text stay at CSS resolution. Refine only once after a
+// quiet interval, on the ordinary frame loop, never across a room change.
+export function readingFrame(renderer,redraw,delay=750) {
+  let wasDrawing=false,slow=0,fast=0,limited=false,refineAt=null;
+  function limit(next){
+    if(limited!==next)renderer.setMotionBudget?.(next);
+    limited=next;
+  }
+  function reset(){
+    refineAt=null;wasDrawing=false;slow=fast=0;limit(false);
+  }
+  function sample(auto,delta,drawing,now,covered){
+    const smallEconomy=renderer.quality==='economy'&&renderer.smallDisplay;
+    if(!auto||(renderer.quality!=='compact'&&!smallEconomy)){
+      if(wasDrawing||limited||refineAt!==null)reset();
+      return;
+    }
+    if(drawing){
+      if(wasDrawing&&!smallEconomy){
+        slow=delta>84?slow+1:0;fast=delta<43?fast+1:0;
+        if(slow>=2)limit(true);
+        if(fast>=8)limit(false);
+      }
+      refineAt=null;
+    }else if(wasDrawing){
+      refineAt=now+(renderer.smallDisplay?Math.min(500,delay):delay);
+    }else if(refineAt!==null&&!covered&&now>=refineAt){
+      refineAt=null;
+      if(!renderer.gl?.isContextLost()){
+        const current=renderer.quality;
+        renderer.setQuality('economy');
+        try{
+          if(renderer.readingPass)renderer.readingPass(redraw);
+          else redraw();
+        }finally{renderer.setQuality(current);}
+      }
+    }
+    wasDrawing=drawing;
+    return covered?null:refineAt;
+  }
+  return {sample,reset};
+}
+
 export function graphicsSettings(renderer, invalidate) {
   const key = 'escape-room:graphics-quality';
   const label = document.createElement('label');
@@ -68,6 +112,8 @@ export function graphicsSettings(renderer, invalidate) {
   } catch {}
   let initial;
   try {initial = sessionStorage.getItem(key+':auto');} catch {}
+  const illustrated=typeof renderer.setMotionBudget==='function';
+  if(illustrated&&!initial&&(navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4))initial='economy';
   const quality = motionQuality(globalThis.AxiomsAppearanceProfile, id => {
     renderer.setQuality(id);
     renderer.canvas.dataset.quality = id;
@@ -77,21 +123,10 @@ export function graphicsSettings(renderer, invalidate) {
     }
   }, initial);
   quality.choose(value);
-  // Auto can use a low pixel budget while turning a dial or a drawer. Once
-  // the camera rests, redraw the illustrated clues once at reading resolution.
-  let lastDraw=false,refine=0;
-  renderer.sampleMotion=(delta,drawing)=>{
+  const reader=readingFrame(renderer,invalidate,illustrated?750:1500);
+  renderer.sampleMotion=(delta,drawing,covered=false)=>{
     quality.frame(delta,drawing);
-    if(drawing&&refine){clearTimeout(refine);refine=0;}
-    if(lastDraw==='compact'&&!drawing&&value==='auto'&&renderer.quality==='compact'){
-      refine=setTimeout(()=>{
-        refine=0;
-        if(document.hidden||value!=='auto'||renderer.quality!=='compact'||renderer.gl?.isContextLost())return;
-        renderer.setQuality('economy');
-        try{invalidate();}finally{renderer.setQuality('compact');}
-      },document.body.classList.contains('illustrated')?750:1500);
-    }
-    lastDraw=drawing&&renderer.quality;
+    return reader.sample(value==='auto',delta,drawing,performance.now(),covered||document.hidden);
   };
   select.value = value;
   label.append(select);
@@ -99,11 +134,12 @@ export function graphicsSettings(renderer, invalidate) {
     const status=document.createElement('span');
     status.setAttribute('role','status');
     status.textContent='Compatibility graphics';
-    status.title='The original WebGL renderer is active. Clue illustrations are available in the notebook.';
+    status.title=illustrated?'WebGL 1 is active. The same illustrated clues are available in the room and notebook.':'The original WebGL renderer is active.';
     label.append(status);
   }
   document.querySelector('#hud nav').append(label);
   select.onchange = () => {
+    reader.reset();
     value=select.value;
     quality.choose(value);
     try { localStorage.setItem(key,select.value); } catch {}

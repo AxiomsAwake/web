@@ -4,17 +4,27 @@ import {button} from './panels.js';
 
 // Fit a useful horizontal field on narrow phones. The renderer, ray picking
 // and guide placement all use this same field of view.
-export function fieldOfView(width,height){
-  const framing=Math.min(2.26,Math.max(1,.95*height/width));
-  return 2*Math.atan(Math.tan(33*Math.PI/180)*framing);
+export function fieldOfView(width,height,illustrated=false,zoom=1){
+  // In short landscape views the bag and the view strip occupy much
+  // more of the picture. Leave the handles at the bottom in reach.
+  const allowance=illustrated&&width>height?Math.min(1.25,1+(450-height)/480):1;
+  const framing=Math.min(2.26,Math.max(1,allowance,.95*height/width));
+  return 2*Math.atan(Math.tan(33*Math.PI/180)*framing/zoom);
 }
 
 export function viewButtons(room,move){
   const strip=document.getElementById('view-points'),home=document.getElementById('home-view');
   strip.replaceChildren(home);strip.scrollLeft=0;
   const views=[{title:'Overview',eye:room.spawn,target:room.target},...(room.views||[]).filter(v=>walkable(room,v.eye))];
+  let current;
   function active(index){
+    if(current===index)return;
+    current=index;
     for(const [i,b] of [...strip.children].entries())b.setAttribute('aria-pressed',String(index===i));
+  }
+  function recall(eye,forward){
+    active(views.findIndex(v=>v.eye.every((n,i)=>Math.abs(eye[i]-n)<1e-5)&&
+      V.dot(forward,V.unit(V.sub(v.target,v.eye)))>.999999));
   }
   function visit(index){
     const v=views[index];
@@ -35,7 +45,7 @@ export function viewButtons(room,move){
     if(!from)return false;
     move(from.eye,point);active(-1);return true;
   }
-  return {visit,active,face};
+  return {visit,active,face,recall,help:()=>views[current]?.help};
 }
 
 export function focusNext(elements,reverse=false){
@@ -58,7 +68,7 @@ export function guideLayer({pick,activate,describe,readout}){
   function clear(){buttons.clear();captions.clear();root.replaceChildren();}
   function update(controls,project,choices=null){
     const seen=new Set(),used=new Set();
-    const compatibility=fallback.dataset.rendering==='compatibility';
+    const compatibility=fallback.dataset.plain==='true';
     for(const c of controls){
       const title=c.caption||(compatibility&&c.kind==='portal'?c.label:'');
       if(!title&&!active)continue;

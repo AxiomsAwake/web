@@ -1,6 +1,5 @@
-import {M,IDENTITY} from '../vendor/axioms/room-geometry/math.js';
-import {renderSize} from '../vendor/axioms/room-geometry/quality.js';
-import {DEFAULT_QUALITY,QUALITY_PROFILES} from './room-profile.js';
+import {IDENTITY} from '../vendor/axioms/room-geometry/math.js';
+import {WebGLCamera} from './webgl1-camera.js';
 const VS=`attribute vec3 aPos,aNormal,aColor;attribute float aKind;uniform mat4 uMatrix,uModel;uniform float uTime;varying vec3 vPos,vNormal,vColor;varying float vKind;
 void main(){vec3 p=aPos;if(aKind>4.5&&aKind<5.5){p.x+=sin(uTime*1.4+p.y*9.)*.028;p.y+=sin(uTime*1.1+p.z*6.)*.028;}vPos=(uModel*vec4(p,1.)).xyz;vNormal=mat3(uModel)*aNormal;vColor=aColor;vKind=aKind;gl_Position=uMatrix*vec4(vPos,1.);}`;
 const FS=`precision highp float;
@@ -31,27 +30,22 @@ void main(){
  c=max(vec3(0.),c*light*ao+grain);c=mix(c,vec3(.21,.23,.21),1.-exp(-length(vPos-uEye)*.006));c=pow(c/(c+vec3(.63)),vec3(1./2.2));
  gl_FragColor=vec4(c,(vKind>4.5&&vKind<5.5)?.3:1.);
 }`;
-export class RoomRenderer {
+export class RoomRenderer extends WebGLCamera {
   constructor(canvas) {
-    this.canvas=canvas;this.quality=DEFAULT_QUALITY;this.bounds=[-2.4,2.4,-2.45,2.45];this.kitchen=true;this.gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'});
-    if(!this.gl) throw new Error('This browser could not create a WebGL context. Enable hardware acceleration or try a WebGL-capable browser.');
-    const g=this.gl;this.maxDimension=Math.min(...g.getParameter(g.MAX_VIEWPORT_DIMS),g.getParameter(g.MAX_RENDERBUFFER_SIZE));const shader=(type,source)=>{let s=g.createShader(type);g.shaderSource(s,source);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));return s;};
+    super({canvas});
+    const g=this.gl;const shader=(type,source)=>{let s=g.createShader(type);g.shaderSource(s,source);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));return s;};
     this.program=g.createProgram();g.attachShader(this.program,shader(g.VERTEX_SHADER,VS));g.attachShader(this.program,shader(g.FRAGMENT_SHADER,FS));g.linkProgram(this.program);if(!g.getProgramParameter(this.program,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(this.program));g.useProgram(this.program);
     this.buffer=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,this.buffer);
     for(const [name,size,offset] of [['aPos',3,0],['aNormal',3,12],['aColor',3,24],['aKind',1,36]]) {let p=g.getAttribLocation(this.program,name);g.enableVertexAttribArray(p);g.vertexAttribPointer(p,size,g.FLOAT,false,40,offset);}
     this.uniforms={};for(const n of ['uMatrix','uModel','uEye','uPowered','uShell','uTime','uBounds','uKitchen'])this.uniforms[n]=g.getUniformLocation(this.program,n);
     g.enable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.disable(g.CULL_FACE);g.clearColor(.14,.15,.16,1);this.ranges=[];
   }
-  setQuality(profile) {if(!QUALITY_PROFILES[profile])throw Error('Unknown render quality.');this.quality=profile;}
-  setRoom(bounds) {this.bounds=[...bounds];this.kitchen=false;}
-  redraw() {if(this.lastFrame)this.render(...this.lastFrame);}
   dispose() {this.gl.deleteBuffer(this.buffer);this.gl.deleteProgram(this.program);this.ranges=[];}
   upload(meshes) {const list=[],ranges=[];let start=0;for(const m of meshes){list.push(new Float32Array(m.data));ranges.push({name:m.name,layer:m.layer,start,count:m.data.length/10});start+=m.data.length/10;}const all=new Float32Array(start*10);let p=0;for(const a of list){all.set(a,p);p+=a.length;}this.gl.bindBuffer(this.gl.ARRAY_BUFFER,this.buffer);this.gl.bufferData(this.gl.ARRAY_BUFFER,all,this.gl.STATIC_DRAW);this.ranges=ranges;this.triangles=start/3;}
   render(eye,target,fov,shell,cutaway,powered,poses={},time=0) {
     this.lastFrame=[eye,target,fov,shell,cutaway,powered,poses,time];
-    const g=this.gl,c=this.canvas,size=renderSize(c.clientWidth,c.clientHeight,globalThis.devicePixelRatio||1,QUALITY_PROFILES[this.quality],this.maxDimension),w=size.width,h=size.height;
-    if(c.width!==w||c.height!==h){c.width=w;c.height=h;g.viewport(0,0,w,h);}
-    this.matrix=M.multiply(M.perspective(fov,w/h),M.look(eye,target));
+    const g=this.gl;
+    this.frame(eye,target,fov);
     g.uniform4fv(this.uniforms.uBounds,this.bounds);g.uniform1f(this.uniforms.uKitchen,this.kitchen?1:0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniformMatrix4fv(this.uniforms.uMatrix,false,this.matrix);g.uniform3fv(this.uniforms.uEye,eye);g.uniform1f(this.uniforms.uPowered,powered?1:0);g.uniform1f(this.uniforms.uShell,shell?1:0);g.uniform1f(this.uniforms.uTime,time);
     for(const r of this.ranges) {
       if(shell&&['puzzle','effect'].includes(r.layer))continue;
@@ -61,5 +55,4 @@ export class RoomRenderer {
       g.depthMask(r.layer!=='effect');g.drawArrays(g.TRIANGLES,r.start,r.count);
     }g.depthMask(true);
   }
-  project(p) {const q=M.project(this.matrix,p);return {x:(q[0]/q[3]*.5+.5)*this.canvas.clientWidth,y:(.5-q[1]/q[3]*.5)*this.canvas.clientHeight,visible:q[3]>0&&Math.abs(q[0]/q[3])<.97&&Math.abs(q[1]/q[3])<.93};}
 }

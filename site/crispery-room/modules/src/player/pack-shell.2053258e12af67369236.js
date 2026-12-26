@@ -9,6 +9,7 @@ export function packShell(testing,illustrated) {
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">C<span>R</span></span>
         <div><span id="pack-title"></span><small id="room-title"></small></div>
+        ${illustrated?'<button id="reset-zoom" aria-label="Reset zoom" hidden></button>':''}
       </div>
       <nav class="tools" aria-label="Game tools">
         <button id="house-map"></button>
@@ -21,9 +22,11 @@ export function packShell(testing,illustrated) {
     </header>
     ${testing?'<div id="test-mode-banner">TEST SANDBOX · STORY SAVE UNTOUCHED</div>':''}
     <div id="guide-layer"></div>
-    <div id="control-readout" aria-live="polite"></div>
     <div id="toast" role="status"></div>
+    ${illustrated?'<div class="readings">':''}
     <div id="instruments"></div>
+    <div id="control-readout" aria-live="polite"></div>
+    ${illustrated?'</div>':''}
     <div class="reticle" aria-hidden="true"></div>
     <section id="bottom" aria-label="Exploration">
       <div class="viewbar">
@@ -36,7 +39,9 @@ export function packShell(testing,illustrated) {
         <div id="view-points" role="group" aria-label="Room views">
           <button id="home-view" aria-label="View Overview">${illustrated?'Overview':'Room view'}</button>
         </div>
+        ${illustrated?'<div class="primary-actions"><button id="walk-mode" title="Switch between walking and close-ups" aria-expanded="false" aria-controls="steps">Walk</button>':''}
         <button id="pack-use" title="Use the object at the centre (E)">Use</button>
+        ${illustrated?'</div>':''}
       </div>
       <div class="inventory-wrap">
         <div class="inventory-label">${illustrated?'Bag':'INVENTORY'}<small id="pack-selected">Choose an item to use</small></div>

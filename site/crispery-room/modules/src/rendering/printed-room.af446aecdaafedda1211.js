@@ -103,11 +103,13 @@ function floorContact(ctx,room,node){
   ctx.restore();
 }
 
-export function createPrint(T,name,room) {
-  const large=['villa','garden','orchard','coast','runner','parquet','tiles','carpet','teal','peach','green','lime'].includes(name);
-  const canvas=large?paintPrint(name,1024,680):paintPrint(name);
+export function createPrint(T,name,room,limit=Infinity) {
+  const large=['fresco','brick','plaster-brick','terracotta','foyer','herringbone','silk','west-bay','east-bay','botanical','villa','garden','orchard','coast','runner','parquet','tiles','carpet','teal','peach','green','lime'].includes(name);
+  const [w,h]=name==='height-chart'?[128,1024]:name==='horizon'?[3072,924]:name.endsWith('-bay')?[1536,1024]:large?[1024,680]:[512,344];
+  const scale=Math.min(1,limit/w);
+  const canvas=paintPrint(name,Math.round(w*scale),Math.round(h*scale));
   const ctx=canvas.getContext('2d');
-  if(['tiles','parquet','runner','carpet'].includes(name)){
+  if(['terracotta','foyer','tiles','parquet','runner','carpet','silk','herringbone'].includes(name)){
     floorContact(ctx,room,room.nodes.find(n=>n.print===name));
   }
   if(['teal','lime','green','peach'].includes(name)){
