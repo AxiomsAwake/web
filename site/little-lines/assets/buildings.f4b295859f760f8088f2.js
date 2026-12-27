@@ -1,0 +1,1 @@
+(function(e){const o=e.AxiomsBuildings.configure({colors:{white:15920869,black:3423299,grey:11382961,gray:11382961,beige:14602417,brown:10845540,red:12283224,blue:8560558,green:10400673,yellow:14996124,orange:14459e3,silver:11977671,tan:13808780}});e.LittleLinesBuildings=o})(globalThis);

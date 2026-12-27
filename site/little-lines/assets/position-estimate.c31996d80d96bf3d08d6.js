@@ -1,0 +1,1 @@
+(function(e){const o=e.AxiomsRouteEstimate.configure({display:{minAgeSeconds:2,maxAgeSeconds:1200},offRoute:{maxDistanceMeters:30},uncertainty:{minimumMeters:20,scheduleMetersPerSecond:1.5,modelMetersPerSecond:3},speed:{averageMps:5,maximumMps:25,minimumTrafficFactor:.1,maximumTrafficFactor:1,defaultTrafficFactor:1}});e.LittleLinesPositionEstimate=o})(globalThis);
