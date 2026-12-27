@@ -2,3 +2,6 @@ Little Lines compiled browser application. No project license change is implied.
 Renderer: Three.js 0.170.0, loaded from a pinned HTTPS CDN with integrity verification.
 Three.js license: MIT; https://github.com/mrdoob/three.js/blob/r170/LICENSE
 Map attribution is retained in the application.
+Helsinki Railway Square map, 2026-12-27. Map data © OpenStreetMap contributors. https://www.openstreetmap.org/copyright
+The clipped map database is available under the Open Database License 1.0. https://opendatacommons.org/licenses/odbl/1-0/
+For a complete machine-readable copy open Real location, then Helsinki · Railway Square and Download map data.

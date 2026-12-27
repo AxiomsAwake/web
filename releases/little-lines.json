@@ -1,17 +1,17 @@
 {
   "active": true,
-  "artifact_digest": "sha256:59b58ac18611e4b9d377543bade4d1bbeb9f72da22a854a484323730d03b99c4",
-  "digest": "57a628541cbbd56a9fe8c046eaba2bd012cca0e4e00cd28fe044b4ae9895a3eb",
+  "artifact_digest": "sha256:8af3b4c438ee3b0193221dc7bde0f27ce0867fd252946649116c49b320ce5821",
+  "digest": "3622ebe694154077fdb02cfd084080fdfde2e3b0e7d70ebc84bc71da505e9a58",
   "files": [
     {
-      "bytes": 293,
+      "bytes": 648,
       "path": "NOTICE.txt",
-      "sha256": "920d47da777f6bf775357dbda234fb8f2dc80c93d4e1537374c4e28a8b3d2181"
+      "sha256": "4909d7366fd425fd0bcba5009ca0fd5ee7fe20c0c878737b77adeac232fa880c"
     },
     {
-      "bytes": 267043,
-      "path": "assets/application.4ca18820105a75d1e268.js",
-      "sha256": "4ca18820105a75d1e26817611ae53904935def9026a351b496dbd5ea027f32aa"
+      "bytes": 333298,
+      "path": "assets/application.742f27fcd6aa4e28057f.js",
+      "sha256": "742f27fcd6aa4e28057f29d4ffd178ea99d9ba483575b24cf3e6624a7f599b43"
     },
     {
       "bytes": 440,
@@ -54,9 +54,9 @@
       "sha256": "679e5655139a0ed720cb4cc64697e67c9a2bbee7517fbe8969799407fc1d064a"
     },
     {
-      "bytes": 24527,
-      "path": "assets/style.76d7a03f4a589f65ced6.css",
-      "sha256": "76d7a03f4a589f65ced620ca08a5dee5e149fc47f43f81aa3daa815b86d99bb3"
+      "bytes": 26803,
+      "path": "assets/style.036e2490e334374de49c.css",
+      "sha256": "036e2490e334374de49c62ff5473e29b7aab3a1efc957e7a71f6b6c9fed73d5d"
     },
     {
       "bytes": 266,
@@ -69,88 +69,91 @@
       "sha256": "a1f3638808cec60e6f641def7cb2a7b537758d6ddc2b9472300f7725be5bb7e4"
     },
     {
-      "bytes": 5086,
-      "path": "assets/traffic.04b709178896cc9682da.js",
-      "sha256": "04b709178896cc9682dae59aa5585adb8fc715043a8c8cbada18c94c8d78d1bb"
+      "bytes": 5876,
+      "path": "assets/traffic.0a5caedfc4ab82b1e55f.js",
+      "sha256": "0a5caedfc4ab82b1e55f2863bd7ff637885ce212275cbda00b3873930eb86bd7"
     },
     {
-      "bytes": 15691,
+      "bytes": 17003,
       "path": "index.html",
-      "sha256": "87d56e8dc945aacb40071101a454d25251d50dd366e9919df3be47ed0a8e999d"
+      "sha256": "c802adf60d1943ebf5e040adffd79dd457ab31f2f7414b83efa81b90c7b96b26"
     },
     {
       "bytes": 3954,
       "path": "release.json",
-      "sha256": "234e52521dccbff0bae3746f5aafe05ee4975f01cab08ea974ca28fd946b5a50"
+      "sha256": "17418d945feff383502e2d7f6c5c21e09f5299823a4ba13813e81b1150ca3272"
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 949420681,
-  "release_asset_name": "little-lines-218dc2d19afc859d7458c67607cc5b734cf74add.zip",
-  "release_asset_size": 165312,
-  "release_id": 499015504,
-  "release_tag": "web-218dc2d19afc859d7458c67607cc5b734cf74add",
+  "release_asset_id": 950291463,
+  "release_asset_name": "little-lines-d495e33b2c830bf738359663076541501c30bf80.zip",
+  "release_asset_size": 209129,
+  "release_id": 499173338,
+  "release_tag": "web-d495e33b2c830bf738359663076541501c30bf80",
   "retain_hashed_assets": true,
   "retained": [
     {
-      "bytes": 226787,
-      "path": "assets/application.50c39cbfcbcd64e5fb92.js",
-      "sha256": "50c39cbfcbcd64e5fb92f5c4975615cdf67a0139a5fc076d942edd4fbb01cc68"
+      "bytes": 267043,
+      "path": "assets/application.4ca18820105a75d1e268.js",
+      "sha256": "4ca18820105a75d1e26817611ae53904935def9026a351b496dbd5ea027f32aa"
     },
     {
-      "bytes": 31895,
-      "path": "assets/data.8790d7cae545f505b0dd.js",
-      "sha256": "8790d7cae545f505b0dd7b53d9fe46bb3b3c7a785f52816ada0f02ea20326bef"
+      "bytes": 24527,
+      "path": "assets/style.76d7a03f4a589f65ced6.css",
+      "sha256": "76d7a03f4a589f65ced620ca08a5dee5e149fc47f43f81aa3daa815b86d99bb3"
     },
     {
-      "bytes": 5472,
-      "path": "assets/lanes.4b431f02c6c2f33cf67f.js",
-      "sha256": "4b431f02c6c2f33cf67fd850b2e4cb5561a4ab442ad25686ae0a22b9a38d45ea"
-    },
-    {
-      "bytes": 2729,
-      "path": "assets/player-feedback-adapter.f4641d83512b41323926.js",
-      "sha256": "f4641d83512b41323926950163c030b3dfbf27fa1f00325316663ace77bb3fde"
-    },
-    {
-      "bytes": 45551,
-      "path": "assets/route-service.a22d73115190ab8b907e.js",
-      "sha256": "a22d73115190ab8b907e626a7ba1bf9fdc67fa39256cf7ba03195f6d217a6742"
-    },
-    {
-      "bytes": 14048,
-      "path": "assets/style.0f59efe2dcbf0f183dd6.css",
-      "sha256": "0f59efe2dcbf0f183dd639af4b40002209f05797de772b34b74d0d8c1b40f83e"
-    },
-    {
-      "bytes": 5317,
-      "path": "assets/timetable.9de839be25a4ae57e991.js",
-      "sha256": "9de839be25a4ae57e9914b330f6a14c11182abd33a0bc820be9df27f1670827e"
-    },
-    {
-      "bytes": 4913,
-      "path": "assets/traffic.1d20e03b3f19321fbf3c.js",
-      "sha256": "1d20e03b3f19321fbf3c34e9c070e5b04dbe2a94e58a1ec40b4ec3e3dbfa96b8"
+      "bytes": 5086,
+      "path": "assets/traffic.04b709178896cc9682da.js",
+      "sha256": "04b709178896cc9682dae59aa5585adb8fc715043a8c8cbada18c94c8d78d1bb"
     }
   ],
-  "run_id": 52024690909,
+  "run_id": 52050445586,
   "schema": 1,
   "site": "little-lines",
   "smoke": {
+    "assert_selector": "body.driving #drive-doors:has-text('Close doors')",
     "ready_selector": "#view",
+    "routes": [
+      {
+        "name": "harbor-cab",
+        "query": {
+          "drive": "1",
+          "scene": "harbor",
+          "view": "cab"
+        },
+        "steps": [
+          {
+            "click": "#dispatch-start"
+          },
+          {
+            "click": "#drive-doors"
+          }
+        ]
+      }
+    ],
     "steps": [
       {
         "click": "#pausebtn"
       },
       {
         "click": "#pausebtn"
+      },
+      {
+        "click": "#showcase-drive"
+      },
+      {
+        "click": "#dispatch-start"
+      },
+      {
+        "click": "#drive-doors"
       }
     ],
     "touch": true,
     "wait_hidden": "#loading"
   },
   "source": "AxiomsAwake/LittleLines",
-  "source_sha": "218dc2d19afc859d7458c67607cc5b734cf74add",
+  "source_sha": "d495e33b2c830bf738359663076541501c30bf80",
   "suspended": false,
-  "watermark": "218dc2d19afc859d7458c67607cc5b734cf74add"
+  "watermark": "d495e33b2c830bf738359663076541501c30bf80"
 }
