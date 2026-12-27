@@ -12,11 +12,11 @@ Research consulted 5 September 2026:
 - [Crimson Room — MobyGames record](https://www.mobygames.com/game/84539/crimson-room/): reference-game context.
 - [Create browser-based games — OpenAI](https://learn.chatgpt.com/use-cases/browser-games): the owner's requested workflow reference, emphasizing a defined plan, browser interaction tests and visual iteration.
 
-## The Last Sunday and local assets
+## The Crispery Room and local assets
 
 The family, story and rooms surrounding the fitted kitchen are fictional. The original cut-paper coast, orange trees, ceramics, family drawing, surface prints, interface and two souvenir postcards are drawn locally from project source. Web Audio produces the surf, swallows, footsteps, paper, pouring, kitchen sounds and oven bell. The game uses no music, recorded voices, stock art, downloaded fonts or remote textures.
 
-Three.js 0.180.0, copyright 2010–2025 three.js authors, is distributed under the MIT licence. Both HTML entry points include the full upstream notice. AxiomsAwake/GameDev supplies the selected rendering, input, geometry, save, assembly, room-rule and build components. The game runs without a CDN, account, backend or analytics. Playwright and its engines are used only during verification.
+Three.js 0.180.0, copyright 2010–2025 three.js authors, is distributed under the MIT licence. Both HTML entry points include the full upstream notice. AxiomsAwake/GameDev supplies the selected rendering, input, geometry, save, motion, assembly, room-rule, browser authoring and build components. The game runs without a CDN, account, backend or analytics. Playwright and its engines are used only during verification.
 
 The original photographs are not embedded in the deliverable or publicly uploaded. New architectural dimensions and unseen surfaces are explicitly marked as assumptions in `docs/RECONSTRUCTION.md`.
 
