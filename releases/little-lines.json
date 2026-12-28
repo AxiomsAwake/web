@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:72f3c57ed920cc9102cba571ffddf32594d55d3f4b43b10d412e8594d0333f35",
-  "digest": "bb977577838e9fdca1caf8af469da73d42c375d004b1c643cc2f730769a9cc55",
+  "artifact_digest": "sha256:177ac5e2833d6a293f3e95f25de41a34596b98be6fcf72b57566732bdf751fa5",
+  "digest": "f230847730b8c1320bf3faf5dcde668e2f9bc4f89b4d4f33564d37ee71d445e1",
   "files": [
     {
       "bytes": 648,
@@ -9,9 +9,9 @@
       "sha256": "4909d7366fd425fd0bcba5009ca0fd5ee7fe20c0c878737b77adeac232fa880c"
     },
     {
-      "bytes": 340461,
-      "path": "assets/application.8eea30f70dcbc101780f.js",
-      "sha256": "8eea30f70dcbc101780fa5451a0c1eee86cf1fc0ba534dc8b52479a931cfee8b"
+      "bytes": 343216,
+      "path": "assets/application.9564efa8574a20726137.js",
+      "sha256": "9564efa8574a207261371ca72ae4ded8dda5cc3c8e60c6ca9017b393d50e95dd"
     },
     {
       "bytes": 289,
@@ -19,9 +19,9 @@
       "sha256": "f4b295859f760f8088f21db950de232f3f0973e4386f9c21ff8066de37618c0b"
     },
     {
-      "bytes": 38714,
-      "path": "assets/data.bde5fece740b73c515e7.js",
-      "sha256": "bde5fece740b73c515e7436dc4e8d4c737c2081749ab1adc2b232bc8bd80f9c8"
+      "bytes": 36485,
+      "path": "assets/data.7f537c248874dd736eba.js",
+      "sha256": "7f537c248874dd736eba3993a15ec6959a66c3fd992bfebed888dc02b5ed4eaa"
     },
     {
       "bytes": 380,
@@ -29,9 +29,9 @@
       "sha256": "a2212bff86e7d5ff2c8cd0571e5e5273da04bd6f0937ef0a74ec3a14f50cef7d"
     },
     {
-      "bytes": 7650,
-      "path": "assets/lanes.b39e05753a5725a54214.js",
-      "sha256": "b39e05753a5725a54214e23a7cde2f463eaa2d8571a7b328f38196db3732d75e"
+      "bytes": 7376,
+      "path": "assets/lanes.00a557a3ba89afbe57b2.js",
+      "sha256": "00a557a3ba89afbe57b2747255bc77a04a2d03ae931721cf0f61ac1f652a8faa"
     },
     {
       "bytes": 1990,
@@ -49,9 +49,9 @@
       "sha256": "c31996d80d96bf3d08d6f5a78c5402e6aba606d466a66c106d0acc50e708c21e"
     },
     {
-      "bytes": 42369,
-      "path": "assets/route-service.54c4370901ff379660b5.js",
-      "sha256": "54c4370901ff379660b5b82cf721c8acd4f7b2d8dac6aa93fa71ad07e0bfdd8d"
+      "bytes": 39552,
+      "path": "assets/route-service.6d0106e6793f62c6c132.js",
+      "sha256": "6d0106e6793f62c6c132dfde4e883e6cc192798f6458d6d4c6340ef9d2f87a83"
     },
     {
       "bytes": 27432,
@@ -64,6 +64,55 @@
       "sha256": "9c26cbd997b1d95729f61cce06c017452aa3a49dbc21bca6da46fb7abdf655ea"
     },
     {
+      "bytes": 5219,
+      "path": "assets/timetable.596fcfca9ca3b48c81dc.js",
+      "sha256": "596fcfca9ca3b48c81dc3d5efca29b7a2acee946f4b3c9afbe3141fbb919cfc3"
+    },
+    {
+      "bytes": 8507,
+      "path": "assets/traffic.5227d17032bac7b40deb.js",
+      "sha256": "5227d17032bac7b40deb47b35831c8e17c6e9ac9146efea824b32dbdbab0318c"
+    },
+    {
+      "bytes": 17936,
+      "path": "index.html",
+      "sha256": "f69eb1643d14780f2cc96b4d9a8b0a8d8f13be3b13ed07e80fa071b5702da461"
+    },
+    {
+      "bytes": 3954,
+      "path": "release.json",
+      "sha256": "1795a5cdd8a448998419891c118dad08e5d89f6561d80037677f4e607283a9a6"
+    }
+  ],
+  "package_kind": "release-asset",
+  "release_asset_id": 956225642,
+  "release_asset_name": "little-lines-1c72eea953e6dc4238627bf6a9cd6b544f93d850.zip",
+  "release_asset_size": 233009,
+  "release_id": 500356869,
+  "release_tag": "web-1c72eea953e6dc4238627bf6a9cd6b544f93d850",
+  "retain_hashed_assets": true,
+  "retained": [
+    {
+      "bytes": 340461,
+      "path": "assets/application.8eea30f70dcbc101780f.js",
+      "sha256": "8eea30f70dcbc101780fa5451a0c1eee86cf1fc0ba534dc8b52479a931cfee8b"
+    },
+    {
+      "bytes": 38714,
+      "path": "assets/data.bde5fece740b73c515e7.js",
+      "sha256": "bde5fece740b73c515e7436dc4e8d4c737c2081749ab1adc2b232bc8bd80f9c8"
+    },
+    {
+      "bytes": 7650,
+      "path": "assets/lanes.b39e05753a5725a54214.js",
+      "sha256": "b39e05753a5725a54214e23a7cde2f463eaa2d8571a7b328f38196db3732d75e"
+    },
+    {
+      "bytes": 42369,
+      "path": "assets/route-service.54c4370901ff379660b5.js",
+      "sha256": "54c4370901ff379660b5b82cf721c8acd4f7b2d8dac6aa93fa71ad07e0bfdd8d"
+    },
+    {
       "bytes": 5503,
       "path": "assets/timetable.3902f43b2e5c205507cc.js",
       "sha256": "3902f43b2e5c205507ccbf0264f227b4074e17c3a25b025dd0fb3063bce81eee"
@@ -72,38 +121,9 @@
       "bytes": 8646,
       "path": "assets/traffic.3e287d1b1484ec97cb91.js",
       "sha256": "3e287d1b1484ec97cb91473f4d00857099c3c5723201e519fad0b051e989c994"
-    },
-    {
-      "bytes": 17936,
-      "path": "index.html",
-      "sha256": "ff72aafffb8e910ce80be63d6ad06924e66ae7e8864ec100eac6e780e9a38c3a"
-    },
-    {
-      "bytes": 3954,
-      "path": "release.json",
-      "sha256": "71f7e3accc7d01f638d4cc48695747eccb14581bcecbfb012c9d58afb0f1fa45"
     }
   ],
-  "package_kind": "release-asset",
-  "release_asset_id": 955457515,
-  "release_asset_name": "little-lines-4cbe2fdfaf58a09a36c4dcf26d34a05d8644d1d7.zip",
-  "release_asset_size": 230212,
-  "release_id": 500207320,
-  "release_tag": "web-4cbe2fdfaf58a09a36c4dcf26d34a05d8644d1d7",
-  "retain_hashed_assets": true,
-  "retained": [
-    {
-      "bytes": 335195,
-      "path": "assets/application.411553d72bcb3e7c1eeb.js",
-      "sha256": "411553d72bcb3e7c1eebd88886deb2ab292cb5abf4c2bb0bca905deb0e35b484"
-    },
-    {
-      "bytes": 38508,
-      "path": "assets/data.f0f98ea1bf98c0f3ea4a.js",
-      "sha256": "f0f98ea1bf98c0f3ea4ab6a97c9eaa8714ba572caea130793baf56cfce41c011"
-    }
-  ],
-  "run_id": 52193791056,
+  "run_id": 52216735267,
   "schema": 1,
   "site": "little-lines",
   "smoke": {
@@ -148,7 +168,7 @@
     "wait_hidden": "#loading"
   },
   "source": "AxiomsAwake/LittleLines",
-  "source_sha": "4cbe2fdfaf58a09a36c4dcf26d34a05d8644d1d7",
+  "source_sha": "1c72eea953e6dc4238627bf6a9cd6b544f93d850",
   "suspended": false,
-  "watermark": "4cbe2fdfaf58a09a36c4dcf26d34a05d8644d1d7"
+  "watermark": "1c72eea953e6dc4238627bf6a9cd6b544f93d850"
 }
