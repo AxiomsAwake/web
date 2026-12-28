@@ -196,8 +196,34 @@ export class SunlitRoom extends daylightView(ThreeRoomView) {
     if(!this.textures.has(finish))this.textures.set(finish,surfaceSwatch(this.T,finish));
     return this.textures.get(finish);
   }
+  // The scene folds many fixtures into one draw. Keep only the spans
+  // that have an interactive role. Reading floats is opt-in and does
+  // not redraw the room, unbatch it or advance a moving part.
+  part(id) {
+    const slice=this.interactive?.get(id);
+    if(!slice)return null;
+    const {mesh,start,count}=slice;
+    const {position}=mesh.geometry.attributes,range=mesh.geometry.drawRange;
+    if(!mesh.visible||!mesh.material.visible||mesh.userData.submitted!==this.renderer.info.render.frame||
+       start<range.start||start+count>range.start+range.count)return null;
+    return {positions:Array.from(position.array.subarray(start*3,(start+count)*3)),
+      matrix:mesh.matrixWorld.toArray(),frame:mesh.userData.submitted};
+  }
   upload(meshes){
     const T=this.T,room=this.room,{nodes,surface,pixels}=this.prepare(meshes);
+    const parts=new Map(),interactive=new Map(),ids=new Set(room.controls.flatMap(c=>[c.mesh,c.grip]).filter(Boolean));
+    for(const g of surfaceBatches(meshes,nodes,this.editable)){
+      let start=0;
+      for(const {node,data} of g.parts){
+        const count=data.length/10;
+        if(ids.has(node.id)){
+          const key=g.node.id;
+          if(!parts.has(key))parts.set(key,[]);
+          parts.get(key).push({id:node.id,start,count});
+        }
+        start+=count;
+      }
+    }
     const texture=surface.length?lightTexture(T,pixels):null;
     const next=new T.Group(),materials=new Map(),moving=[];
     const limit=this.illustrationLimit,prints=sharedPrints(this.prints,room,limit,this.lastLimit);
@@ -231,6 +257,12 @@ export class SunlitRoom extends daylightView(ThreeRoomView) {
         // Draw the opaque furniture before the shell and the distant view.
         // Hidden fragments can then fail the depth test without sampling art.
         mesh.renderOrder=n.lit?2:layer==='shell'||n.envelope?1:0;
+        for(const section of sections||[{id,first:0}]){
+          for(const part of parts.get(section.id)||[]){
+            interactive.set(part.id,{mesh,count:part.count,start:section.first/3+part.start});
+            mesh.onAfterRender=renderer=>{mesh.userData.submitted=renderer.info.render.frame;};
+          }
+        }
         next.add(mesh);
       }
     }catch(error){
@@ -241,6 +273,7 @@ export class SunlitRoom extends daylightView(ThreeRoomView) {
     }
     this.clearRoom(true,prints);
     this.lastLimit=limit;
+    this.interactive=interactive;
     this.content=next;this.scene.add(next);
     this.materials=materials;this.prints=prints;this.lightMap=texture;this.moving=moving;
     this.ranges=meshes.map(m=>({name:m.name,layer:m.layer,count:m.data.length/10}));
@@ -268,6 +301,7 @@ export class SunlitRoom extends daylightView(ThreeRoomView) {
   }
   clearRoom(changing=false,retained){
     this.releasePrograms();
+    this.interactive=null;
     this.scene.remove(this.content);
     for(const mesh of this.content.children)mesh.geometry.dispose();
     // Keep shader references through the next draw. Three can reuse the same

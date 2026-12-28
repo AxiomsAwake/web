@@ -1,3 +1,4 @@
+import {doorwayBlock} from './travel.js';
 import {initialGame as shared_initialGame,matches as shared_matches,restoreGame as shared_restoreGame,dispatchGame as shared_dispatchGame,advanceGame as shared_advanceGame,actionAvailability as available} from '../vendor/axioms/room-kit/rules.js';
 // The shared interpreter owns canonical puzzle state. Camera, selection, player copy and active-play cadence are product policy here.
 const fallbackMessage=result=>result.message||(result.status==='applied'?'Done.':result.status==='invalid'?'That action would create an invalid state. Nothing was changed.':'That is not ready yet.');
@@ -26,10 +27,17 @@ function playable(pack,input,action){
   return revisit?{...input,ended:false}:input;
 }
 export function actionAvailability(pack,input,actionId,event={}){
-  return available(pack,playable(pack,input,pack.actions[actionId]),actionId,event);
+  const action=pack.actions[actionId];
+  const choice=available(pack,playable(pack,input,action),actionId,event);
+  return choice.available?(doorwayBlock(action,event)??choice):choice;
 }
 export function dispatchGame(pack,input,actionId,event={}) {
   const action=pack.actions[actionId],current=playable(pack,input,action);
+  if(action?.passage){
+    const choice=actionAvailability(pack,input,actionId,event);
+    if(!choice.available&&choice.reason?.startsWith('passage-'))
+      return {state:input,status:'blocked',changed:false,reason:choice.reason,message:choice.message};
+  }
   const result=shared_dispatchGame(pack,current,actionId,event);
   if(current!==input)result.state=result.changed?{...result.state,ended:true}:input;
   if(!result.changed){

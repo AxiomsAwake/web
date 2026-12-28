@@ -1,4 +1,4 @@
-import {walkable} from '../core/scene.js';
+import {travel} from '../core/travel.js';
 
 // A short approach should show what we walked up to. Cut directly between
 // distant views, across furniture and on reversals. Never pass through props.
@@ -10,7 +10,7 @@ export function approach(motion,room,start,end){
   const arc=distance<.01?1.66:1.14;
   if(distance>2.35||Math.hypot(pitch,yaw)>arc||distance+Math.abs(yaw)+Math.abs(pitch)<.012)return null;
   const point=f=>delta.map((v,i)=>start.eye[i]+f*v);
-  for(let i=0;i<=32;i++)if(!walkable(room,point(i/32)))return null;
+  if(travel.move(room,start.eye,[delta[0],0,delta[2]],{actor:travel.camera,slide:false}).blocked)return null;
   let speed=0,t=0,time=0;
   return elapsed=>{
     time+=elapsed;

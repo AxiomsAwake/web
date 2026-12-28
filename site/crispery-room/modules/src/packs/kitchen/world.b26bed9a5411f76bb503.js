@@ -1,5 +1,9 @@
+import {doors} from '../../core/travel.js';
 import {MeshBuilder,rigid,IDENTITY} from '../../engine.js';
 export const ROOM={width:4.8,depth:4.9,height:2.85,wall:.14,footprint:[[-2.4,-2.45],[.55,-2.45],[.55,-1.85],[2.4,-1.85],[2.4,2.45],[-2.4,2.45]],note:'Approximate photo-guided kitchen. Preserve cabinetry, counters, sink, appliances, lamps and architecture. Dimensions, unseen surfaces and appliance interiors are design assumptions.'};
+export const entrance=doors.plan({minimum:{width:1.06,height:2.27},threshold:0,
+  thickness:.065,jamb:.075,trimDepth:.1,leverInset:.18,room:{width:1.55,height:2.76,depth:1.55}});
+const doorX=.75;
 export const VIEWS=[
  {name:'Kitchen',eye:[1.6,1.68,1.7],target:[-1.2,1.18,-1.5]},
  {name:'Sink',eye:[-.65,1.6,.62],target:[-2.1,1.12,-.48]},
@@ -28,7 +32,7 @@ export const SPOTS=[
  {id:'microwave',name:'Microwave',pos:[.28,1.70,-1.73],normal:[0,0,1],radius:.25,view:2},
  {id:'tower',name:'Tower drawers',pos:[.28,.43,-1.72],normal:[0,0,1],radius:.28,view:2},
  {id:'lamps',name:'Pendant lamps',pos:[-.4,1.47,2.37],normal:[0,0,-1],radius:.15,view:4},
- {id:'door',name:'Front door',pos:[.75,1.26,2.33],normal:[0,0,-1],radius:.50,view:4},
+ {id:'door',name:'Front door',pos:[doorX,entrance.head/2,2.33],normal:[0,0,-1],radius:.50,view:4},
  {id:'wide',name:'Main window',pos:[-.70,1.75,-2.26],normal:[0,0,1],radius:.42,view:0},
  {id:'narrow',name:'Side window',pos:[1.5,1.68,-1.67],normal:[0,0,1],radius:.4,view:0}
 ];
@@ -55,9 +59,15 @@ export function makeWorld(s,Builder=MeshBuilder){
  wallWithWindow('north',-2.4,.55,-2.52,-.62,1.44);
  wallWithWindow('north-step',.55,2.4,-1.92,1.45,1.2);
  b.group('return').box([.55,1.425,-2.15],[.14,2.85,.6],plaster);
- b.group('south');b.box([-1.09,1.425,2.52],[2.62,2.85,.14],plaster);b.box([1.84,1.425,2.52],[1.12,2.85,.14],plaster);b.box([.75,2.57,2.52],[1.06,.56,.14],plaster);
+ const {frame,spec,head}=entrance;
+ const [panel]=entrance.at().panels;
+ const left=doorX-spec.width/2,right=doorX+spec.width/2,ceiling=ROOM.height;
+ const spans=[[-ROOM.width/2,left],[right,ROOM.width/2]];
+ b.group('south');
+ for(const [a,z] of spans)b.box([(a+z)/2,ceiling/2,2.52],[z-a,ceiling,.14],plaster);
+ b.box([doorX,(ceiling+head)/2,2.52],[spec.width,ceiling-head,.14],plaster);
  b.group('ceiling').box([-.925,2.92,0],[2.95,.14,4.9],0xc8c6b8).box([1.475,2.92,.3],[1.85,.14,4.3],0xc8c6b8);
- b.group('skirting');for(const [p,d] of [[[-2.385,.065,0],[.04,.13,4.9]],[[2.385,.065,.3],[.04,.13,4.3]],[[-.925,.065,-2.43],[2.95,.13,.04]],[[1.475,.065,-1.83],[1.85,.13,.04]],[[.59,.065,-2.15],[.04,.13,.6]],[[-1.09,.065,2.43],[2.62,.13,.04]],[[1.84,.065,2.43],[1.12,.13,.04]]])b.box(p,d,0x424941);
+ b.group('skirting');for(const [p,d] of [[[-2.385,.065,0],[.04,.13,4.9]],[[2.385,.065,.3],[.04,.13,4.3]],[[-.925,.065,-2.43],[2.95,.13,.04]],[[1.475,.065,-1.83],[1.85,.13,.04]],[[.59,.065,-2.15],[.04,.13,.6]],...spans.map(([a,z])=>[[(a+z)/2,.065,2.43],[z-a,.13,.04]])])b.box(p,d,0x424941);
  b.group('cornice');b.box([-2.38,2.76,0],[.07,.1,4.9],trim);b.box([-.925,2.76,-2.43],[2.95,.1,.08],trim);b.box([1.475,2.76,-1.83],[1.85,.1,.08],trim);
  // Architectural tile backsplash retained; the cabinetry and appliances are restored as permanent fixtures below.
  b.group('backsplash');for(let row=0;row<5;row++) {
@@ -83,11 +93,13 @@ export function makeWorld(s,Builder=MeshBuilder){
  // KITCHEN_FIXTURES
  const cream=0xe0e8da,inset=0xcbd6c7,steel=0x929c99,glass=0x92a9a7,wood=0xb68b57,dark=0x343c39;
  // Door and original trim are retained, not converted into an abstract vault.
- b.group('door-frame').box([.75,2.34,2.415],[1.225,.075,.1],trim);
- for(const x of [.175,1.325])b.box([x,1.16,2.415],[.075,2.4,.1],trim);
- b.group('door-leaf').box([.75,1.135,2.455],[1.035,2.27,.065],0xd4d2c1);
- b.box([1.03,1.06,2.397],[.17,.025,.035],steel);b.cylinder([1.10,1.045,2.418],.038,.038,.035,steel,[Math.PI/2,0,0],16);
- bind('door-leaf','door',null,[.22,0,2.455],[0,-1.45,0]);
+ b.group('door-frame').box([doorX,frame.lintel.position[1],2.415],frame.lintel.size,trim);
+ for(const j of frame.jambs)b.box([doorX+j.position[0],j.position[1],2.415],j.size,trim);
+ b.group('door-leaf').box([doorX,panel.position[1],2.455],panel.size,0xd4d2c1);
+ const [x,y]=panel.handle;
+ b.box([doorX+x-.07,y,2.397],[.17,.025,.035],steel);
+ b.cylinder([doorX+x,y,2.418],.038,.038,.035,steel,[Math.PI/2,0,0],16);
+ bind('door-leaf','door',null,[doorX+panel.hinge,0,2.455],[0,entrance.at(1).panels[0].angle,0]);
  b.group('light-switch','fixture').box([-.42,1.43,2.418],[.09,.13,.026],cream).box([-.42,1.43,2.397],[.045,.072,.013],inset);
  // A local cabinetry builder uses +Z as the opening direction.
  function local(origin,ry,fn){

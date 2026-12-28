@@ -1,3 +1,4 @@
+import {travel} from '../core/travel.js';
 import {roomLoop} from './room-loop.js';
 import {idleLighting,nearbyRooms,prepareNext,firstLighting,doorwaySteps} from './next-room.js';
 import {DaylightCache} from '../rendering/daylight-cache.js';
@@ -574,14 +575,19 @@ export async function mountPack(pack,{testing=false,routeId=pack.id,restore=rest
   };
 
   function walk(forwardStep,sideStep=0){
-    const start=eye;
+    const start=travel.stand(room,eye);
+    if(!start)return;
     const dx=Math.sin(yaw)*forwardStep+Math.cos(yaw)*sideStep,dz=-Math.cos(yaw)*forwardStep+Math.sin(yaw)*sideStep;
-    let p=[eye[0]+dx,eye[1],eye[2]];if(walkable(room,p))eye=p;
-    p=[eye[0],eye[1],eye[2]+dz];if(walkable(room,p))eye=p;
-    if(eye[0]===start[0]&&eye[2]===start[2])return;
-    if(illustrated){
-      stride+=Math.hypot(eye[0]-start[0],eye[2]-start[2]);
-      if(stride>=.62){sounds.play('step');stride%=.62;}
+    const step=travel.move(room,start,[dx,0,dz]);
+    if(!step.distance)return;
+    eye=step.position;
+    // Keep the authored framing of close-ups. Restore standing eye height
+    // gradually on foot without changing the aim of a stationary camera.
+    const person=travel.walker,footfall=person.stride/2;
+    eye[1]+=(person.eye-eye[1])*(1-Math.exp(-step.distance/person.depth));
+    if(illustrated&&footfall>0){
+      stride+=step.distance;
+      if(stride>=footfall){sounds.play('step');stride%=footfall;}
     }
     moved();
   }
@@ -822,6 +828,16 @@ export async function mountPack(pack,{testing=false,routeId=pack.id,restore=rest
   }
   Object.defineProperty(window,'escapeRoom',{value:Object.freeze({
     snapshot:()=>structuredClone(state),storage:()=>testing?'test-isolated':editor?'editor-isolated':storyStore.status,
+    passage:id=>{
+      const c=room.controls.find(c=>c.id===id&&c.kind==='portal');
+      const spec=c&&pack.actions[c.action].passage;
+      if(!spec||!settled())return null;
+      const node=room.nodes.find(n=>n.id===c.mesh);
+      return {spec:{...spec},requiresGrip:!!c.grip,draw:renderer.part?.(c.mesh)??null,grip:renderer.part?.(c.grip)??null,
+        from:room.id,to:pack.actions[c.action].effects.find(e=>e.op==='goto').room,
+        origin:[c.position[0],0,c.position[2]],
+        yaw:Math.atan2(c.position[0]-node.position[0],c.position[2]-node.position[2])};
+    },
     controls:()=>room.controls.map(c=>({id:c.id,label:labelFor(pack,state,c,selected),enabled:enabled(c),point:dirty?{visible:false}:project(c)})),
     targetAt:(x,y)=>crossing||interrupted||restoring.open?null:pick(x,y)?.id||null,settled,
     packId:pack.id,mode:testing?'test':editor?'edit':'story',cache:()=>sceneCache.stats()

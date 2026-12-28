@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:3ac2e569e526107ddb6cc3e3a43d1e49ee57b0fc64e5d85b64aeac0e728af6ab",
-  "digest": "a8b8231e973bc2309f7d6109be8e18f535691d660c944cfac9c85b3fc35cb8a0",
+  "artifact_digest": "sha256:551d73c0367dc1081fe7e91bfc4d0860ce94798089cc83000a69db23eabe57ba",
+  "digest": "15d76c1ba7bc02fd79748d80ff710f8ec522d749685414d5b115c15392e7f350",
   "files": [
     {
       "bytes": 3419,
@@ -14,9 +14,9 @@
       "sha256": "1337ac1ed130e58d33305f2b2000fcb92f3a877e7e01fc2b7d38217e07f09bc0"
     },
     {
-      "bytes": 21357,
+      "bytes": 22373,
       "path": "asset-manifest.json",
-      "sha256": "690ffeaa3b5e69556c95fbfad55a82fa490142ca05d6facf1fcbeb3574cff38c"
+      "sha256": "bf50232afbf8ce55dc5c9afc397fd243dd4ff60693c073288bcd9d8bc2b24658"
     },
     {
       "bytes": 5679,
@@ -34,9 +34,9 @@
       "sha256": "37122e2bc2a915c4a157c07aee11298cf1d1b287332b9e3ee1aeed9372875dff"
     },
     {
-      "bytes": 15112,
+      "bytes": 15640,
       "path": "index.html",
-      "sha256": "2162498528e961e9be530483259aab6138e15538cd1e2c4730f354cedb75dd18"
+      "sha256": "7d77de37caad1b2ddb425a6578cf220de78042375c00a18aac4c739caa465912"
     },
     {
       "bytes": 33379,
@@ -54,9 +54,9 @@
       "sha256": "9ea1dd1cb59d804d77f11244ae90fd349bd9d052cc33e0e73e7a513463aa53db"
     },
     {
-      "bytes": 1882200,
-      "path": "modules/packs/last-sunday.c4ec0b73a0ae1f42b36a.js",
-      "sha256": "c4ec0b73a0ae1f42b36a6e201826c8ec484317e1c927afe958244f85b42cfc84"
+      "bytes": 1883267,
+      "path": "modules/packs/last-sunday.405f039111d50983d7fe.js",
+      "sha256": "405f039111d50983d7feaf209406a1ecffaf4a227498ae1bb334eacaec011f21"
     },
     {
       "bytes": 19290,
@@ -114,14 +114,14 @@
       "sha256": "60660a22015eb885fe2bf46ccb0723e5bc4ff28ba6f7773ac0ca31563d73a851"
     },
     {
-      "bytes": 17107,
-      "path": "modules/src/core/room-pack.926ba98bc4892ea2acf2.js",
-      "sha256": "926ba98bc4892ea2acf2e124dcdc97f56cf99ec4a8246ef0eb96a522cad1c134"
+      "bytes": 18625,
+      "path": "modules/src/core/room-pack.c314a981c87609759e8e.js",
+      "sha256": "c314a981c87609759e8e27f06ba44b7df7bdcc7e997c47a1a39ddf89cf652255"
     },
     {
-      "bytes": 4223,
-      "path": "modules/src/core/rules.7831983c4e4aafb979ae.js",
-      "sha256": "7831983c4e4aafb979ae6e24f102450ca37da83d75ecf9d0dea268ee47e37940"
+      "bytes": 4624,
+      "path": "modules/src/core/rules.fbe521cb362412fa24e0.js",
+      "sha256": "fbe521cb362412fa24e06368f0f737e7af3c758515821b11f51d7a9f6a19f009"
     },
     {
       "bytes": 799,
@@ -129,14 +129,19 @@
       "sha256": "7d1759a74bc874b9713da2f7848e4c0fdd2d6a9989409478561abb454c1a8608"
     },
     {
-      "bytes": 5124,
-      "path": "modules/src/core/scene.59950159aaec7f4b578a.js",
-      "sha256": "59950159aaec7f4b578a951c0dc5a86a15aaf3313f0e852fa45b22dc420ed241"
+      "bytes": 4970,
+      "path": "modules/src/core/scene.4526fbd9b9ab91f44fde.js",
+      "sha256": "4526fbd9b9ab91f44fde895e057d66a7f13e23c2536abbe54e19eefa112f10c6"
     },
     {
       "bytes": 1138,
       "path": "modules/src/core/testing.291dff3bce4a9e5c692b.js",
       "sha256": "291dff3bce4a9e5c692bd60f2d4ea569ab61c0cefd369fbf634e4bf160467cca"
+    },
+    {
+      "bytes": 985,
+      "path": "modules/src/core/travel.6c7b041ec62ca6963f3f.js",
+      "sha256": "6c7b041ec62ca6963f3ff8fdf337d5a7df675c3daca3089873468b9dfee1d95c"
     },
     {
       "bytes": 956,
@@ -169,9 +174,9 @@
       "sha256": "1f43edc2d04576bda320149453978cb14336c9e38df0679bedec4c6c91473bd8"
     },
     {
-      "bytes": 23222,
-      "path": "modules/src/packs/kitchen/world.e0ff831aaca64697001e.js",
-      "sha256": "e0ff831aaca64697001ea0e165027d6bb4b8073d3fb4b001b53b1bcc75bae61d"
+      "bytes": 23810,
+      "path": "modules/src/packs/kitchen/world.b26bed9a5411f76bb503.js",
+      "sha256": "b26bed9a5411f76bb503e3c3a4dd2d3040365c43d85624af9105f1b79fa95333"
     },
     {
       "bytes": 7614,
@@ -244,9 +249,9 @@
       "sha256": "86f1a5c60b381277fe61304ceb1cabc66c42a4b798e35e3fe0b10674847a36ac"
     },
     {
-      "bytes": 43705,
-      "path": "modules/src/player/pack-player.e56b62b099afc5933705.js",
-      "sha256": "e56b62b099afc5933705943b40cc383944cd013e32ce812def6edbc8cc5e66d4"
+      "bytes": 44568,
+      "path": "modules/src/player/pack-player.f94f5ee85240c23d7b2f.js",
+      "sha256": "f94f5ee85240c23d7b2f05c9962a9fa07f8c143ff05a815fd5f99445ea35d90e"
     },
     {
       "bytes": 4748,
@@ -274,9 +279,9 @@
       "sha256": "7949a5d646c7472b353fa94ce60b65011440a0248feb507c9f1471fe3289b2db"
     },
     {
-      "bytes": 2401,
-      "path": "modules/src/player/room-views.764c121206d28fe00cdc.js",
-      "sha256": "764c121206d28fe00cdceb6864395c8d46f510f5d6bacbb7a26bad2ab0f60998"
+      "bytes": 2442,
+      "path": "modules/src/player/room-views.cf48428562526fa16a50.js",
+      "sha256": "cf48428562526fa16a506edf9301438cca69576fc629d52f46278db298f2fc54"
     },
     {
       "bytes": 1111,
@@ -399,9 +404,9 @@
       "sha256": "88b1abcb822166daa78ca7e3a61ee2b4763ea771ae9914d2dce878663648f412"
     },
     {
-      "bytes": 12962,
-      "path": "modules/src/rendering/sunlit-room.66a2a999e3f0fcea019e.js",
-      "sha256": "66a2a999e3f0fcea019e539b49507f9b1fd9adda6498744c6dfdd17f9b16981d"
+      "bytes": 14580,
+      "path": "modules/src/rendering/sunlit-room.ec2320dcecfae699bfda.js",
+      "sha256": "ec2320dcecfae699bfda335f2615dde8a22f920be185b9a21b25eb5f924ac60f"
     },
     {
       "bytes": 2251,
@@ -434,6 +439,21 @@
       "sha256": "1bfab0d31e53edbe31b191eff64fc0af9288e0c775ac143432b1a04210c2bde8"
     },
     {
+      "bytes": 8319,
+      "path": "modules/src/vendor/axioms/composable-assemblies/doorway.9cbc94bbfc960a91eac3.mjs",
+      "sha256": "9cbc94bbfc960a91eac30de2958eff9c2176af0a7e14d28b218d397f62d647d8"
+    },
+    {
+      "bytes": 34016,
+      "path": "modules/src/vendor/axioms/composable-assemblies/fit.8af7e73abb940c07df5d.js",
+      "sha256": "8af7e73abb940c07df5d55a3790eca24be18374210909e60b3f2982cbb5fe0e6"
+    },
+    {
+      "bytes": 4659,
+      "path": "modules/src/vendor/axioms/composable-assemblies/room-travel.49ba0ce02258302e9af8.mjs",
+      "sha256": "49ba0ce02258302e9af877f052521e11a8d8ff647d09271a66c1b65aa2d1286f"
+    },
+    {
       "bytes": 7406,
       "path": "modules/src/vendor/axioms/editor/authoring-host.14e986a47880ac164358.js",
       "sha256": "14e986a47880ac1643586a11868e0f09dbcd48fa4a34e554e0b9a70b4b51c30b"
@@ -449,9 +469,9 @@
       "sha256": "777b662fb150c9dd8d20823bb0224a7db29a459791b071eea5a7439b45c9dcae"
     },
     {
-      "bytes": 1939,
-      "path": "modules/src/vendor/axioms/motion/bounded-motion.650d6ee159c9037d939d.js",
-      "sha256": "650d6ee159c9037d939d2297ea47d4ec4281b666767813df057fc5be55639cc1"
+      "bytes": 3883,
+      "path": "modules/src/vendor/axioms/motion/bounded-motion.32bfee0f98582ca8a01b.js",
+      "sha256": "32bfee0f98582ca8a01bb1117ca213847538b1eceb3319e55539b9aa3d360ff7"
     },
     {
       "bytes": 2805,
@@ -510,14 +530,14 @@
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 952871558,
-  "release_asset_name": "crispery-room-57d2fbb88e80e0fdc6da72587f81610fb6d728b5.zip",
-  "release_asset_size": 965817,
-  "release_id": 499680240,
-  "release_tag": "web-57d2fbb88e80e0fdc6da72587f81610fb6d728b5",
+  "release_asset_id": 960257594,
+  "release_asset_name": "crispery-room-161db2256d84740a805c1bc54b77553eb650e5cb.zip",
+  "release_asset_size": 987291,
+  "release_id": 501319273,
+  "release_tag": "web-161db2256d84740a805c1bc54b77553eb650e5cb",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 52124392414,
+  "run_id": 52356073810,
   "schema": 1,
   "site": "crispery-room",
   "smoke": {
@@ -537,7 +557,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/CrisperyRoom",
-  "source_sha": "57d2fbb88e80e0fdc6da72587f81610fb6d728b5",
+  "source_sha": "161db2256d84740a805c1bc54b77553eb650e5cb",
   "suspended": false,
-  "watermark": "57d2fbb88e80e0fdc6da72587f81610fb6d728b5"
+  "watermark": "161db2256d84740a805c1bc54b77553eb650e5cb"
 }

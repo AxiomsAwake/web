@@ -1,3 +1,4 @@
+import {doors,fit} from './travel.js';
 import {PACK_LIMITS as shared_PACK_LIMITS,assertSafeJSON as shared_assertSafeJSON,validVariable as shared_validVariable,validatePack as shared_validatePack} from '../vendor/axioms/room-kit/room-pack.js';
 import {knownPrint} from './print-catalog.js';
 
@@ -113,6 +114,7 @@ export function validatePack(input){
     if(item?.detail!==undefined)ensure(copy(item.detail,400),'item description');
     if(item?.examine!==undefined)ensure(knownPrint(item.examine)&&copy(item.detail,400),'item detail');
   }
+  const passages=new Map();
   for(const a of Object.values(p.actions||{})){
     if(a.check!==undefined){
       const latch=p.actions[a.check];
@@ -132,6 +134,14 @@ export function validatePack(input){
       p.actions[help.until]?.once===true,'page help');
     if(a.page?.checklist)ensure(Array.isArray(a.page.checklist)&&a.page.checklist.length<=10&&
       a.page.checklist.every(v=>copy(v?.text,100)&&p.actions[v.action]?.once===true),'checklist');
+    if(a.passage!==undefined){
+      const ends=a.effects.filter(e=>e.op==='goto');
+      ensure(ends.length===1&&fit.pedestrians.every(person=>doors.check(a.passage,person).fits),'door passage');
+      const key=(a,b)=>JSON.stringify([a,b]);
+      const from=a.room,to=ends[0].room,peer=passages.get(key(to,from));
+      if(peer)ensure(doors.compatible(a.passage,peer),'two sides of a door');
+      passages.set(key(from,to),a.passage);
+    }
     if(a.sound)ensure(['water','paper','item','crack','zest','whip','china','bell','handle','portal','click'].includes(a.sound),'sound');
   }
   const daylight=p.rooms.some(room=>room.daylight!==undefined);
@@ -175,6 +185,22 @@ export function validatePack(input){
     }
     const contactOwners=new Set();
     for(const c of r.controls){
+      const passage=p.actions[c.action]?.passage;
+      if(passage&&c.kind==='portal'){
+        const n=nodes.get(c.mesh),yaw=n.rotation?.[1]||0;
+        const local=(p,t)=>Math.cos(yaw+t)*(p[0]-n.position[0])-Math.sin(yaw+t)*(p[2]-n.position[2]);
+        const x=local(c.position,0);
+        if(c.grip){
+          const pos=nodes.get(c.grip)?.position;
+          const right=Math.sign(local(c.position,-Math.PI/2));
+          ensure(pos&&right&&Math.abs(right*local(pos,0)+passage.hand*(passage.width/2-passage.leverInset))<.001&&
+            Math.abs(pos[1]-passage.handleHeight)<.001,'handle on the moving leaf');
+        }
+        ensure(n.type==='box'&&Math.abs(n.size[0]-passage.width)<.001&&
+          Math.abs(n.size[1]-passage.height)<.001&&Math.abs(n.position[1]-n.size[1]/2-passage.sill)<.001&&
+          Math.abs(x)<.001,'door and opening alignment');
+      }
+      if(c.grip!==undefined)ensure(passage&&c.kind==='portal'&&nodes.has(c.grip)&&c.grip!==c.mesh,'door handle '+c.grip+' for '+c.id);
       if(c.orientation!==undefined)ensure(point(c.orientation),'control axes');
       if(c.pressEnds!==undefined)ensure(c.kind==='dial'&&c.pressEnds===true&&c.press===undefined&&
         p.variables[c.variable].min===0&&p.variables[c.variable].max===2,'two-ended control');

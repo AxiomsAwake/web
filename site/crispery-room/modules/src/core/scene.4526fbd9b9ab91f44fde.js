@@ -1,3 +1,4 @@
+import {travel} from './travel.js';
 import {ellipsoid} from '../rendering/ceramics.js';
 import {MeshBuilder,rigid,color,IDENTITY,M} from '../engine.js';
 import {matches} from './rules.js';
@@ -104,7 +105,5 @@ export function packPoses(room,state,motion={},dt=1,reduced=false,preview=null) 
   return {poses,moving,inTransit};
 }
 export function walkable(room,pos) {
-  const [x,,z]=pos,[minX,maxX,minZ,maxZ]=room.bounds,r=.18;
-  if(x<minX+r||x>maxX-r||z<minZ+r||z>maxZ-r)return false;
-  return !(room.colliders||[]).some(b=>Math.abs(x-b.position[0])<b.size[0]/2+r&&Math.abs(z-b.position[2])<b.size[2]/2+r);
+  return travel.contains(room,pos,travel.camera);
 }
