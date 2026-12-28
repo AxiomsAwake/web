@@ -1,7 +1,14 @@
 .PHONY: three-fronts-check-source three-fronts-push three-fronts-register
 .DEFAULT_GOAL := three-fronts-check-source
-.PHONY: publish-infrastructure
+.PHONY: fetch-main publish-infrastructure
 export WEB_INFRA_SOURCE WEB_INFRA_BASE
+
+# Observe the same branch the infrastructure publisher compares before pushing.
+fetch-main:
+	@set -eu; \
+	test "$$(git remote get-url --all origin)" = https://github.com/AxiomsAwake/web.git; \
+	git -c fetch.writeCommitGraph=false fetch --no-tags --no-recurse-submodules origin refs/heads/main:refs/remotes/origin/main; \
+	git rev-parse refs/remotes/origin/main
 
 # Publish reviewed portal code without touching any accepted game payload.
 publish-infrastructure:

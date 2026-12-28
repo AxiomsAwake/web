@@ -80,32 +80,38 @@ class WorkflowCheckoutTests(unittest.TestCase):
         self.assertIn("filter: blob:none", cleanup_blocks[0])
         self.assertEqual(sparse_entries(cleanup_blocks[0]), ["tools"])
 
-    def test_reused_worker_materializes_the_selected_site_before_assembly(self):
+    def test_reused_worker_materializes_contracts_and_site_before_discovery(self):
         text = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         deploy = text.split("\n  cleanup:\n", 1)[0]
-        roots = ["catalog", "information", "releases", "site"]
+        roots = [".github", "catalog", "information", "releases", "site", "tests", "tools"]
         restore = ["restore", "--source=HEAD", "--worktree", "--ignore-skip-worktree-bits", "--", *roots]
         step = "run: git " + " ".join(restore)
         self.assertLess(deploy.index("id: source"), deploy.index(step))
-        self.assertLess(deploy.index(step), deploy.index("tools/publish.py assemble"))
-        with tempfile.TemporaryDirectory() as directory:
-            repo = Path(directory)
+        discovery = deploy.index("python3 -m unittest discover -s tests -v")
+        self.assertLess(deploy.index(step), discovery)
+        self.assertLess(discovery, deploy.index("tools/publish.py assemble"))
+        # The same SHA may have just run cleanup, or a workflow audit.
+        for previous in ("tools", ".github"):
+            with self.subTest(previous=previous), tempfile.TemporaryDirectory() as directory:
+                self.exercise_restore(Path(directory), previous, roots, restore)
 
-            def git(*args):
-                subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+    def exercise_restore(self, repo, previous, roots, restore):
+        def git(*args):
+            subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
 
-            git("init", "-b", "main")
-            for folder in roots:
-                (repo / folder).mkdir()
-                (repo / folder / "sample").write_text(folder, encoding="utf-8")
-            git("add", "--", *roots)
-            git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-                "commit", "-m", "Fixture with a published site")
-            git("sparse-checkout", "set", "--cone", "catalog", "information", "releases")
-            self.assertFalse((repo / "site").exists())
-            git(*restore)
-            for folder in roots:
-                self.assertEqual((repo / folder / "sample").read_text(encoding="utf-8"), folder)
+        git("init", "-b", "main")
+        for folder in roots:
+            (repo / folder).mkdir()
+            (repo / folder / "sample").write_text(folder, encoding="utf-8")
+        git("add", "--", *roots)
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "commit", "-m", "Fixture with a published site")
+        git("sparse-checkout", "set", "--cone", previous)
+        self.assertFalse((repo / "site").exists())
+        self.assertFalse((repo / "tests").exists())
+        git(*restore)
+        for folder in roots:
+            self.assertEqual((repo / folder / "sample").read_text(encoding="utf-8"), folder)
 
     def test_pages_deploy_waits_for_the_exact_attempt_artifact(self):
         text = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
