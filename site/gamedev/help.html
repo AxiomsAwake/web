@@ -1,26 +1,110 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23101a1b%27/%3E%3Cpath d=%27M32 15H20l-6 9 6 9h12V23H23v5h4v1h-5l-4-5 4-5h10z%27 fill=%27%23a4e1cf%27/%3E%3C/svg%3E">
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a1b">
-  <title>How to explore · GameDev Studio</title>
-  <style>
-    :root{color-scheme:dark;--ink:#101a1b;--panel:#192526;--line:#334344;--paper:#f2efe6;--muted:#aab9b3;--mint:#a4e1cf;--gold:#f2cf91}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(850px,calc(100% - 36px));margin:auto}header,footer{padding:20px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}footer{border-bottom:0;border-top:1px solid var(--line);margin-top:55px;color:var(--muted);font-size:.88rem}a{color:var(--mint)}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.brand{color:var(--paper);font-weight:750;letter-spacing:.14em;text-decoration:none;font-size:.82rem}main{padding:58px 0 16px}h1{font-size:clamp(2.2rem,6vw,3.7rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 18px}h2{font-size:1.25rem;margin:32px 0 8px}p,li{color:var(--muted)}.lead{font-size:1.1rem}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:20px;margin:22px 0}.panel strong{color:var(--gold)}ul{padding-left:1.25rem}li+li{margin-top:7px}.back{display:inline-block;margin-top:22px;text-decoration:none;font-weight:700}
-  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%2310131b%27/%3E%3Cpath d=%27M32 15H20l-6 9 6 9h12V23H23v5h4v1h-5l-4-5 4-5h10z%27 fill=%27%23c4dfad%27/%3E%3C/svg%3E">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10131b">
+<title>How to explore · GameDev Capabilities Showcase</title>
+<style>
+:root{color-scheme:dark;--ink:#10131b;--surface:#151a25;--panel:#1b2231;--line:#30394c;--paper:#f2f4fb;--muted:#b9c3d6;--accent:#c7d8fe;--green:#c4dfad;--gold:#ffdb8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto}
+.topbar{border-bottom:1px solid var(--line);background:#10131be6}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;flex-wrap:wrap;padding:12px 0}
+.brand{color:var(--paper);font-weight:800;letter-spacing:.15em;text-decoration:none;font-size:.82rem;white-space:nowrap}
+.brand span{color:var(--green)}
+nav.portal-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+nav.portal-nav a{color:var(--muted);text-decoration:none}
+nav.portal-nav a:hover{color:var(--paper)}
+nav.portal-nav a[aria-current="page"]{color:var(--accent);font-weight:650}
+main{padding:48px 0 24px;max-width:860px}
+.eyebrow{color:var(--accent);font-size:.73rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.06;letter-spacing:-.04em;margin:10px 0 16px}
+h2{font-size:1.3rem;margin:34px 0 10px;letter-spacing:-.02em}
+p,li{color:var(--muted)}
+.lead{font-size:1.08rem;color:#dde3f0}
+.panel{background:linear-gradient(145deg,var(--panel),var(--surface));border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+.panel strong{color:var(--gold)}
+.modes{display:grid;gap:12px;margin:18px 0}
+.mode-row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.mode-row p{margin:4px 0 0;font-size:.92rem}
+.mode-row a{font-weight:700;text-decoration:none;white-space:nowrap}
+.mode-row a:hover{text-decoration:underline}
+ul{padding-left:1.25rem}
+li+li{margin-top:8px}
+code{color:var(--paper);background:#1b2231;padding:2px 6px;border-radius:4px;font-size:.9em}
+footer{padding:24px 0 34px;border-top:1px solid var(--line);margin-top:48px;color:#a6b0c3;font-size:.84rem;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:680px){nav.portal-nav{gap:14px;font-size:.82rem}}
+</style>
 </head>
 <body>
-  <header class="wrap"><a class="brand" href="./">GAMEDEV · CAPABILITY STUDIO</a><a href="credits.html">Credits and licenses</a></header>
-  <main class="wrap"><p class="lead">A quick guide to exploring and changing the browser Studio.</p><h1>Explore one change at a time.</h1>
-    <div class="panel"><strong>Start with a playable world</strong><p><a href="./#worlds">Choose a world on the main page</a> to open it directly, then follow its controls and objective. The page directory includes every current world and focused study. Use your browser’s Back button to return and choose another world, or <a href="app.html">open the full Studio</a> and use its world selector.</p></div>
-    <h2>Move between play and menus</h2><p>Click the world to give it keyboard control. Press Esc or Tab, or click a menu or control, to leave play and release held movement. Buttons inside a world keep their own mouse and keyboard focus. In Last observatory, press I while playing to inspect the case file.</p>
-    <h2>Edit a world</h2><p>Choose Edit world, find a parameter, change it, then choose Apply &amp; restart to activate your draft. Save draft and Load saved keep a draft in this browser. Export downloads a definition. To reopen it, choose Import / source, Open JSON file, then Load as draft. Review the draft before Apply &amp; restart. The Studio world selector keeps applied settings for the current session. Save a draft before leaving the world page; opening another world from the web directory starts a new Studio session.</p>
-    <h2>Try the presentation comparisons</h2><p><a href="app.html?gamedev-suite=1">Open the comparison suite</a>, choose Living diorama, Wildlife, or Future laboratory, then pick Creature Motion, Action Feedback, Camera, or Environment / Lighting. The controls below belong to this focused suite.</p>
-    <h2>Compare your candidate</h2><p>Reference shows the starting presentation. Candidate contains your edits. Reduced turns down optional effects, and Stress shows a denser group. Replay resets the same seeded action so the comparison stays focused. Compact windows give the preview more room; choose Edit candidate to open the controls and Hide controls to return to inspection.</p>
-    <h2>Try the controls</h2><ul><li>In Action Feedback, preview hit, miss, block, repair, command, or placement from the top of the controls. These cue previews leave the seeded simulation outcomes unchanged.</li><li>Change sliders and options to adjust timing, response, material roughness, light, framing, actor count, effects, sound, information, and reduced motion.</li><li>Drag the preview to orbit; use the camera menu for Showcase orbit, Overview, Follow, or Focus. Scroll over the preview to adjust framing.</li><li>Enable sound after a click or tap. The Audio cues switch controls whether events produce sound. Pause / resume freezes motion and sustained effects.</li><li>Save preset downloads bounded JSON. Reload preset opens a file picker for a saved preset. Restore reference discards the current edits.</li><li>Use Tab to move through controls and Space or Enter to activate them.</li></ul>
-    <h2>Inspect or adopt the native composition</h2><p>The optional inspector shows copied simulation facts, event traces, resource counts and candidate parameters. The native source distribution includes a movement sandbox and an interaction range; each bundles the same pinned add-on, three settings, editable Resources, tests and source-specific rights. Source access is separate from this public browser application.</p><p>The runtime accepts copied snapshots through <code>reconcile(snapshot)</code>, and identified events through <code>present(event, recipe)</code>. Repeated event IDs reuse the same handle. A handle can update a sustained cue or cancel it; <code>reset()</code> and disposal release owned presentation. Rig paths, animation bindings and recipes belong to native Resources. The game retains movement destinations, damage and command outcomes.</p>
-    <div class="panel"><strong>Keep the claim in scope</strong><p>The Studio illustrates a limited, deterministic fixture. It does not prove performance on physical devices, complete game behavior, or player acceptance.</p></div>
-    <a class="back" href="app.html">Launch the Capability Studio →</a>
-  </main>
-  <footer class="wrap"><a href="./">Gallery</a><span>Presets stay in your browser or your downloaded files.</span></footer>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/web/">AXIOMS AWAKE <span>/</span> GAMEDEV</a>
+    <nav class="portal-nav" aria-label="Portal navigation">
+      <a href="/web/#games">Complete Games</a>
+      <a href="./" aria-current="page">Capabilities Showcase</a>
+      <a href="/web/cross-engine-comparison/">Cross-Engine Comparison</a>
+      <a href="/web/engine-inspiration/">Engine Inspiration</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="eyebrow">Quick guide</div>
+  <h1>Explore one capability at a time.</h1>
+  <p class="lead">All five showcase modes run inside one browser application. Press <code>H</code> anytime to toggle the top mode switcher bar.</p>
+
+  <div class="panel">
+    <strong>Start straight in the showcase</strong>
+    <p><a href="app.html">Launch Showcase</a> opens the default experience. You can also jump directly into any functional capability below.</p>
+  </div>
+
+  <h2>Unified capability modes</h2>
+  <div class="modes">
+    <div class="mode-row">
+      <div><strong>Living World &amp; Maps</strong><p>Explore the streamed coastal district, dynamic weather, traffic, destructible ground, and incoming effect recipes.</p></div>
+      <a href="app.html?mode=world">Open →</a>
+    </div>
+    <div class="mode-row">
+      <div><strong>Planet &amp; Multiscale</strong><p>Orbit and descend across 12 curated feature seeds, inspect elevation and biomes, toggle shaded relief, sculpt terrain (<code>Ctrl+Z</code> undo), or descend into the world view.</p></div>
+      <a href="app.html?mode=planet">Open →</a>
+    </div>
+    <div class="mode-row">
+      <div><strong>Explosions &amp; Destruction</strong><p>Trigger shots, collisions, and blasts; switch between eight rendering techniques; scrub the timeline; copy or import recipes; or send a recipe directly to Living World.</p></div>
+      <a href="app.html?mode=explosions">Open →</a>
+    </div>
+    <div class="mode-row">
+      <div><strong>Entities, Units &amp; Motion</strong><p>Compare wildlife, articulated units, vehicles, camera framing, lighting, movement studies, interaction ranges, and audio cues.</p></div>
+      <a href="app.html?mode=entities">Open →</a>
+    </div>
+    <div class="mode-row">
+      <div><strong>Authoring Workbench</strong><p>Start with a blank canvas, add and inspect parts, press Play (<code>F5</code>) to test your changes, and keep a separate copy before clearing browser storage.</p></div>
+      <a href="app.html?mode=workbench">Open →</a>
+    </div>
+  </div>
+
+  <h2>Presentation comparison controls</h2>
+  <p>The direct <a href="app.html?gamedev-suite=1">presentation comparison suite</a> remains available inside Entities, Units &amp; Motion. Choose a model, then pick Creature Motion, Action Feedback, Camera, or Environment / Lighting.</p>
+  <ul>
+    <li><strong>Modes:</strong> Reference shows the starting presentation, Candidate contains your edits, Reduced turns down optional effects, and Stress shows a denser group. Replay resets the same seeded action.</li>
+    <li><strong>Cue previews:</strong> In Action Feedback, trigger hit, miss, block, repair, command, or placement cues without altering seeded simulation outcomes.</li>
+    <li><strong>Camera &amp; framing:</strong> Drag to orbit, scroll to zoom, or choose Showcase orbit, Overview, Follow, or Focus.</li>
+    <li><strong>Sound &amp; timing:</strong> Enable sound after a click or tap; toggle Audio cues independently; use Pause / resume to freeze motion and sustained effects.</li>
+    <li><strong>Presets:</strong> Save preset downloads bounded JSON. Reload preset imports a saved JSON file. Restore reference resets your edits.</li>
+    <li><strong>Keyboard access:</strong> Press <code>Tab</code> to move through controls, <code>Space</code> or <code>Enter</code> to activate them, and <code>H</code> to hide or show the showcase mode bar.</li>
+  </ul>
+
+  <h2>Scope &amp; honest limits</h2>
+  <div class="panel">
+    <strong>Keep claims within what this build shows</strong>
+    <p>This showcase demonstrates bounded, deterministic fixtures in the browser. It does not prove physical-device performance, complete game behavior, or player acceptance. See <a href="credits.html">credits and licenses</a> for asset provenance and runtime technology attribution.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <span><a href="./">← Back to Showcase</a> · <a href="credits.html">Credits and licenses</a></span>
+  <span>Presets stay in your browser or downloaded files.</span>
+</footer>
 </body>
 </html>

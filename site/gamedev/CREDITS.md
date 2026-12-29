@@ -10,7 +10,11 @@ License: **CC0-1.0**. Retained upstream rights source: [alpaca/AUTHORS.txt](alpa
 
 Pinned repository: https://github.com/castle-engine/castle-engine/tree/0c21dcbc42ba9d9d2b605f518cc962068bcf2030
 
-No asset byte changes; instance scaled 0.62 in authored native setting.
+The source is retained unchanged. The motion study uses AxiomsAwake's
+[continuous mesh and coat mask](alpaca/MeadowAlpacaContinuous.json)
+derived from the CC0 rig, with a scale of 0.30 and a fitted foot offset.
+The original rig drives the walk and gallop. The close view adds a shell
+coat on the fleece surfaces. The groups retain the same skinned body.
 
 - `alpaca/Alpaca.gltf` — SHA-256 `572100e7237b173e874d2c14a5f69a90a4837401efc51ae073f0619e2a7f10fc`
 - `alpaca/Alpaca.bin` — SHA-256 `ce14f9911ad649b3e874f5c0214c585489c8b598bc164db95bafe3a41e5d09f3`
@@ -24,7 +28,7 @@ License: **CC0-1.0 AND CC-BY-4.0**. Retained upstream rights source: [fox-LICENS
 Pinned repository: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/edc7c9e67c639d230715049ee31f9a96a6babbbe
 
 The original source is retained unchanged. The wildlife setting selects the
-derived `fox-wildlife-authored.glb`, scaled 0.022. AxiomsAwake contributors (2026)
+derived `fox-wildlife-authored.glb`, scaled 0.0095. AxiomsAwake contributors (2026)
 applied two constrained subdivision rounds and smooth normals. Original rig,
 clips, embedded markings texture and protected anatomical endpoints are
 retained; full derivation, limits and byte identities are recorded in
@@ -62,7 +66,7 @@ License: **CC0-1.0**. Retained upstream rights source: [robot-README.md](robot-R
 
 Pinned repository: https://github.com/mrdoob/three.js/tree/e38bc18ad719622c497de07c5f0cef847aca4bf5
 
-No asset byte changes; instance scaled 0.48 in authored native setting.
+The study shows the unmodified rig at a scale of 0.36.
 
 - `robot.glb` — SHA-256 `047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319`
 

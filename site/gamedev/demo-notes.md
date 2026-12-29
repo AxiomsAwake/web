@@ -2,19 +2,19 @@
 
 Development demo for internal testing. Visual quality, complete gameplay, device coverage and human acceptance remain in progress. Publishing this build is not stable-release approval.
 
-Source: f3ddfd93e59103f159ea6627664c03828757e11b
+Source: 95d46f830e7397db862f28190983376eb8c545e2
 
 ## Recent development changes
 
-- Verify the portal launch before starting the instrumented browser journey
-- Make the assembly authoring and review process reusable across games
-- Merge remote-tracking branch 'origin/main'
-- Qualify both Studio pack sizes with complete browser fixtures
-- Design the transferable sketch, model and review cycle before implementing it
-- Fit exact Studio packs within the web portal file limit
-- Retry portal publication from a verified main ancestor
-- Decouple Blender and Godot handoff probes from the host review cases
-- Extract a game-independent procedural assembly, instancing and animated export adapter
-- Point surface-memory references at the maintained terrain sources
-- design: separate procedural authoring, design studies and native assembly authority
-- Keep browser exports and native previews on one source identity
+- fix: pack planet-reference.html in memory during public-bundle assembly
+- ci: stage and pull locked studio-assets in verify-web workflow
+- fix(ci): include root /learning/*.md files in verify-web sparse checkout
+- fix(ci): include design/ and RTS review in verify-web sparse checkout and skip gdtoolkit subtest when absent
+- refactor(multiscale): extract _apply_sculpt_edits in planet_field.gd for line limits
+- fix(ci): keep root pins in non-cone sparse checkouts and fix verify-web pre-flight & doc links
+- docs(composable-assemblies): update playtest story workflow link
+- chore(exemptions): update living-world paths to studio/showcase/living_world
+- fix(samples): read lock.addon.path in verify-samples.mjs
+- Unify GameDev showcase runtime, multiscale planet capability, and :8770 internal portal
+- research(graphics): compare CPU mesh paths and move the camera through a cached harbor
+- docs(graphics): trace CPU presentation through the last browser context

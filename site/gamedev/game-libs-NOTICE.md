@@ -1,15 +1,15 @@
-# Selected game-libs source
+Godot presentation composition
 
-`entity_views.gd` is an **unchanged** selected-source copy from
-[AxiomsAwake/game-libs at 0cde35efe760ce8683063b5fbee323d87da8acc9](https://github.com/AxiomsAwake/game-libs/blob/0cde35efe760ce8683063b5fbee323d87da8acc9/systems/presentation/godot-views/entity_views.gd).
-Runtime fixes belong upstream; update the pin and copy together.
-
+The selected vendor/entity_views.gd, vendor/orbit_viewport.gd and
+vendor/mesh_kit.gd and vendor/static_mesh_batch.gd are unchanged copies of game-libs runtime/godot-views.
+Their extraction source is TheKeepers game/presentation/battlefield_3d.gd
+at 5ec2770b91314b44695a26d84e2e5fa0ba4e1d59.
 Copyright 2002-2026 Romi Kuntsman and The Keepers contributors.
-The existing Apache License 2.0 applies to this selected source; see LICENSE.
-No trademark rights or blanket GameDev license are granted.
+Licensed under Apache License 2.0. Names/identity are not trademark grants.
 
-[Source rights](https://github.com/AxiomsAwake/game-libs/blob/0cde35efe760ce8683063b5fbee323d87da8acc9/migration/SOURCE-RIGHTS.md).
-The license copy is retained from TheKeepers at `5ec2770b91314b44695a26d84e2e5fa0ba4e1d59`.
+The new lifecycle, material composition and Resource adapters are original
+private source. No original artwork, sound, dialogue or game rules are copied.
 
-The Studio supplies only the fixture-specific factory, update callback and scene
-owner. The source bytes are verified by `node scripts/catalog.mjs check`.
+The experimental vendor/sofluffy/shell.gdshader derives from Max Muermann's
+SO FLUFFY at 09af7e68c17db7b85a4780220b28dc015da28a91, MIT licensed.
+Copyright (c) 2024 Max Muermann. See vendor/sofluffy/LICENSE.txt and SOURCE.json.
