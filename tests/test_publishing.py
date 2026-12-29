@@ -30,7 +30,9 @@ def init_tree(root):
     write_json(root / 'catalog/sites.json', {'schema': 1, 'sites': {
         name: {'producer': f'OtherOrg/{name}', 'enabled': True, 'workflow': '.github/workflows/verify.yml', 'artifact': 'public-site', 'title': name}
         for name in ('alpha', 'beta')}})
-    (root / 'catalog/index.html').write_text('<!doctype html><title>Catalogue</title><!-- CARDS -->')
+    (root / 'catalog/index.html').write_text(
+        '<!doctype html><link rel="icon" href="data:image/svg+xml,%3Csvg/%3E"><title>Catalogue</title><!-- CARDS -->'
+    )
     (root / 'README.md').write_text('Infrastructure must survive every producer.')
 
 

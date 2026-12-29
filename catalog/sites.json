@@ -98,11 +98,11 @@
           "href": "app.html?mode=explosions"
         },
         {
-          "label": "Entities & Motion",
+          "label": "Entities, Units & Motion",
           "href": "app.html?mode=entities"
         },
         {
-          "label": "Workbench",
+          "label": "Authoring Workbench",
           "href": "app.html?mode=workbench"
         }
       ],

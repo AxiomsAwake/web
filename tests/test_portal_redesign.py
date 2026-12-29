@@ -16,8 +16,8 @@ EXPECTED_GAMEDEV_LINKS = [
     {"label": "Living World & Maps", "href": "app.html?mode=world"},
     {"label": "Planet & Multiscale", "href": "app.html?mode=planet"},
     {"label": "Explosions & Destruction", "href": "app.html?mode=explosions"},
-    {"label": "Entities & Motion", "href": "app.html?mode=entities"},
-    {"label": "Workbench", "href": "app.html?mode=workbench"},
+    {"label": "Entities, Units & Motion", "href": "app.html?mode=entities"},
+    {"label": "Authoring Workbench", "href": "app.html?mode=workbench"},
 ]
 
 
@@ -50,6 +50,7 @@ class PortalRedesignTests(unittest.TestCase):
         }
         write_json(self.repo / "catalog/sites.json", catalog)
         (self.repo / "catalog/index.html").write_text(
+            '<!doctype html><link rel="icon" href="data:image/svg+xml,%3Csvg/%3E">'
             '<section id="g"><!-- GAMES_CARDS --></section>'
             '<section id="c"><!-- CAPABILITIES_CARDS --></section>'
             '<section id="r"><!-- RESEARCH_CARDS --></section>',

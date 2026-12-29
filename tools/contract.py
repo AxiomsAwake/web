@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib
 import html
+from html.parser import HTMLParser
 import json
 import re
 import shutil
@@ -32,6 +33,49 @@ SECTION_SLOTS = {
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+class _FaviconLinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.hrefs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "link":
+            return
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        rel_tokens = attr_map.get("rel", "").strip().lower().split()
+        if "icon" in rel_tokens:
+            href = attr_map.get("href", "").strip()
+            if href and href != "#":
+                self.hrefs.append(href)
+
+
+def check_favicon_link(html_text: str, *, site_root: Path | None = None) -> str:
+    """Require a non-empty <link rel=\"icon\"> (or shortcut icon) declaration in HTML."""
+    require(isinstance(html_text, str) and bool(html_text.strip()), "HTML entry is empty")
+    parser = _FaviconLinkParser()
+    parser.feed(html_text)
+    parser.close()
+    require(bool(parser.hrefs), 'HTML entry requires a non-empty <link rel="icon"> favicon')
+    href = parser.hrefs[0]
+    if site_root is not None:
+        lower = href.lower()
+        if not lower.startswith(("data:", "http://", "https://", "//")):
+            clean_href = href.split("?", 1)[0].split("#", 1)[0]
+            if clean_href.startswith("./"):
+                clean_href = clean_href[2:]
+            safe_name(clean_href)
+            target = site_root / clean_href
+            require(target.is_file() and not target.is_symlink(), f"Missing favicon asset: {clean_href}")
+    return href
+
+
+def check_site_favicon(site_root: Path) -> str:
+    """Verify a staged or published sub-site index.html declares a valid favicon."""
+    index = site_root / "index.html"
+    require(index.is_file() and not index.is_symlink(), "Site entry requires index.html")
+    return check_favicon_link(index.read_text(encoding="utf-8"), site_root=site_root)
 
 
 def read_json(path: Path) -> dict:
@@ -354,6 +398,7 @@ def assemble(repo: Path, output: Path, commit: str) -> dict:
         cards.append(card)
         section_cards[section].append(card)
     template = (repo / "catalog/index.html").read_text(encoding="utf-8")
+    check_favicon_link(template, site_root=repo / "catalog")
     empty = '<p class="empty">The catalogue is being prepared. Games appear here after their first successful publication.</p>'
     rendered = template
     for section, (slot, section_empty) in SECTION_SLOTS.items():
@@ -363,6 +408,31 @@ def assemble(repo: Path, output: Path, commit: str) -> dict:
         rendered = rendered.replace("<!-- CARDS -->", "\n".join(cards) or empty)
     (output / "index.html").write_text(rendered, encoding="utf-8")
     (output / ".nojekyll").write_text("")
-    (output / "404.html").write_text('<!doctype html><meta name="viewport" content="width=device-width"><title>Not found</title><h1>This page is not available.</h1><p>Return to the Axioms Awake catalogue.</p>')
+    not_found_html = (
+        '<!doctype html><html lang="en"><head>'
+        '<meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="theme-color" content="#10131b">'
+        '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'8\' fill=\'%2310131b\'/%3E%3Ccircle cx=\'16\' cy=\'16\' r=\'7\' fill=\'%23c7d8fe\'/%3E%3C/svg%3E">'
+        '<title>Page Not Found · Axioms Awake Gaming</title>'
+        '<style>'
+        ':root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--bg:#10131b;--card-a:#1b2231;--card-b:#141924;--border:#2d3649;--text:#f2f4fb;--muted:#b4bfd4;--accent:#c7d8fe;--accent-hover:#e4edff;--accent-ink:#10131b;--focus:#ffdb8a}'
+        '*{box-sizing:border-box}'
+        'body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 18% -10%,#1d2740 0%,transparent 48%),var(--bg);color:var(--text)}'
+        'main{width:min(520px,100%);border:1px solid var(--border);border-radius:18px;padding:clamp(28px,5vw,42px);background:linear-gradient(145deg,var(--card-a),var(--card-b));box-shadow:0 18px 48px rgba(0,0,0,.28)}'
+        '.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:#a6b8dc;font-weight:700}'
+        'h1{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.12}'
+        'p{margin:0 0 26px;color:var(--muted);line-height:1.6}'
+        '.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:650;text-decoration:none}'
+        '.cta:hover{background:var(--accent-hover)}'
+        '.cta:focus-visible{outline:3px solid var(--focus);outline-offset:4px}'
+        '</style></head><body><main>'
+        '<div class="eyebrow">404 · Not found</div>'
+        '<h1>This page is not available.</h1>'
+        '<p>The link may have moved or the site is not currently published. Head back to the showcase portal to browse live games, GameDev capabilities, and engine research.</p>'
+        '<a class="cta" href="/web/">Return to Axioms Awake Showcase Portal →</a>'
+        '</main></body></html>'
+    )
+    (output / "404.html").write_text(not_found_html, encoding="utf-8")
     write_json(output / "deployment.json", deployment)
     return dict(deployment, bytes=total)
