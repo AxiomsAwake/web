@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10131b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%2310131b%27/%3E%3Cpath d=%27M24 10l3.8 10.2L38 24l-10.2 3.8L24 38l-3.8-10.2L10 24l10.2-3.8z%27 fill=%27%2398e3d9%27/%3E%3C/svg%3E">
 <title>Engine Inspiration · AxiomsAwake</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--surface:#151a25;--panel:#1b2231;--line:#30394c;--ink:#f2f4fb;--soft:#b9c3d6;--accent:#c7d8fe;--green:#c4dfad;--gold:#ffdb8a}
@@ -38,13 +39,15 @@ button[aria-pressed=true],.primary{background:var(--accent);color:#10131b;border
 .layout{padding:0 0 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
 .stage{position:relative;background:#0a0e16;aspect-ratio:16/9;overflow:hidden;border-radius:14px;border:1px solid var(--line)}
 .stage>img,.stage>video,.stage>iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
-.stage .start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 65%)}
+.stage .start{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 65%)}
+.stage:has(.no-poster) .start{align-items:flex-end;padding-bottom:28px;background:none}
 .start button{background:var(--accent);color:#10131b;border:0;border-radius:99px;padding:14px 23px;font-weight:700;box-shadow:0 4px 30px #0009}
 .start button:hover{background:#e4edff}
-.media-label{position:absolute;left:18px;top:16px;padding:5px 10px;background:#10131bd9;border:1px solid var(--line);border-radius:5px;color:#edf1fb;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
-.no-poster{height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 25% 80%,#1d283b,#121824 58%,#10131b);padding:30px;text-align:center}
-.no-poster strong{display:block;font-size:35px;line-height:1.12;max-width:650px;letter-spacing:-.04em}
+.media-label{position:absolute;left:18px;top:16px;z-index:2;padding:5px 10px;background:#10131bd9;border:1px solid var(--line);border-radius:5px;color:#edf1fb;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.no-poster{height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 25% 80%,#1d283b,#121824 58%,#10131b);padding:52px 32px 104px;text-align:center}
+.no-poster strong{display:block;font-size:clamp(22px,2.8vw,34px);line-height:1.15;max-width:650px;letter-spacing:-.035em;margin-top:8px}
 .no-poster span{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.16em}
+.no-poster small{display:block;margin-top:10px;color:#8f9cb4;font-size:12px}
 .detail-head{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-top:25px}
 .detail-head h2{font-size:28px;line-height:1.18;letter-spacing:-.035em;margin:6px 0 12px}
 .save{white-space:nowrap}
@@ -60,9 +63,18 @@ details{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}
 summary{cursor:pointer;font-size:13px;color:var(--soft)}
 details p,details li{font-size:13px;color:var(--soft)}
 details ul{padding-left:18px}
-.rail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .rail-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0;color:var(--soft)}
-#list{display:grid;gap:10px;max-height:1000px;overflow:auto;padding:2px 6px 8px 2px}
+.rail-wrap{position:relative}
+.rail-wrap::after{content:"";position:absolute;left:0;right:8px;bottom:0;height:48px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg) 92%);opacity:0;transition:opacity .18s}
+.rail-wrap.has-more::after{opacity:1}
+.rail-cue{display:none;margin-top:8px;font-size:11px;color:var(--soft);text-align:center;letter-spacing:.04em}
+.rail-wrap.has-more+.rail-cue{display:block}
+#list{display:grid;gap:10px;max-height:min(76vh,760px);overflow-y:auto;padding:2px 8px 28px 2px;scrollbar-width:thin;scrollbar-color:#495775 var(--surface)}
+#list::-webkit-scrollbar{width:7px}
+#list::-webkit-scrollbar-track{background:var(--surface);border-radius:99px}
+#list::-webkit-scrollbar-thumb{background:#495775;border-radius:99px}
+#list::-webkit-scrollbar-thumb:hover{background:#66789c}
 .item{display:grid;grid-template-columns:102px minmax(0,1fr);gap:13px;text-align:left;padding:9px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .item:hover{background:var(--panel);border-color:#566687}
 .item.active{border-color:var(--accent);background:var(--panel)}
@@ -76,8 +88,8 @@ details ul{padding-left:18px}
 .footer strong{color:var(--ink);font-weight:600}
 [hidden]{display:none!important}
 @media(min-width:1600px){.layout{grid-template-columns:minmax(0,1fr) 390px}.item{grid-template-columns:120px minmax(0,1fr)}.thumb{width:120px;height:75px}}
-@media(max-width:950px){.layout{grid-template-columns:1fr}.rail{order:2}#list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.detail-head h2{font-size:25px}}
-@media(max-width:680px){.public-sites-inner,header,.toolbar,.layout,.footer{width:calc(100% - 28px)}.site-links{gap:12px;font-size:.82rem}header{display:block;padding-top:22px}.count{display:block;margin-top:10px}.insight{grid-template-columns:1fr;gap:12px}#list{grid-template-columns:1fr}.detail-head{display:block}.save{margin-top:0}.stage{aspect-ratio:4/3}.no-poster strong{font-size:25px}.toolbar{gap:8px}.toolbar button{padding:8px}}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.rail{order:2}#list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;padding-bottom:8px}.rail-wrap::after,.rail-cue{display:none!important}.detail-head h2{font-size:25px}}
+@media(max-width:680px){.public-sites{position:static}.public-sites-inner{width:calc(100% - 28px);min-height:0;padding:8px 0;gap:6px 10px}.research-badge{font-size:.62rem;padding:2px 8px}.site-links{width:100%;gap:4px 12px;font-size:.78rem}.site-links a{padding:2px 0}header,.toolbar,.layout,.footer{width:calc(100% - 28px)}header{display:block;padding:20px 0 16px}.count{display:block;margin-top:8px}.insight{grid-template-columns:1fr;gap:12px}#list{grid-template-columns:1fr}.detail-head{display:block}.save{margin-top:0}.stage{aspect-ratio:4/3}.stage:has(.no-poster) .start{padding-bottom:18px}.no-poster{padding:48px 18px 88px}.no-poster strong{font-size:19px}.toolbar{gap:8px}.toolbar button{padding:8px}}
 </style>
 <script src="gallery-data.js" defer></script>
 <script src="app.js" defer></script>
@@ -118,7 +130,8 @@ details ul{padding-left:18px}
   </article>
   <aside class="rail">
     <div class="rail-head"><h2>Explore the possibilities</h2><span class="note" id="shown"></span></div>
-    <nav id="list" aria-label="Visual inspirations"></nav>
+    <div class="rail-wrap" id="rail-wrap"><nav id="list" aria-label="Visual inspirations"></nav></div>
+    <div class="rail-cue" aria-hidden="true">Scroll list for more ↓</div>
   </aside>
 </main>
 <div class="footer"><strong>Watch → notice → consider a small experiment.</strong> These are linked upstream showcases, not claims that we reproduced them or measured their performance. Saved ideas stay in this browser.</div>

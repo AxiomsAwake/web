@@ -9,11 +9,13 @@
  for(const name of [...new Set(items.map(r=>r.category||'More ideas'))].sort()){$('category').add(new Option(name,name));}
  $('count').textContent=items.length+' visual references · '+new Set(items.map(r=>r.engine)).size+' engines';
  function remember(){try{localStorage.setItem(storage,JSON.stringify([...saved]));}catch{}}
+ function fallbackPoster(r,offline){const panel=el('div',undefined,'no-poster');const copy=el('div');copy.append(el('span',r.engine),el('strong',r.title));if(offline)copy.append(el('small','Preview unavailable offline · external reference'));panel.append(copy);return panel;}
+ function syncRailCue(){const list=$('list'),wrap=$('rail-wrap');if(!wrap)return;const more=list.scrollHeight-list.clientHeight-list.scrollTop>12;wrap.classList.toggle('has-more',more);}
  function choose(r){
   selected=r;const stage=$('stage');stage.replaceChildren();
   const p=poster(r);
-  if(p){const img=el('img');img.src=p;img.alt=r.title+' — upstream preview';img.referrerPolicy='no-referrer';stage.append(img);}
-  else{const panel=el('div',undefined,'no-poster');const copy=el('div');copy.append(el('span',r.engine),el('strong',r.title));panel.append(copy);stage.append(panel);}
+  if(p){const img=el('img');img.src=p;img.alt=r.engine+' reference';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.replaceWith(fallbackPoster(r,true)));stage.append(img);}
+  else{stage.append(fallbackPoster(r,false));}
   stage.append(el('span',r.visual.type==='interactive'?'Interactive reference':'Video reference','media-label'));
   const overlay=el('div',undefined,'start'),start=el('button',r.visual.type==='interactive'?'Explore this demo ↗':'▶ Watch the showcase');start.type='button';
   start.addEventListener('click',()=>{
@@ -31,13 +33,16 @@
  function renderList(){const q=$('search').value.toLowerCase().trim(),engine=$('engine').value,category=$('category').value;
   visible=items.filter(r=>(!engine||r.engine===engine)&&(!category||(r.category||'More ideas')===category)&&(!onlySaved||saved.has(r.id))&&(!q||[r.engine,r.title,r.capability,r.whyInteresting,r.adoption.question].join(' ').toLowerCase().includes(q)));
   $('shown').textContent=visible.length+(visible.length===1?' example':' examples');
-  $('list').replaceChildren(...visible.map(r=>{const b=el('button',undefined,'item'+(r.id===selected.id?' active':''));b.type='button';b.setAttribute('aria-label',r.engine+': '+r.title);b.setAttribute('aria-current',String(r.id===selected.id));const p=poster(r);if(p){const image=el('img',undefined,'thumb');image.src=p;image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';b.append(image);}else b.append(el('span',r.visual.type==='interactive'?'LIVE DEMO':'PLAY VIDEO','thumb thumb-label'));const copy=el('span');copy.append(el('span',r.engine+(saved.has(r.id)?' · saved':''),'engine'),el('strong',r.title));if(r.eraLabel)copy.append(el('span',r.eraLabel,'era'));b.append(copy);b.addEventListener('click',()=>choose(r));return b;}));
+  $('list').replaceChildren(...visible.map(r=>{const b=el('button',undefined,'item'+(r.id===selected.id?' active':''));b.type='button';b.setAttribute('aria-label',r.engine+': '+r.title);b.setAttribute('aria-current',String(r.id===selected.id));const p=poster(r),badge=()=>el('span',r.visual.type==='interactive'?'LIVE DEMO':'PLAY VIDEO','thumb thumb-label');if(p){const image=el('img',undefined,'thumb');image.src=p;image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.replaceWith(badge()));b.append(image);}else b.append(badge());const copy=el('span');copy.append(el('span',r.engine+(saved.has(r.id)?' · saved':''),'engine'),el('strong',r.title));if(r.eraLabel)copy.append(el('span',r.eraLabel,'era'));b.append(copy);b.addEventListener('click',()=>choose(r));return b;}));
   if(!visible.length)$('list').append(el('p','No matching ideas. Try another filter.','empty'));
+  requestAnimationFrame(syncRailCue);
  }
  $('save').addEventListener('click',()=>{saved.has(selected.id)?saved.delete(selected.id):saved.add(selected.id);remember();syncSave();renderList();});
  function filter(){renderList();if(visible.length&&!visible.some(r=>r.id===selected.id))choose(visible[0]);}
  $('kept').addEventListener('click',()=>{onlySaved=!onlySaved;$('kept').setAttribute('aria-pressed',String(onlySaved));filter();});
  for(const id of ['search','engine','category'])$(id).addEventListener(id==='search'?'input':'change',filter);
  $('next').addEventListener('click',()=>{if(visible.length)choose(visible[(visible.findIndex(r=>r.id===selected.id)+1)%visible.length]);});
- choose(items.find(r=>r.id==='playcanvas-relightable-courtyard')||selected);
+ $('list').addEventListener('scroll',syncRailCue,{passive:true});
+ window.addEventListener('resize',syncRailCue,{passive:true});
+ choose(selected);
 })();
