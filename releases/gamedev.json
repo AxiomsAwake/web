@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:4d2a4455f544217fe218e138826d55b404c1fac7de38b934660879a8f8865cd1",
-  "digest": "b50130be0c25c576630c622155441c0509ca50343719c142c36dc26f07984351",
+  "artifact_digest": "sha256:e074f16f441f04292c7b6b1baf313cf300270e02ec263782d6ce75ab8647bd33",
+  "digest": "dcc067d5c160ab0a842890aa3d6694f65bb44639304539442bbfc7cc753e9c20",
   "files": [
     {
       "bytes": 7764,
@@ -16,7 +16,7 @@
     {
       "bytes": 9540,
       "path": "app.html",
-      "sha256": "4432812b467d33ebd6dab5517f132f77dc1d6532d6801c8d10e88b62d9552d8e"
+      "sha256": "14ab251d3e565bfe6afce1c11a56355c099ced1334a5db220fb28555d3df0c8e"
     },
     {
       "bytes": 276,
@@ -26,7 +26,7 @@
     {
       "bytes": 4861,
       "path": "build.json",
-      "sha256": "0202e86b6952b803b7fda3edf6dbe9cb585f4ed7ffdb4578465642c75a229dfb"
+      "sha256": "304cc22e2047ccb0dc9e6efa68cd5dbf6ae36fd0a863f13064a1b9eb0130ddd5"
     },
     {
       "bytes": 7344,
@@ -34,14 +34,14 @@
       "sha256": "806c9bda61a61b54306115ef230ea07a711e7a5b6c927235ca9e865880485737"
     },
     {
-      "bytes": 1855,
+      "bytes": 8158,
       "path": "demo-notes.html",
-      "sha256": "b255907cafbec4072cdd3296d5e499dd9a39fd97e804095397f5881c7899704a"
+      "sha256": "372b1e4df642065b4ddfac04311d446fc96a1264de0197e5f793c7b7bbd0f538"
     },
     {
-      "bytes": 1262,
+      "bytes": 1344,
       "path": "demo-notes.md",
-      "sha256": "ef2b43f803e77570e4d9477ac0c1efd996f7c52d852908fb2681c63775c9557c"
+      "sha256": "49715da2f55b4c2583cc3c304363fd57a187d36a0a8fee02a90133f270c87552"
     },
     {
       "bytes": 2622,
@@ -69,9 +69,9 @@
       "sha256": "6a6caaf9bdea5e2f3556595d14b68849b9a0f0527de9fa50322c0f388fea4a0b"
     },
     {
-      "bytes": 685,
+      "bytes": 977,
       "path": "explosion-lab/index.html",
-      "sha256": "53c419adfeb45d34d2262a7a986ca5e89ec725a17d3b64bb151afd488b71c7a8"
+      "sha256": "c0836b7761e050a2f6965fec0ecdaff688e745ae2356d5869627f5363204e65d"
     },
     {
       "bytes": 1061,
@@ -129,9 +129,9 @@
       "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
     },
     {
-      "bytes": 11045,
+      "bytes": 11747,
       "path": "index.html",
-      "sha256": "50a780f4705c7d655875471a65742e8686cb6fc279ebb5d3e492037a4c5abd73"
+      "sha256": "708b0183940676dc549c7c13bd651d69fc7c01e2df4dadc775ceb61de8336ff9"
     },
     {
       "bytes": 5687,
@@ -144,9 +144,9 @@
       "sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16"
     },
     {
-      "bytes": 100968444,
+      "bytes": 101015876,
       "path": "index.pck",
-      "sha256": "92ef0557de64cd649f0e7a91847f86b0106503c14295623c3e48f985960cb57e"
+      "sha256": "b6436b4a1445b9a3d4f5be41556d43aa8517ccf87de1384e385f9bc519ff9e3a"
     },
     {
       "bytes": 21443,
@@ -164,9 +164,9 @@
       "sha256": "35911a1d6ddca8fa4d3f51d0cf446320d91cb99ca71e2b3f9521f5c0fece05e0"
     },
     {
-      "bytes": 352293,
+      "bytes": 353637,
       "path": "planet-reference.html",
-      "sha256": "6d70946a74c374c56f9090427ea68ff3aeec91745e75f050525c36cd12359104"
+      "sha256": "d2df21cff9b11307161acd390bf10c1bb63d293a55efb81aeaf8fa634628983e"
     },
     {
       "bytes": 535,
@@ -205,14 +205,14 @@
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 966199989,
-  "release_asset_name": "gamedev-95d46f830e7397db862f28190983376eb8c545e2.zip",
-  "release_asset_size": 102295852,
-  "release_id": 502684694,
-  "release_tag": "studio-95d46f830e7397db862f28190983376eb8c545e2",
+  "release_asset_id": 967440556,
+  "release_asset_name": "gamedev-a36fad3bf56fca70525099ac1d1d494b1a5f3ef1.zip",
+  "release_asset_size": 102333494,
+  "release_id": 503016602,
+  "release_tag": "studio-a36fad3bf56fca70525099ac1d1d494b1a5f3ef1",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 52562169763,
+  "run_id": 52608172768,
   "schema": 1,
   "site": "gamedev",
   "smoke": {
@@ -226,7 +226,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "95d46f830e7397db862f28190983376eb8c545e2",
+  "source_sha": "a36fad3bf56fca70525099ac1d1d494b1a5f3ef1",
   "suspended": false,
-  "watermark": "95d46f830e7397db862f28190983376eb8c545e2"
+  "watermark": "a36fad3bf56fca70525099ac1d1d494b1a5f3ef1"
 }

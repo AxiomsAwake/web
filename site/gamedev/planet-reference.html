@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d13">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; worker-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23070d13%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2713%27 fill=%27none%27 stroke=%27%2387f2e3%27 stroke-width=%273%27/%3E%3Cellipse cx=%2724%27 cy=%2724%27 rx=%276%27 ry=%2713%27 fill=%27none%27 stroke=%27%2387f2e3%27 stroke-width=%272%27/%3E%3Cpath d=%27M11 24h26%27 stroke=%27%2387f2e3%27 stroke-width=%272%27/%3E%3C/svg%3E">
 <title>Kleptone · Planet explorer</title>
 <style>
 *{box-sizing:border-box}
@@ -334,6 +335,11 @@ header:before{content:'';position:absolute;inset:0 -26px -20px;z-index:-1;backgr
 @media(max-width:500px){.tools{display:flex;padding:0}#help{display:none}#resolutionButton{width:34px;height:34px;font-size:11px}}
 @media(max-width:360px){.brand b,.brand small{display:none}#crest{display:block}}
 @media(max-width:340px){#crest{display:none}}
+#showcaseBack{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:10px;border-radius:20px;border:1px solid #b5cfe733;background:#08111ddb;color:#c7d8fe;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+#showcaseBack:hover{border-color:var(--cool);color:var(--cool);background:#172c3a}
+#showcaseBack[hidden]{display:none}
+@media(max-width:960px){#showcaseBack span{display:none}#showcaseBack{padding:0 10px;margin-right:6px}}
+@media(max-width:500px){#showcaseBack{height:32px;padding:0 8px;margin-right:4px}}
 </style>
 </head>
 <body>
@@ -341,6 +347,7 @@ header:before{content:'';position:absolute;inset:0 -26px -20px;z-index:-1;backgr
 <section id="stage" aria-label="Kleptone terrain">
 <canvas id="view" aria-label="Interactive globe. Drag to move, double-click to zoom and right-drag to tilt."></canvas>
 <header>
+<a id="showcaseBack" href="./index.html" hidden aria-label="Back to GameDev Showcase">← <span>GameDev Showcase</span></a>
 <div class="brand">
 <svg viewBox="0 0 36 40" id="crest" aria-hidden="true"><path d="M18 2 34 11v17L18 38 2 28V11ZM18 8 8 14v11l10 7 10-7M28 14 18 20 8 14M18 20v12"/><path d="M18 2v6"/></svg>
 <div><b>KLEPTONE</b><small id="biome">THE KEEPERS</small></div>
@@ -6841,8 +6848,9 @@ async function visit(seed,remember=false){
     }
     renderFrame();updateTransport();animateSite();
     tip.hidden=true;
-    $('loading').style.opacity=0;
-    setTimeout(()=>$('loading').style.display='none',310);
+    const loading=$('loading');
+    loading.style.opacity='0';
+    loading.style.display='none';
   }catch(e){
     if(!renderer)failure(e);
     else{tip.textContent='Generation failed. Choose another seed.';console.error(e)}
@@ -6898,6 +6906,7 @@ function describe(){
   if(world.basin.active)row(land,'Local river',world.basin.siteArea.toFixed(1)+' km² draining here · '+world.basin.siteFlow.toFixed(2)+' m³/s');
 }
 async function start(){
+  if(/(?:^|\/)planet-reference\.html$/i.test(location.pathname))$('showcaseBack').hidden=false;
   setup();installAtlas();
   const panel=$('seedPanel'),field=$('seedField');
   $('roll').onclick=rollWorld;
