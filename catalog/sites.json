@@ -2,6 +2,7 @@
   "schema": 1,
   "sites": {
     "little-lines": {
+      "section": "games",
       "producer": "AxiomsAwake/LittleLines",
       "enabled": true,
       "workflow": ".github/workflows/verify.yml",
@@ -11,6 +12,7 @@
       "release_asset": "little-lines-{sha}.zip"
     },
     "axis": {
+      "section": "games",
       "producer": "AxiomsAwake/InterdimTicTacToe",
       "enabled": true,
       "workflow": ".github/workflows/verify.yml",
@@ -20,6 +22,7 @@
       "release_asset": "axis-{sha}.zip"
     },
     "axiomixer": {
+      "section": "games",
       "producer": "AxiomsAwake/Axiomixer",
       "enabled": true,
       "workflow": ".github/workflows/verify.yml",
@@ -29,6 +32,7 @@
       "artifact": "axiomixer-{sha}"
     },
     "romi16": {
+      "section": "games",
       "producer": "AxiomsAwake/Romi16",
       "enabled": true,
       "workflow": ".github/workflows/ci-cd.yml",
@@ -38,6 +42,7 @@
       "release_asset": "romi16-{sha}.zip"
     },
     "earth-sim": {
+      "section": "games",
       "producer": "AxiomsAwake/CompBioEarthSim",
       "enabled": true,
       "workflow": ".github/workflows/ci.yml",
@@ -47,6 +52,7 @@
       "description": "Explore a conceptual cellular world of terrain, climate and pollution."
     },
     "crispery-room": {
+      "section": "games",
       "producer": "AxiomsAwake/CrisperyRoom",
       "enabled": true,
       "workflow": ".github/workflows/game.yml",
@@ -56,6 +62,7 @@
       "release_asset": "crispery-room-{sha}.zip"
     },
     "the-keepers": {
+      "section": "games",
       "producer": "AxiomsAwake/TheKeepers",
       "enabled": true,
       "workflow": ".github/workflows/release.yml",
@@ -69,42 +76,40 @@
       "kind": "Strategy demo",
       "description": "An experimental command battle built with Godot."
     },
-    "the-keepers-suite": {
-      "producer": "AxiomsAwake/TheKeepers",
-      "enabled": true,
-      "workflow": ".github/workflows/release.yml",
-      "manifest_path": "web-publish-suite.json",
-      "accepted_release_channels": [
-        "prerelease",
-        "stable"
-      ],
-      "release_manifest_path": "release/manifest.json",
-      "release_asset": "TheKeepers-{tag}-suite-web.zip",
-      "title": "The Keepers Command Studio",
-      "kind": "Strategy studio",
-      "description": "Edit unit candidates and test command battles in a browser workspace."
-    },
     "gamedev": {
+      "section": "capabilities",
       "producer": "AxiomsAwake/GameDev",
       "enabled": true,
       "workflow": ".github/workflows/verify-web.yml",
-      "title": "GameDev Capability Studio",
-      "kind": "Game development studio",
-      "description": "Explore runnable Godot examples for game design, implementation and evaluation.",
+      "title": "GameDev Capabilities Showcase",
+      "kind": "Interactive capabilities",
+      "description": "Explore unified, reusable interactive capabilities in one browser workspace: living worlds, multiscale planets, real-time destruction, entities and motion, and authoring tools.",
+      "links": [
+        {
+          "label": "Living World & Maps",
+          "href": "app.html?mode=world"
+        },
+        {
+          "label": "Planet & Multiscale",
+          "href": "app.html?mode=planet"
+        },
+        {
+          "label": "Explosions & Destruction",
+          "href": "app.html?mode=explosions"
+        },
+        {
+          "label": "Entities & Motion",
+          "href": "app.html?mode=entities"
+        },
+        {
+          "label": "Workbench",
+          "href": "app.html?mode=workbench"
+        }
+      ],
       "release_asset": "gamedev-{sha}.zip"
     },
-    "explosion-lab": {
-      "producer": "AxiomsAwake/GameDev",
-      "enabled": true,
-      "workflow": ".github/workflows/explosion-lab-web.yml",
-      "manifest_path": "web-publish-explosion-lab.json",
-      "artifact": "explosion-lab-{sha}",
-      "public_path": "gamedev/explosion-lab",
-      "title": "Explosion Lab",
-      "kind": "Interactive effects lab",
-      "description": "Compare, tune and share reproducible real-time explosion effects."
-    },
     "living-worlds": {
+      "section": "games",
       "producer": "AxiomsAwake/LivingWorlds",
       "enabled": false,
       "workflow": ".github/workflows/verify.yml",
@@ -114,38 +119,26 @@
       "description": "Reserved for a deliberately approved public experience; private design archives are not published."
     },
     "cross-engine-comparison": {
+      "section": "research",
       "producer": "AxiomsAwake/GameDev",
       "enabled": true,
       "workflow": ".github/workflows/cross-engine-web.yml",
       "manifest_path": "web-publish-cross-engine-comparison.json",
       "release_asset": "cross-engine-comparison-{sha}.zip",
       "title": "Cross-engine comparison",
-      "kind": "Research showcase",
-      "description": "Compare selected engine examples and retained replication evidence."
+      "kind": "Engine comparison",
+      "description": "Compare selected external engine examples and retained replication evidence."
     },
     "engine-inspiration": {
+      "section": "research",
       "producer": "AxiomsAwake/GameDev",
       "enabled": true,
       "workflow": ".github/workflows/cross-engine-web.yml",
       "manifest_path": "web-publish-engine-inspiration.json",
       "release_asset": "engine-inspiration-{sha}.zip",
       "title": "Engine inspiration",
-      "kind": "Research showcase",
+      "kind": "External inspiration",
       "description": "Explore upstream scenes, useful capabilities and possible GameDev experiments."
-    },
-    "the-keepers-three-fronts": {
-      "producer": "AxiomsAwake/TheKeepers",
-      "enabled": true,
-      "workflow": ".github/workflows/three-fronts-showcase.yml",
-      "manifest_path": "web-publish-three-fronts.json",
-      "release_asset": "the-keepers-three-fronts-{sha}.zip",
-      "accepted_release_channels": [
-        "prerelease"
-      ],
-      "title": "The Keepers: Three Fronts",
-      "kind": "Playable showcase",
-      "description": "Lead three connected fronts of Kleptone across planetary, sector and tactical command.",
-      "source_branch": "demo/three-fronts"
     }
   }
 }

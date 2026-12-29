@@ -21,6 +21,12 @@ HASHED = re.compile(r"assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.[a-f0-9]{8,64}\
 RESERVED = {"__release.json"}
 # Maintainer-owned static information, never a producer or playable catalogue entry.
 INFORMATION = {"media-publisher": frozenset({"index.html", "privacy.html", "terms.html", "style.css"})}
+SECTIONS = ("games", "capabilities", "research")
+SECTION_SLOTS = {
+    "games": ("<!-- GAMES_CARDS -->", "Complete games appear here after their first successful publication."),
+    "capabilities": ("<!-- CAPABILITIES_CARDS -->", "The unified capabilities showcase appears here after its first successful publication."),
+    "research": ("<!-- RESEARCH_CARDS -->", "External engine research and inspiration viewers appear here after publication."),
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -119,6 +125,20 @@ def registry(repo: Path) -> dict:
             require(parent != key and parent in sites and public_path(parent, sites[parent]) == parent,
                     "Nested public path requires a distinct registered top-level parent")
         require(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", entry.get("producer", "")) is not None, "Invalid producer")
+        section = entry.get("section", "games")
+        require(isinstance(section, str) and section in SECTIONS, "Invalid catalog section")
+        if "links" in entry:
+            links = entry["links"]
+            require(isinstance(links, list), "Invalid catalog links")
+            for link in links:
+                require(isinstance(link, dict), "Invalid catalog link")
+                label = link.get("label")
+                href = link.get("href")
+                require(isinstance(label, str) and bool(label.strip()), "Invalid catalog link label")
+                require(isinstance(href, str) and bool(href), "Invalid catalog link href")
+                require(not any(c in href for c in ("\\", "\x00", "\n", "\r", ":", "#"))
+                        and not href.startswith("/"), "Unsafe catalog link href")
+                safe_name(href.split("?", 1)[0])
         require(isinstance(entry.get("enabled"), bool), "enabled must be explicit")
         require(re.fullmatch(r"\.github/workflows/[A-Za-z0-9_-]+\.ya?ml", entry.get("workflow", "")) is not None, "Invalid source workflow")
         source_branch(entry)
@@ -275,6 +295,7 @@ def assemble(repo: Path, output: Path, commit: str) -> dict:
     output.mkdir(parents=True)
     deployment = {"schema": SCHEMA, "commit": commit, "sites": {}}
     cards = []
+    section_cards = {section: [] for section in SECTIONS}
     total = sum(r["bytes"] for files in selected_information.values() for r in files)
     require(total <= MAX_TOTAL, "Assembled site exceeds 900 MiB budget")
     for prefix in selected_information:
@@ -311,10 +332,36 @@ def assemble(repo: Path, output: Path, commit: str) -> dict:
         public['deployment_commit'] = commit
         write_json(output / path / "__release.json", public)
         deployment['sites'][site_id] = public
-        cards.append(f'<article><small>{html.escape(entry.get("kind", "game"))}</small><h2>{html.escape(entry["title"])}</h2><p>{html.escape(entry.get("description", ""))}</p><a href="./{path}/">Open {html.escape(entry["title"])} <span aria-hidden="true">→</span></a></article>')
+        section = entry.get("section", "games")
+        links = entry.get("links") or []
+        pills = ""
+        if links:
+            items = "".join(
+                f'<a class="mode-pill" href="./{path}/{html.escape(link["href"], quote=True)}">{html.escape(link["label"])}</a>'
+                for link in links
+            )
+            pills = f'<div class="mode-pills" aria-label="Capability modes">{items}</div>'
+        card_class = "card card-featured" if section == "capabilities" or links else "card"
+        card = (
+            f'<article class="{card_class}">'
+            f'<small>{html.escape(entry.get("kind", "game"))}</small>'
+            f'<h3>{html.escape(entry["title"])}</h3>'
+            f'<p>{html.escape(entry.get("description", ""))}</p>'
+            f'{pills}'
+            f'<a class="card-cta" href="./{path}/">Open {html.escape(entry["title"])} <span aria-hidden="true">→</span></a>'
+            f'</article>'
+        )
+        cards.append(card)
+        section_cards[section].append(card)
     template = (repo / "catalog/index.html").read_text(encoding="utf-8")
     empty = '<p class="empty">The catalogue is being prepared. Games appear here after their first successful publication.</p>'
-    (output / "index.html").write_text(template.replace("<!-- CARDS -->", "\n".join(cards) or empty), encoding="utf-8")
+    rendered = template
+    for section, (slot, section_empty) in SECTION_SLOTS.items():
+        if slot in rendered:
+            rendered = rendered.replace(slot, "\n".join(section_cards[section]) or f'<p class="empty">{section_empty}</p>')
+    if "<!-- CARDS -->" in rendered:
+        rendered = rendered.replace("<!-- CARDS -->", "\n".join(cards) or empty)
+    (output / "index.html").write_text(rendered, encoding="utf-8")
     (output / ".nojekyll").write_text("")
     (output / "404.html").write_text('<!doctype html><meta name="viewport" content="width=device-width"><title>Not found</title><h1>This page is not available.</h1><p>Return to the Axioms Awake catalogue.</p>')
     write_json(output / "deployment.json", deployment)

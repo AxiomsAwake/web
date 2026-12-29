@@ -172,7 +172,7 @@ the deployed HTML and its links before using them in Google OAuth Branding.
 
 ## Capacity and tests
 
-Current conservative guards: 90 MiB per file, 250 MiB per sub-site, 900 MiB combined current serving payload, and 5,000 files per sub-site. GitHub Pages currently limits the published site to 1 GB and has a soft 100 GB/month bandwidth allowance. Normal Git rejects files over 100 MiB; LFS pointers are not a Pages asset-serving solution. Monitor Git history growth separately from the current serving tree. Do not copy every historical build or native installer into this repository. If actual traffic/headers/commercial-hosting needs outgrow Pages, retain this producer contract and change the final serving adapter rather than multiplying public mirrors.
+Current conservative guards: 99 MiB per file, 250 MiB per sub-site, 900 MiB combined current serving payload, and 5,000 files per sub-site. GitHub Pages currently limits the published site to 1 GB and has a soft 100 GB/month bandwidth allowance. Normal Git rejects files over 100 MiB; LFS pointers are not a Pages asset-serving solution. Monitor Git history growth separately from the current serving tree. Do not copy every historical build or native installer into this repository. If actual traffic/headers/commercial-hosting needs outgrow Pages, retain this producer contract and change the final serving adapter rather than multiplying public mirrors.
 
 ```bash
 python3 -m unittest discover -s tests -v

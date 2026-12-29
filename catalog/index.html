@@ -4,14 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10131b">
-<meta name="description" content="Independent browser games and experiments from Axioms Awake Gaming.">
-<title>Axioms Awake Gaming — Play</title>
+<meta name="description" content="Complete browser games, the unified GameDev capabilities showcase, and external engine research from Axioms Awake Gaming.">
+<title>Axioms Awake Gaming — Showcase Portal</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#10131b;color:#f2f4fb}*{box-sizing:border-box}body{margin:0}main{max-width:1160px;margin:auto;padding:clamp(24px,6vw,80px) 24px}header{max-width:760px;margin-bottom:52px}.eyebrow,small{text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;color:#a6b8dc}h1{font-size:clamp(2.7rem,7vw,5rem);letter-spacing:-.05em;line-height:1.04;margin:20px 0}header p{font-size:1.12rem;line-height:1.65;color:#b9c3d6;max-width:590px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}article{display:flex;flex-direction:column;border:1px solid #30394c;border-radius:18px;padding:28px;background:linear-gradient(145deg,#1b2231,#151a25)}h2{font-size:1.55rem;margin:18px 0 8px}article p{line-height:1.65;color:#b9c3d6;flex:1;margin-bottom:28px}a{display:block;min-height:44px;padding:12px 16px;text-decoration:none;color:#10131b;background:#c7d8fe;border-radius:9px;font-weight:650}a:hover{background:#e4edff}a:focus-visible{outline:3px solid #ffdb8a;outline-offset:5px}a span{float:right}footer{margin-top:52px;border-top:1px solid #30394c;padding-top:24px;color:#a6b0c3;font-size:.85rem;line-height:1.6}.empty{padding:24px;border:1px solid #30394c;border-radius:12px}@media(prefers-reduced-motion:no-preference){a{transition:background .15s}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--bg:#10131b;--surface:#161b27;--card-a:#1b2231;--card-b:#141924;--card-border:#2d3649;--card-border-hover:#495775;--text:#f2f4fb;--muted:#b4bfd4;--eyebrow:#a6b8dc;--accent:#c7d8fe;--accent-hover:#e4edff;--accent-ink:#10131b;--research-accent:#98e3d9;--research-border:#294145;--research-bg:#141f22;--focus:#ffdb8a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 18% -10%,#1d2740 0%,transparent 48%),radial-gradient(circle at 88% 12%,#162b2c 0%,transparent 38%),var(--bg);color:var(--text);min-height:100vh}
+.skip-link{position:absolute;left:-9999px;top:12px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:16px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(16,19,27,.86);border-bottom:1px solid rgba(45,54,73,.85)}
+.topbar-inner{max-width:1160px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:750;letter-spacing:-.02em;font-size:1rem;white-space:nowrap}
+.brand-dot{width:10px;height:10px;border-radius:999px;background:var(--accent);box-shadow:0 0 14px rgba(199,216,254,.65)}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;border:1px solid transparent}
+.nav a:hover{color:var(--text);background:rgba(199,216,254,.08);border-color:rgba(199,216,254,.18)}
+.nav a.nav-research:hover{color:var(--research-accent);background:rgba(152,227,217,.08);border-color:rgba(152,227,217,.22)}
+main{max-width:1160px;margin:auto;padding:clamp(32px,6vw,72px) 24px 64px}
+header.hero{max-width:820px;margin-bottom:clamp(40px,6vw,68px)}
+.eyebrow,small{text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--eyebrow);font-weight:650}
+h1{font-size:clamp(2.4rem,6.5vw,4.5rem);letter-spacing:-.045em;line-height:1.05;margin:16px 0 18px}
+.hero p{font-size:clamp(1.02rem,2vw,1.15rem);line-height:1.65;color:var(--muted);max-width:640px;margin:0 0 28px}
+.pillar-jumps{display:flex;gap:12px;flex-wrap:wrap}
+.jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:650;font-size:.95rem;border:1px solid var(--card-border);background:var(--surface);color:var(--text)}
+.jump-primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.jump-primary:hover{background:var(--accent-hover)}
+.jump:not(.jump-primary):hover{border-color:var(--card-border-hover);background:#202739}
+.pillar{padding-top:44px;margin-top:44px;border-top:1px solid rgba(45,54,73,.75);scroll-margin-top:76px}
+.pillar:first-of-type{padding-top:0;margin-top:0;border-top:0}
+.pillar-head{max-width:740px;margin-bottom:24px}
+.pillar-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.03em;margin:8px 0 10px}
+.pillar-head p{margin:0;color:var(--muted);line-height:1.6;font-size:1rem}
+.pillar-research .eyebrow{color:var(--research-accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.capabilities-slot{display:grid;grid-template-columns:1fr;gap:18px}
+article.card{display:flex;flex-direction:column;border:1px solid var(--card-border);border-radius:18px;padding:26px;background:linear-gradient(145deg,var(--card-a),var(--card-b))}
+article.card:hover{border-color:var(--card-border-hover)}
+article.card h3{font-size:1.45rem;letter-spacing:-.02em;margin:14px 0 8px}
+article.card p{line-height:1.65;color:var(--muted);flex:1;margin:0 0 24px}
+article.card-featured{padding:clamp(26px,4vw,38px);border-color:#3a4a6b;background:linear-gradient(135deg,#1f2a42 0%,#151c2b 62%,#16242b 100%);box-shadow:0 18px 48px rgba(0,0,0,.28)}
+article.card-featured h3{font-size:clamp(1.6rem,3vw,2rem);margin:12px 0 10px}
+article.card-featured p{max-width:760px;font-size:1.05rem;margin-bottom:22px}
+.mode-pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.mode-pill{display:inline-flex;align-items:center;min-height:42px;padding:9px 15px;border-radius:999px;background:rgba(199,216,254,.1);border:1px solid rgba(199,216,254,.28);color:var(--text);text-decoration:none;font-size:.9rem;font-weight:600}
+.mode-pill:hover{background:rgba(199,216,254,.2);border-color:rgba(199,216,254,.55)}
+.card-cta{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:12px 16px;text-decoration:none;color:var(--accent-ink);background:var(--accent);border-radius:10px;font-weight:650;gap:12px}
+.card-cta:hover{background:var(--accent-hover)}
+article.card-featured .card-cta{align-self:flex-start;min-width:min(100%,320px)}
+.pillar-research article.card{background:linear-gradient(145deg,var(--research-bg),#12191c);border-color:var(--research-border)}
+.pillar-research article.card:hover{border-color:#3f6367}
+.pillar-research small{color:var(--research-accent)}
+.pillar-research .card-cta{background:#213438;color:var(--research-accent);border:1px solid #35565a}
+.pillar-research .card-cta:hover{background:#294348;color:#d6faf5}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+footer{margin-top:64px;border-top:1px solid var(--card-border);padding-top:24px;color:var(--muted);font-size:.86rem;line-height:1.65}
+.empty{padding:24px;border:1px solid var(--card-border);border-radius:12px;color:var(--muted);background:var(--surface);margin:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){.nav a,.jump,.mode-pill,.card-cta,article.card{transition:background .15s,border-color .15s,color .15s}}
+@media(max-width:680px){.topbar-inner{padding:10px 16px}.nav{width:100%}.nav a{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:.85rem}main{padding:28px 16px 48px}article.card{padding:22px}.mode-pill{flex:1 1 calc(50% - 10px);justify-content:center;text-align:center}article.card-featured .card-cta{width:100%;min-width:0}}
 </style>
 </head>
-<body><main>
-<header><div class="eyebrow">Axioms Awake Gaming</div><h1>Choose a world.<br>Start playing.</h1><p>Independent games, simulations and experiments. Each opens directly in your browser, with its own controls and character.</p></header>
-<section class="grid" aria-label="Published games and experiences"><!-- CARDS --></section>
-<footer>Axioms Awake Gaming · Individual games retain their own credits and terms.<br>This catalogue lists published outputs, not every project in development.</footer>
-</main></body></html>
+<body>
+<a class="skip-link" href="#games">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span>Axioms Awake Gaming</a>
+    <nav class="nav" aria-label="Portal sections">
+      <a href="#games">Complete Games</a>
+      <a href="#capabilities">GameDev Capabilities</a>
+      <a class="nav-research" href="#research">Engine Research &amp; Inspiration</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Public Showcase Portal</div>
+    <h1>Choose a world.<br>Explore every layer.</h1>
+    <p>Play complete browser games, step into the unified GameDev capabilities showcase, or inspect separate external engine research and scene inspiration.</p>
+    <div class="pillar-jumps">
+      <a class="jump jump-primary" href="#games">Browse Complete Games</a>
+      <a class="jump" href="#capabilities">Open Capabilities Showcase</a>
+      <a class="jump" href="#research">Engine Research</a>
+    </div>
+  </header>
+
+  <section id="games" class="pillar" aria-labelledby="games-heading">
+    <div class="pillar-head">
+      <div class="eyebrow">Pillar 01 · Playable Releases</div>
+      <h2 id="games-heading">Complete Games</h2>
+      <p>Standalone games and simulations published directly to the browser, each with its own controls, rules and character.</p>
+    </div>
+    <div class="grid"><!-- GAMES_CARDS --></div>
+  </section>
+
+  <section id="capabilities" class="pillar" aria-labelledby="capabilities-heading">
+    <div class="pillar-head">
+      <div class="eyebrow">Pillar 02 · Unified Workspace</div>
+      <h2 id="capabilities-heading">GameDev Capabilities</h2>
+      <p>One interactive showcase covering living worlds, multiscale planets, destruction effects, entities and motion, and authoring tools.</p>
+    </div>
+    <div class="capabilities-slot"><!-- CAPABILITIES_CARDS --></div>
+  </section>
+
+  <section id="research" class="pillar pillar-research" aria-labelledby="research-heading">
+    <div class="pillar-head">
+      <div class="eyebrow">Pillar 03 · External Research</div>
+      <h2 id="research-heading">Engine Research &amp; Inspiration</h2>
+      <p>External cross-engine comparisons and upstream reference scenes, kept separate from GameDev’s own capabilities.</p>
+    </div>
+    <div class="grid"><!-- RESEARCH_CARDS --></div>
+  </section>
+
+  <footer>Axioms Awake Gaming · Individual games retain their own credits and terms.<br>This portal lists published browser outputs, not every project in development.</footer>
+</main>
+</body>
+</html>
