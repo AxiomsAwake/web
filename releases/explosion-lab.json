@@ -1,8 +1,8 @@
 {
   "active": true,
-  "artifact_digest": "sha256:25f919c8bdf9c9405824a1d10f60ce05a9ec6de7347f0e26b4a119ad11b27dc2",
-  "artifact_id": 17370005255,
-  "digest": "3feaad7137f299cb2289f620d7b8ee00405e0db5725a658b24852f05236dbac3",
+  "artifact_digest": "sha256:196f613daede174e544f3c002c6152978b4d58e874236a4bf6e9a0a4bc8807cf",
+  "artifact_id": 18117474785,
+  "digest": "587db58f638a6696cc747ae3208f2ec7a152104b4a1080553acf7a21955e420d",
   "files": [
     {
       "bytes": 123044,
@@ -12,7 +12,7 @@
     {
       "bytes": 1085,
       "path": "build-identity.json",
-      "sha256": "ba3871f11d75c16cb53f505571de0fed1c484918dc6458a60cadb6e26d74505b"
+      "sha256": "2af89f98b950e39d8aa80370cb336fa4c1e5d7b33ecbe516f6c42182e046d57d"
     },
     {
       "bytes": 11928,
@@ -32,7 +32,7 @@
     {
       "bytes": 6464,
       "path": "index.html",
-      "sha256": "5b1d54be5bdf1f1fc864ae4875a83c6001068aaa9f0f2974a1bf2de1b41ec510"
+      "sha256": "9250d245c63764ec6cf7a4cea075ca6af056bb5e7116e86473ac487f7542c162"
     },
     {
       "bytes": 5687,
@@ -45,9 +45,9 @@
       "sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16"
     },
     {
-      "bytes": 4349348,
+      "bytes": 4360836,
       "path": "index.pck",
-      "sha256": "16a666ba15779f541c62d6c74bb5dc896dc4c7ea03b5d442bb255e89113a4be2"
+      "sha256": "a087461745fead40faa2a9ec8724085fcd62f2e59633d5fa42bbb0f8d53749f1"
     },
     {
       "bytes": 21443,
@@ -64,7 +64,7 @@
   "public_path": "gamedev/explosion-lab",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 50633673417,
+  "run_id": 52458236801,
   "schema": 1,
   "site": "explosion-lab",
   "smoke": {
@@ -74,7 +74,7 @@
     "wait_hidden": "#status"
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "41e1dd9c62e92a6beb4cf86b434000ded20a6418",
+  "source_sha": "3cd2002d685bb34b743c1f90df4fcaf5dce73fe8",
   "suspended": false,
-  "watermark": "41e1dd9c62e92a6beb4cf86b434000ded20a6418"
+  "watermark": "3cd2002d685bb34b743c1f90df4fcaf5dce73fe8"
 }
