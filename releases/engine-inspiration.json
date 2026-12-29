@@ -1,7 +1,7 @@
 {
   "active": true,
-  "artifact_digest": "sha256:e02ddcfb34570b8a10004380cdbbb26e4981257d213bf1ed28bb25141da4e99f",
-  "digest": "a0da5f5c3ff5a68bafef3f89d890a25a575c93648f256bf6cc40d574e536584a",
+  "artifact_digest": "sha256:c4ac35e1c023b1f2ef372ce36dcf6d9dff6312f1a417c9afb806393776d8672e",
+  "digest": "852ecc23cad8d7cf22e57fab2f479528c3d4ee7b2219b08e7b588d8edb4b5b69",
   "files": [
     {
       "bytes": 5547,
@@ -14,20 +14,20 @@
       "sha256": "e32286e64f60514a633d877304cd951dafe48a9dcaade2881211fcacf105d5df"
     },
     {
-      "bytes": 8043,
+      "bytes": 10202,
       "path": "index.html",
-      "sha256": "02aa1dd0a8d22f774134a4af19efacff21b1f6f19dce7959742b7b22b27bd7ac"
+      "sha256": "2782e495a68d183e8d6a9fdb790bde90ef5349c0059d164398c08de3e62698be"
     }
   ],
   "package_kind": "release-asset",
-  "release_asset_id": 865932620,
-  "release_asset_name": "engine-inspiration-0af32cded779f6a7ad477d9fe187a598841a0763.zip",
-  "release_asset_size": 38755,
-  "release_id": 478385946,
-  "release_tag": "cross-engine-web-0af32cded779f6a7ad477d9fe187a598841a0763",
+  "release_asset_id": 965909059,
+  "release_asset_name": "engine-inspiration-9b2fb5a473bbc2db6f1fbc8297ebd6d716494d92.zip",
+  "release_asset_size": 40914,
+  "release_id": 502607003,
+  "release_tag": "cross-engine-web-9b2fb5a473bbc2db6f1fbc8297ebd6d716494d92",
   "retain_hashed_assets": false,
   "retained": [],
-  "run_id": 48810916394,
+  "run_id": 52552872429,
   "schema": 1,
   "site": "engine-inspiration",
   "smoke": {
@@ -36,7 +36,7 @@
     "touch": true
   },
   "source": "AxiomsAwake/GameDev",
-  "source_sha": "0af32cded779f6a7ad477d9fe187a598841a0763",
+  "source_sha": "9b2fb5a473bbc2db6f1fbc8297ebd6d716494d92",
   "suspended": false,
-  "watermark": "0af32cded779f6a7ad477d9fe187a598841a0763"
+  "watermark": "9b2fb5a473bbc2db6f1fbc8297ebd6d716494d92"
 }
