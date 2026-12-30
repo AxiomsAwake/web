@@ -510,6 +510,130 @@ const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
 const TAU=Math.PI*2, R=6200000;
 const view=$('view');
 function failure(e){$('loading').style.cssText='opacity:1;display:flex';$('loadingText').textContent='Unable to start the 3D view. '+e.message;console.error(e)}
+// Shared core physical optics & visual style constants mirrored from
+// capabilities/core/optics/earth_default.json and capabilities/core/profiles/*.json
+// (inlined so build.mjs packs one offline classic script under CSP default-src 'none').
+const CORE_EARTH_OPTICS = Object.freeze({
+  id: 'earth_default',
+  planet_radius_m: 6200000.0,
+  atmosphere_top_radius_m: 6300000.0,
+  atmosphere_thickness_m: 100000.0,
+  ground_albedo: Object.freeze([0.08, 0.10, 0.12]),
+  rayleigh: Object.freeze({
+    scattering_coeff_m: Object.freeze([5.802e-6, 13.558e-6, 33.1e-6]),
+    scale_height_m: 8000.0,
+  }),
+  mie: Object.freeze({
+    scattering_coeff_m: Object.freeze([3.996e-6, 3.996e-6, 3.996e-6]),
+    absorption_coeff_m: Object.freeze([4.4e-6, 4.4e-6, 4.4e-6]),
+    extinction_coeff_m: Object.freeze([8.396e-6, 8.396e-6, 8.396e-6]),
+    scale_height_m: 1200.0,
+    phase_g: 0.8,
+  }),
+  ozone: Object.freeze({
+    absorption_coeff_m: Object.freeze([0.65e-6, 1.881e-6, 0.085e-6]),
+    center_altitude_m: 25000.0,
+    half_width_m: 15000.0,
+  }),
+  solar: Object.freeze({
+    irradiance_rgb: Object.freeze([1.474, 1.8504, 1.91198]),
+    angular_radius_rad: 0.004675,
+    illuminance_lux: 110000.0,
+  }),
+  ocean: Object.freeze({
+    fresnel_f0: 0.02,
+    ior: 1.333,
+    cox_munk: Object.freeze({
+      min_roughness: 0.04,
+      max_roughness: 0.42,
+      wind_slope_base: 0.003,
+      wind_slope_coeff: 0.00316,
+      default_wind_mps: 4.5,
+      footprint_variance_scale: 0.018,
+    }),
+    beer_lambert: Object.freeze({
+      absorption_coeff_m: Object.freeze([0.45, 0.075, 0.025]),
+      deep_color: Object.freeze([0.0314, 0.1098, 0.2118]),
+      shelf_scatter_color: Object.freeze([0.065, 0.385, 0.445]),
+      shelf_depth_m: 45.0,
+      abyss_depth_m: 180.0,
+    }),
+  }),
+  acoustics: Object.freeze({
+    sea_level_pressure_pa: 101325.0,
+    scale_height_m: 8000.0,
+    min_gain: 0.0,
+    karman_cutoff_m: 100000.0,
+  }),
+});
+
+const CORE_VISUAL_STYLE_PROFILES = Object.freeze({
+  earth_photoreal: Object.freeze({
+    id: 'earth_photoreal',
+    label: 'Earth Photoreal',
+    tonemapper: 'agx',
+    exposure: 1.0,
+    saturation: 1.02,
+    contrast: 1.04,
+    atmosphere_tint: Object.freeze([1.0, 1.0, 1.0]),
+    atmosphere_scale_mult: 1.0,
+    ocean_tint: Object.freeze([1.0, 1.0, 1.0]),
+    ocean_roughness_mult: 1.0,
+    land_saturation: 1.0,
+    cloud_coverage: 0.48,
+    cloud_tint: Object.freeze([0.97, 0.98, 1.0]),
+    tilt_shift_strength: 0.0,
+    vignette_strength: 0.12,
+    ambient_energy: 0.28,
+    sun_color: Object.freeze([1.0, 0.975, 0.94]),
+    audio_style_id: 'earth_natural',
+  }),
+  nms_pulp_scifi: Object.freeze({
+    id: 'nms_pulp_scifi',
+    label: 'Pulp Sci-Fi',
+    tonemapper: 'pbr_neutral',
+    exposure: 1.08,
+    saturation: 1.24,
+    contrast: 1.08,
+    atmosphere_tint: Object.freeze([0.76, 1.12, 1.22]),
+    atmosphere_scale_mult: 1.45,
+    ocean_tint: Object.freeze([0.78, 1.18, 1.14]),
+    ocean_roughness_mult: 0.85,
+    land_saturation: 1.28,
+    cloud_coverage: 0.56,
+    cloud_tint: Object.freeze([1.05, 0.96, 0.9]),
+    tilt_shift_strength: 0.0,
+    vignette_strength: 0.18,
+    ambient_energy: 0.42,
+    sun_color: Object.freeze([1.0, 0.91, 0.78]),
+    audio_style_id: 'scifi_synth_bed',
+  }),
+  simcity_diorama: Object.freeze({
+    id: 'simcity_diorama',
+    label: 'Diorama',
+    tonemapper: 'pbr_neutral',
+    exposure: 1.05,
+    saturation: 1.14,
+    contrast: 1.06,
+    atmosphere_tint: Object.freeze([0.94, 1.02, 1.08]),
+    atmosphere_scale_mult: 0.78,
+    ocean_tint: Object.freeze([0.9, 1.06, 1.1]),
+    ocean_roughness_mult: 1.15,
+    land_saturation: 1.16,
+    cloud_coverage: 0.3,
+    cloud_tint: Object.freeze([1.0, 1.0, 1.0]),
+    tilt_shift_strength: 0.65,
+    vignette_strength: 0.22,
+    ambient_energy: 0.38,
+    sun_color: Object.freeze([1.0, 0.96, 0.88]),
+    audio_style_id: 'diorama_ambient',
+  }),
+});
+
+function getCoreStyleProfile(profileId){
+  return CORE_VISUAL_STYLE_PROFILES[profileId]||CORE_VISUAL_STYLE_PROFILES.earth_photoreal;
+}
+
 const phenomena={
   falls:['Waterfall','3392af','94edff','A stream spills over a scarp into a plunge pool. Spray drifts with the wind.'],
   lava:['Lava flow','901813','ff9233','A molten channel cuts through a basalt field. Crust forms dark rafts above the glowing interior.'],
@@ -589,8 +713,22 @@ function conditions(seed,biome,makeStream){
   const impermeability=main*.01*(biome===1||biome===3?.45:.95);
   const obstacles=bare?'Ejecta':thermal?'Fractured basalt':ice?'Crevasses':kind==='salt'?'Salt crust':
     setting>.6?'Talus':setting<.25?'Saturated soil':'Boulders';
-  return {kind,thermal,lava,bare,ice,ocean,dry,impermeability,uplift,humidity,temp,pressure,gases,strata,sky,rim,highCO2,
+  const coreOptics=typeof CORE_EARTH_OPTICS!=='undefined'?CORE_EARTH_OPTICS:null;
+  const coreProfile=typeof CORE_VISUAL_STYLE_PROFILES!=='undefined'?CORE_VISUAL_STYLE_PROFILES.earth_photoreal:null;
+  const opticsId=coreOptics?coreOptics.id:'earth_default';
+  const styleProfileId=coreProfile?coreProfile.id:'earth_photoreal';
+  const planetRadiusM=coreOptics?coreOptics.planet_radius_m:6200000.0;
+  const atmosphereTopRadiusM=coreOptics?coreOptics.atmosphere_top_radius_m:6300000.0;
+  const atmosphereScaleHeightM=coreOptics?coreOptics.rayleigh.scale_height_m:8000.0;
+  const fresnelF0=coreOptics?coreOptics.ocean.fresnel_f0:0.02;
+  const oceanDeepRgb=coreOptics?coreOptics.ocean.beer_lambert.deep_color.slice():[0.0314,0.1098,0.2118];
+  const oceanShelfRgb=coreOptics?coreOptics.ocean.beer_lambert.shelf_scatter_color.slice():[0.065,0.385,0.445];
+  const atmoTint=coreProfile?coreProfile.atmosphere_tint:[1,1,1];
+  const tonedSky=[sky[0]*atmoTint[0],sky[1]*atmoTint[1],sky[2]*atmoTint[2]];
+  const tonedRim=[rim[0]*atmoTint[0],rim[1]*atmoTint[1],rim[2]*atmoTint[2]];
+  return {kind,thermal,lava,bare,ice,ocean,dry,impermeability,uplift,humidity,temp,pressure,gases,strata,sky:tonedSky,rim:tonedRim,highCO2,
     wind,bearing,plants,density,height,side,offset,radius,lip,phase,grade,drop,spacing,vents,obstacles,
+    opticsId,styleProfileId,planetRadiusM,atmosphereTopRadiusM,atmosphereScaleHeightM,fresnelF0,oceanDeepRgb,oceanShelfRgb,
     pool:range(4.1,7.8),tint:range(.86,1.14),source:lava?Math.round(range(920,1160)):thermal?Math.round(range(139,290)):null};
 }
 
