@@ -7,7 +7,7 @@
   <style>
     body,html,#canvas { display:block; width:100%; height:100%; margin:0; background:#181b1e; color:#fcfbf7 }
     #canvas { outline:none }
-    #status { display:grid; place-content:center; gap:1rem; padding:1.5rem; position:fixed; inset:0; background:#181b1e; font:1rem/1.4 system-ui }
+    #status { display:grid; place-content:center; gap:1rem; padding:1.5rem; position:fixed; inset:0; z-index:1000; background:#181b1e; font:1rem/1.4 system-ui }
     #status strong { font-size:1.45rem; letter-spacing:-.03em }
     #status progress { width:100%; min-width: min(20rem,75vw); height:.45rem; accent-color:#ff673a }
     #message { color:#d5d7d9; max-width:31rem }
@@ -28,7 +28,7 @@
   <script src="index.js"></script>
   <script>
   'use strict';
-  const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":103140812,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":103243388,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
   const message = document.getElementById('message');
   const progress = document.getElementById('progress');
 
@@ -171,11 +171,33 @@
 
   async function start() {
     const missing = Engine.getMissingFeatures({threads:false});
-    if (missing.length) throw Error('This browser needs '+missing.join(', '));
-    const engine = new Engine(GODOT_CONFIG);
+    const params = new URLSearchParams(location.search);
+    const dedicated = params.get('gamedev-suite') === '1' || params.get('capability') ||
+      ['gamedev-workbench','draft','fleet','object','asset'].some(key => params.has(key));
+    if (missing.length) {
+      if (!dedicated && params.get('mode') === 'planet') {
+        const seed = params.get('seed') || location.hash?.slice(1);
+        const anchor = /^\d{1,8}$/.test(seed) ? '#'+seed : '';
+        location.replace('./planet-reference.html?renderer=js'+anchor);
+        return;
+      }
+      if (!dedicated && params.get('mode') === 'world') {
+        const home = location.pathname.endsWith('/app.html') ? 'public' : 'studio';
+        location.replace('./district.html?mode=js&home='+home);
+        return;
+      }
+      throw Error('This browser needs '+missing.join(', '));
+    }
+    const config = {...GODOT_CONFIG, canvas:document.getElementById('canvas')};
+    if (!dedicated) {
+      await import('./experiments.js');
+      config.canvasResizePolicy = 0;
+      config.focusCanvas = false;
+      config.onExit = () => window.GameDevSuite.problem('Studio closed. Reload to reopen the scene.');
+    }
+    const engine = new Engine(config);
     const exe = GODOT_CONFIG.executable;
     const pack = GODOT_CONFIG.mainPack || exe+'.pck';
-    const params = new URLSearchParams(location.search);
     let args = [];
     if (params.has('fleet') || params.has('asset') || params.has('object')) {
       message.textContent = 'Checking models and textures…';
